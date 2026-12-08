@@ -59,6 +59,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .mood{margin-top:10px;font-size:15px;color:var(--mist)}
 .sdot{width:9px;height:9px;border-radius:50%;margin-right:4px;background:var(--pos)}
 .sdot[data-s=pend]{background:#E9A53B}.sdot[data-s=err]{background:var(--neg)}
+.cchip{display:flex;align-items:center;gap:5px;padding:7px 10px;border-radius:18px;background:var(--snow);font-size:14px;font-weight:600;white-space:nowrap;margin-left:-10px}
+.cchip span{color:var(--mist);font-weight:400}
 /* hero */
 .hero{padding:10px 20px 8px;text-align:center}
 .hero .lbl{color:var(--mist);font-size:15px}
@@ -200,6 +202,7 @@ label{display:block;color:var(--mist);font-size:13px;margin:12px 0 5px}
 
 <div class="composer">
   <div class="cbox">
+    <button class="cchip" id="cchip" hidden></button>
     <input id="q" placeholder="kava 2,50 · bencin 52" enterkeyhint="send" autocomplete="off" aria-label="Nov vnos">
     <button class="send" id="add" aria-label="Dodaj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
     <button class="mic" id="mic" aria-label="Govori"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
@@ -330,7 +333,7 @@ function parse(text){
   let d=(' '+text.replace(/€/g,' € ')+' ').replace(a.raw,' ').replace(/[€+!?:;]/g,' ').replace(/\s+/g,'  ');
   d=(' '+d+' ').replace(/\s(evr\S*|eur\S*|cent\S*)(?=\s)/gi,' ').replace(/\s+/g,' ').trim().replace(/[.,]+$/,'').trim();
   let desc=d?d[0].toUpperCase()+d.slice(1):C(cat).n;
-  return{desc,amount:Math.round(a.v*100)/100,cat};
+  return{desc,amount:Math.round(a.v*100)/100,cat,bare:!d};
 }
 
 let mode='m',cur=ymNow(),lastAdded=null,tt,filter=null,fixOpen=false;
@@ -342,6 +345,8 @@ function addEntry(){
   const v=$('q').value.trim();if(!v)return;
   const p=parse(v);
   if(!p){toast('V »'+esc(v)+'« ni zneska. Dodaj številko, npr. »kava 2,50«.');return}
+  if(filter&&p.cat!=='inc'&&mode==='m'){p.cat=filter;if(p.bare)p.desc=C(filter).n}
+  delete p.bare;
   const e={id:uid(),date:today(),...p};
   S.entries.push(e);save();lastAdded=e.id;
   $('q').value='';cur=ymNow();mode='m';render();
@@ -429,6 +434,8 @@ function render(){
   $('mood').textContent=mood(exp,inc,T,E);
   $('legend').innerHTML=ORDER.map(c=>`<button class="lg ${filter&&filter!==c?'off':''}" data-c="${c}">${IC(c)}<span class="n">${C(c).n}</span>${T[c]?arrow(T[c]):''}<span class="a num ${by[c]?'':'z'}">${by[c]?fmt(by[c]):'0'}</span></button>`).join('');
   $('flt').hidden=!filter;
+  const ch=$('cchip');ch.hidden=!filter;
+  if(filter){ch.innerHTML=`${C(filter).e} ${C(filter).n} <span>✕</span>`;$('q').placeholder='znesek'}else $('q').placeholder='kava 2,50 · bencin 52';
   if(filter)$('fltT').textContent=`${C(filter).n}: ${eur(by[filter]||0)}`;
   let L=E.filter(e=>!filter||e.cat===filter);
   const fixed=L.filter(e=>e.fixed),var_=L.filter(e=>!e.fixed).sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
@@ -494,8 +501,9 @@ $('list').onclick=ev=>{
   if(ev.target.closest('#fixT')){fixOpen=!fixOpen;render();return}
   const b=ev.target.closest('.e');if(b)openEdit(b.dataset.id);
 };
-$('legend').onclick=ev=>{const b=ev.target.closest('.lg');if(!b)return;filter=filter===b.dataset.c?null:b.dataset.c;render()};
+$('legend').onclick=ev=>{const b=ev.target.closest('.lg');if(!b)return;filter=filter===b.dataset.c?null:b.dataset.c;render();if(filter)$('q').focus()};
 $('fltX').onclick=()=>{filter=null;render()};
+$('cchip').onclick=()=>{filter=null;render()};
 $('prev').onclick=()=>{cur=mode==='y'?ymAdd(cur,-12):ymAdd(cur,-1);render()};
 $('next').onclick=()=>{const n=mode==='y'?ymAdd(cur,12):ymAdd(cur,1);if(n<=ymNow())cur=n;else if(mode==='y')cur=ymNow();render()};
 $('vM').onclick=()=>{mode='m';if(cur.slice(0,4)===ymNow().slice(0,4)&&cur>ymNow())cur=ymNow();render()};
