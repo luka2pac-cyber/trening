@@ -57,6 +57,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:none;opacity:1}}
 .mood{margin-top:10px;font-size:15px;color:var(--mist)}
+.sdot{width:9px;height:9px;border-radius:50%;margin-right:4px;background:var(--pos)}
+.sdot[data-s=pend]{background:#E9A53B}.sdot[data-s=err]{background:var(--neg)}
 /* hero */
 .hero{padding:10px 20px 8px;text-align:center}
 .hero .lbl{color:var(--mist);font-size:15px}
@@ -157,6 +159,7 @@ label{display:block;color:var(--mist);font-size:13px;margin:12px 0 5px}
 <div class="top">
   <div class="seg" role="tablist"><button id="vM" class="on">Mesec</button><button id="vY">Leto</button></div>
   <span style="flex:1"></span>
+  <span id="syncDot" class="sdot" hidden></span>
   <button class="ib" id="set" aria-label="Nastavitve"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
 </div>
 <div class="mnav"><button class="ib" id="prev" aria-label="Prejšnji mesec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="m" id="mon"></span><button class="ib" id="next" aria-label="Naslednji mesec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
@@ -217,7 +220,13 @@ label{display:block;color:var(--mist);font-size:13px;margin:12px 0 5px}
 
 <div class="modal" id="mSet"><div class="sheet">
   <div class="grab"></div>
-  <h3>Videz</h3>
+  <h3>Google Sheets</h3>
+  <p>Vnosi se samodejno shranjujejo v tvoj Sheet »Poraba«. Na novem telefonu tu vpišeš isto in podatki se naložijo.</p>
+  <label for="syUrl">Naslov skripte (…/exec)</label><input class="f" id="syUrl" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
+  <label for="syKey">Ključ</label><input class="f" id="syKey" autocomplete="off">
+  <div class="row" style="margin-top:10px"><button class="b2" id="syOff">Prekini</button><button class="b1" id="syOn">Poveži</button></div>
+  <p id="syncInfo" style="margin-top:8px"></p>
+  <h4>Videz</h4>
   <div class="seg" id="thSeg" style="display:inline-flex;margin-bottom:8px"><button data-t="auto">Kot telefon</button><button data-t="light">Svetlo</button><button data-t="dark">Temno</button></div>
   <h4>Fiksni zneski</h4>
   <p>Dodajo se sami 1. v mesecu.</p>
@@ -264,7 +273,8 @@ const KEY='poraba_v1';
 const DEF={entries:[],applied:[],rules:{},fixed:[]};
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S)S=JSON.parse(JSON.stringify(DEF));
-const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const saveLocal=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const save=()=>{S.ts=Date.now();saveLocal();schedulePush()};
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,'0');
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
@@ -284,10 +294,10 @@ function applyFixed(ym){
 }
 function catchUp(){
   const now=ymNow();
-  if(!S.applied.length){applyFixed(now);save();return}
-  let last=S.applied.slice().sort().pop();
-  while(last<now){last=ymAdd(last,1);applyFixed(last)}
-  save();
+  const n0=S.applied.length;
+  if(!S.applied.length)applyFixed(now);
+  else{let last=S.applied.slice().sort().pop();while(last<now){last=ymAdd(last,1);applyFixed(last)}}
+  saveLocal();return S.applied.length!==n0;
 }
 
 function parseAmount(t){
@@ -518,7 +528,45 @@ function openSet(){
   $('rules').innerHTML=r.length?r.map(([w,c])=>`<div class="rule"><span>${esc(w)} → ${C(c).n}</span><button data-w="${esc(w)}">Odstrani</button></div>`).join(''):'<p>Še nobena.</p>';
   $('mSet').classList.add('show');
 }
-$('set').onclick=openSet;
+
+// ---- Google Sheets sinhronizacija (naslov in ključ sta samo na tem telefonu) ----
+const SKEY='poraba_sync';let SY={};try{SY=JSON.parse(localStorage.getItem(SKEY))||{}}catch(e){}
+let pushT;
+function setSync(st,msg){const d=$('syncDot');d.hidden=!SY.url;d.dataset.s=st;d.title=msg||'';$('syncInfo').textContent=msg||(SY.url?'':'Ni povezano.')}
+async function api(action,extra){
+  const r=await fetch(SY.url,{method:'POST',body:JSON.stringify(Object.assign({key:SY.key,action},extra||{}))});
+  const j=await r.json();if(!j.ok)throw new Error(j.err==='key'?'napačen ključ':(j.err||'napaka'));return j;
+}
+function schedulePush(){if(!SY.url)return;S._pending=true;saveLocal();clearTimeout(pushT);setSync('pend','Čaka na pošiljanje …');pushT=setTimeout(push,1200)}
+async function push(){
+  if(!SY.url)return;
+  try{const st=JSON.parse(JSON.stringify(S));delete st._pending;await api('save',{state:st});S._pending=false;saveLocal();
+    setSync('ok','Shranjeno v Sheets ob '+new Date().toLocaleTimeString('sl-SI',{hour:'2-digit',minute:'2-digit'}))}
+  catch(e){setSync('err','Ni shranjeno v Sheets ('+e.message+'). Poskusim znova ob naslednjem odprtju.')}
+}
+async function pull(){
+  if(!SY.url){setSync('','');return}
+  setSync('pend','Preverjam Sheets …');
+  try{
+    const R=(await api('load')).state||{};const rN=(R.entries||[]).length,lN=S.entries.length;
+    if(!rN){if(lN)await push();else setSync('ok','Povezano.');return}
+    if(!lN||(R.ts||0)>(S.ts||0)){
+      S=Object.assign({entries:[],applied:[],rules:{},fixed:[]},R);
+      if(catchUp()){S.ts=Date.now();saveLocal();await push()}else{saveLocal();setSync('ok','Naloženo iz Sheets.')}
+      render();return;
+    }
+    if((S.ts||0)>(R.ts||0)||S._pending)await push();else setSync('ok','Usklajeno s Sheets.');
+  }catch(e){setSync('err','Ni povezave s Sheets ('+e.message+').')}
+}
+addEventListener('online',()=>{if(S._pending)push()});
+$('syOn').onclick=async()=>{
+  const u=$('syUrl').value.trim(),k=$('syKey').value.trim();
+  if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(u)){setSync('err','Naslov mora biti oblike https://script.google.com/…/exec');return}
+  if(!k){setSync('err','Vpiši ključ.');return}
+  SY={url:u,key:k};localStorage.setItem(SKEY,JSON.stringify(SY));await pull();
+};
+$('syOff').onclick=()=>{if(!confirm('Prekinem povezavo s Sheets? Podatki na telefonu in v Sheetu ostanejo.'))return;SY={};localStorage.removeItem(SKEY);$('syUrl').value='';$('syKey').value='';setSync('','Ni povezano.')};
+$('set').onclick=()=>{$('syUrl').value=SY.url||'';$('syKey').value=SY.key||'';openSet()};
 function applyTheme(){let t='auto';try{t=localStorage.getItem('poraba_theme')||'auto'}catch(e){}
   const d=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.dataset.theme=d?'dark':'light';
@@ -555,7 +603,7 @@ $('impF').onchange=async ev=>{
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',ev=>{if(ev.target===m)m.classList.remove('show')}));
 
 
-catchUp();render();
+catchUp();render();pull();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script>
 </body>
