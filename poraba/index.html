@@ -61,6 +61,16 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .sdot[data-s=pend]{background:#E9A53B}.sdot[data-s=err]{background:var(--neg)}
 .cchip{display:flex;align-items:center;gap:5px;padding:7px 10px;border-radius:18px;background:var(--snow);font-size:14px;font-weight:600;white-space:nowrap;margin-left:-10px}
 .cchip span{color:var(--mist);font-weight:400}
+.listen{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px;background:var(--signal);color:#fff;border-radius:18px;padding:14px 16px;z-index:25;transform:translateY(20px);opacity:0;pointer-events:none;transition:.2s}
+.listen.show{transform:none;opacity:1;pointer-events:auto}
+.lsDot{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;flex:none;animation:lsP 1s ease-in-out infinite}
+.lsDot svg{width:24px;height:24px}
+@keyframes lsP{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}50%{box-shadow:0 0 0 10px rgba(255,255,255,0)}}
+.lsBody{flex:1;min-width:0;display:flex;flex-direction:column}
+.lsBody b{font-size:17px}
+.lsBody span{font-size:15px;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lsStop{background:#fff;color:var(--signal);font-weight:700;border-radius:12px;padding:9px 12px}
+.mic.on{background:var(--neg)}
 /* hero */
 .hero{padding:10px 20px 8px;text-align:center}
 .hero .lbl{color:var(--mist);font-size:15px}
@@ -209,6 +219,11 @@ label{display:block;color:var(--mist);font-size:13px;margin:12px 0 5px}
   </div>
 </div>
 
+<div class="listen" id="listen" role="status" aria-live="polite">
+  <div class="lsDot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></div>
+  <div class="lsBody"><b>Poslušam</b><span id="lsText"></span></div>
+  <button id="lsStop">Ustavi</button>
+</div>
 <div class="toast" id="toast" role="status"><span id="tMsg"></span><button id="tUndo">Razveljavi</button></div>
 
 <div class="modal" id="mEdit"><div class="sheet">
@@ -362,14 +377,35 @@ $('add').onclick=addEntry;
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter')addEntry()});
 
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!SR)$('mic').style.display='none';
-else $('mic').onclick=()=>{
-  const r=new SR();r.lang='sl-SI';r.interimResults=false;r.maxAlternatives=1;
-  r.onresult=ev=>{$('q').value=ev.results[0][0].transcript;addEntry()};
-  r.onerror=ev=>toast('Mikrofon ni dosegljiv ('+ev.error+'). Uporabi mikrofon na tipkovnici.');
-  r.onend=()=>$('mic').classList.remove('on');
-  $('mic').classList.add('on');r.start();
+const MICERR={
+  'not-allowed':'Chrome nima dovoljenja za mikrofon. Tapni ključavnico levo od naslova → Dovoljenja → Mikrofon → Dovoli.',
+  'service-not-allowed':'Prepoznava govora v tem brskalniku ni na voljo. Uporabi mikrofon na tipkovnici (Gboard).',
+  'network':'Prepoznava govora potrebuje internet (Googlov strežnik). Preveri povezavo ali uporabi mikrofon na tipkovnici.',
+  'no-speech':'Nisem slišal ničesar. Tapni mikrofon in govori takoj, npr. »kava 2,50«.',
+  'audio-capture':'Mikrofona ni mogoče uporabiti. Ga morda uporablja druga aplikacija?',
+  'language-not-supported':'Slovenščina za prepoznavo govora na tem telefonu ni na voljo.',
+  'aborted':''
 };
+let rec=null,heard='';
+function micUI(on,txt){
+  $('mic').classList.toggle('on',on);
+  $('listen').classList.toggle('show',on);
+  if(txt!==undefined)$('lsText').textContent=txt;
+}
+function stopMic(){if(rec)try{rec.stop()}catch(e){}}
+if(!SR)$('mic').onclick=()=>{toast('Ta brskalnik nima prepoznave govora. Uporabi mikrofon na tipkovnici.');$('q').focus()};
+else $('mic').onclick=()=>{
+  if(rec){stopMic();return}
+  heard='';
+  const r=rec=new SR();r.lang='sl-SI';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
+  r.onstart=()=>{micUI(true,'Govori … npr. »kava 2,50«');if(navigator.vibrate)navigator.vibrate(40)};
+  r.onresult=ev=>{let t='';for(const x of ev.results)t+=x[0].transcript;heard=t;$('lsText').textContent='»'+t+'«';
+    if(ev.results[ev.results.length-1].isFinal)stopMic()};
+  r.onerror=ev=>{const m=MICERR[ev.error];if(m!=='')toast((m||'Napaka mikrofona')+' <small style="opacity:.6">('+ev.error+')</small>');};
+  r.onend=()=>{rec=null;micUI(false);if(heard.trim()){$('q').value=heard.trim();addEntry()}};
+  try{r.start();micUI(true,'Vklapljam mikrofon …')}catch(e){rec=null;micUI(false);toast('Mikrofona ni bilo mogoče vklopiti ('+e.message+').')}
+};
+$('lsStop').onclick=stopMic;
 
 
 // primerjava s povprečjem zadnjih (do 3) mesecev z vnosi
