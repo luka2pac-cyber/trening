@@ -161,9 +161,9 @@ function addFood(n,v,code){const id='m'+(code||uid());S.foods=S.foods.filter(f=>
 const FL='code,product_name,product_name_it,brands,nutriments';
 async function jget(u,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||12000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok&&r.status!==404)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}}
 function prod(p){const n=p.nutriments||{},g=k=>{const v=n[k+'_100g'];return v===undefined||v===''||v===null?null:+v};let k=g('energy-kcal');if(k===null&&g('energy')!==null)k=g('energy')/4.184;
-  const br=Array.isArray(p.brands)?p.brands[0]:(p.brands||'').split(',')[0];const nm=(p.product_name_it||p.product_name||'').trim();
+  const br=String((Array.isArray(p.brands)?p.brands[0]:(p.brands||'').split(',')[0])||'').replace(/^[a-z]{2}:/,'').replace(/-/g,' ').trim().replace(/^./,c=>c.toUpperCase());const nm=(p.product_name_it||p.product_name||'').trim();
   return{code:p.code,n:nm?nm+(br&&!nm.toLowerCase().includes(br.toLowerCase())?' '+br.trim():''):'',k:k===null?null:Math.round(k),p:g('proteins'),c:g('carbohydrates'),f:g('fat'),b:g('fiber')}}
-const full=o=>o.n&&[o.k,o.p,o.c,o.f].every(x=>x!==null&&x>=0&&isFinite(x))&&o.p+o.c+o.f<=101&&Math.abs(4*o.p+4*o.c+9*o.f+2*(o.b||0)-o.k)<=Math.max(40,o.k*.25);
+const full=o=>o.n&&[o.k,o.p,o.c,o.f].every(x=>x!==null&&x>=0&&isFinite(x))&&o.p+o.c+o.f<=101&&Math.abs(4*o.p+4*o.c+9*o.f+2*(o.b||0)-o.k)<=Math.max(25,o.k*.15);
 async function offSearch(q){const e=encodeURIComponent(q);let l;
   try{l=(await jget(`https://search.openfoodfacts.org/search?q=${e}&langs=it&page_size=24&fields=${FL}`)).hits}catch(x){l=(await jget(`https://world.openfoodfacts.org/cgi/search.pl?search_terms=${e}&search_simple=1&action=process&json=1&page_size=24&lc=it&fields=${FL}`,20000)).products}
   return(l||[]).map(prod).filter(full)}
