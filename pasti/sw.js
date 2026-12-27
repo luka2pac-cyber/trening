@@ -1,4 +1,4 @@
-const C='pasti-v7',F=['./','./index.html','./app.js','./parse.js','./foods.js','./zxing.js','./serif.woff2','./manrope.woff2','./manifest.json','./pesca-180.png','./pesca-192.png','./pesca-512.png'];
+const C='pasti-v8',F=['./','./index.html','./app.js','./parse.js','./foods.js','./zxing.js','./serif.woff2','./manrope.woff2','./manifest.json','./pesca-180.png','./pesca-192.png','./pesca-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('pasti-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{

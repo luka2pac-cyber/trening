@@ -122,10 +122,10 @@ const showSeg=f=>f&&((f.r&&f.c)||'mfclp'.includes(f.g)||f.only);
 function vals(it){return it.food&&it.k&&it.g?P.calc(it.food,it.k,it.g):null}
 const V=v=>`<b>${n0(v[0])} kcal</b>, proteine ${n1(v[1])}\u00a0g, carboidrati ${n1(v[2])}\u00a0g, grassi ${n1(v[3])}\u00a0g`;
 function itemHTML(it,i){
-  const f=it.food;let h=`<div class="it" data-i="${i}"><div class="h"><b>${f&&it.sure?esc(f.n):`«${esc(it.phrase)}»`}</b><button data-x="chg" aria-label="Cambia alimento"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>${editing?'':`<button data-x="rm" aria-label="Togli"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`}</div>`;
+  const f=it.food;let h=`<div class="it" data-i="${i}"><div class="h"><b>${f&&it.sure?esc(f.n)+(f.s?` <em>${esc(f.s)}</em>`:''):`«${esc(it.phrase)}»`}</b><button data-x="chg" aria-label="Cambia alimento"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>${editing?'':`<button data-x="rm" aria-label="Togli"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`}</div>`;
   if(it.meal&&!editing&&it.meal!==rMeal)h+=`<div class="mu">${MN[it.meal]}</div>`;
   if(!f)return h+`<div class="msg">Non è nella banca dati. Cercalo tra i prodotti confezionati o crealo con i valori dell'etichetta.</div><div class="chips"><button data-x="off">Cerca prodotto</button><button data-x="pho">Fotografa l'etichetta</button><button data-x="new">Scrivi i valori</button></div></div>`;
-  if(!it.sure)return h+`<div class="msg">Quale intendi?</div><div class="chips">${[f,...it.alts].map((a,j)=>`<button data-x="pick" data-j="${j}">${esc(a.n)}</button>`).join('')}<button data-x="chg">Altro…</button></div></div>`;
+  if(!it.sure)return h+`<div class="msg">Quale intendi?</div><div class="chips">${[f,...it.alts].map((a,j)=>`<button data-x="pick" data-j="${j}">${esc(a.n)}${a.s?` <em>${esc(a.s)}</em>`:''}</button>`).join('')}<button data-x="chg">Altro…</button></div></div>`;
   h+=`<div class="ctl"><label class="gr ${it.g>0?'':'need'}"><input inputmode="decimal" data-g value="${it.g!=null?String(it.g).replace('.',','):''}" placeholder="0" aria-label="Grammi">g</label>`;
   if(showSeg(f))h+=`<div class="seg ${it.k?'':'need'}" role="group" aria-label="Peso a crudo o a cotto"><button data-x="r" class="${it.k==='r'?'on':''}" aria-pressed="${it.k==='r'}" ${f.r?'':'disabled'}>A crudo</button><button data-x="c" class="${it.k==='c'?'on':''}" aria-pressed="${it.k==='c'}" ${f.c?'':'disabled'}>A cotto</button></div>`;
   h+='</div><div data-live>'+live(it)+'</div>';return h+'</div>';
@@ -182,16 +182,24 @@ function openEdit(id){const e=S.entries.find(x=>x.id===id);if(!e)return;const f=
   editing=id;rMeal=e.m;heard=null;items=[{food:ff,sure:true,alts:[],phrase:e.n,key:'',want:e.k,q:null,meal:null,g:e.g,approx:null,k,need:false,miss:false}];drawReview()}
 
 /* ---------- ricerca ---------- */
+const STAPLE=['petto-di-pollo','riso-bianco','uovo-intero','albume','pasta-di-semola','fiocchi-d-avena','petto-di-tacchino','manzo-macinato','salmone-d-allevamento','merluzzo','tonno-al-naturale-sgocciolato','yogurt-greco-magro-0','proteine-del-siero-in-polvere','patate','patata-dolce','gallette-di-riso','pane-integrale','broccoli','zucchine','banana','burro-di-arachidi','mandorle','avocado','olio-extravergine-d-oliva','bresaola','fiocchi-di-latte'].map(x=>'x'+x);
 function openSearch(meal,cb,back,q0){
   rMeal=meal||nowMeal();cb=cb||(f=>{heard=null;editing=null;items=[mkItem({food:f,sure:true})];const l=[...S.entries].reverse().find(e=>e.f===f.id);if(l){items[0].g=l.g;if(!items[0].k&&l.k){items[0].k=l.k;items[0].want=l.k}}drawReview()});
   if(!back)items=[];
   sheet('Cerca un alimento',`<input class="inp" id="sq" type="search" placeholder="Es. petto di pollo" autocomplete="off" value="${esc(q0||'')}"><div class="chips"><button id="bPho">Fotografa l'etichetta</button><button id="bOff">Codice a barre</button><button id="bNew">Crea alimento</button></div><div id="res"></div><div id="onl"></div>`,back?'<button class="go alt" id="bk" style="margin:0">Torna indietro</button>':'');
   if(back)$('bk').onclick=back;
+  const row=f=>`<button class="row" data-f="${esc(f.id)}"><span class="t"><b>${esc(f.n)}${f.s?` <em>${esc(f.s)}</em>`:''}</b><small>${['r','c'].filter(k=>f[k]).map(k=>`${showSeg(f)?(k==='r'?'a crudo ':'a cotto '):''}${n0(f[k][0])} kcal`).join(', ')} per 100 g</small></span></button>`;
   const draw=()=>{const q=$('sq').value.trim();let l,t='';
-    if(q)l=pre(q);else{const seen=new Set();l=[];for(const e of[...S.entries].reverse()){if(seen.has(e.f))continue;seen.add(e.f);const f=BYID.get(e.f);if(f)l.push(f);if(l.length>14)break}if(l.length)t='<h3>Usati di recente</h3>'}
-    $('res').innerHTML=t+l.map(f=>`<button class="row" data-f="${esc(f.id)}"><span class="t"><b>${esc(f.n)}</b><small>${['r','c'].filter(k=>f[k]).map(k=>`${showSeg(f)?(k==='r'?'a crudo ':'a cotto '):''}${n0(f[k][0])} kcal`).join(', ')} per 100 g</small></span></button>`).join('')+(q&&!l.length?'<p>Nessun risultato. Cerca tra i prodotti confezionati o crea l\'alimento.</p>':'')};
-  // mentre si digita: anche inizi di parola
-  const pre=q=>{const a=P.find(IDX,q,25).filter(x=>x.s>.4).map(x=>x.f),w=P.norm(q).split(/\s+/),s=new Set(a);const b=ALL.filter(f=>!s.has(f)&&w.every(x=>P.norm([f.n,...(f.a||[])].join(' ')).split(/[^a-z0-9]+/).some(y=>y.startsWith(x)))).slice(0,25);return a.length&&P.find(IDX,q,1)[0].s>.9?a.concat(b).slice(0,30):b.concat(a).slice(0,30)};
+    if(q)l=pre(q);else{const seen=new Set();l=[];for(const e of[...S.entries].reverse()){if(seen.has(e.f))continue;seen.add(e.f);const f=BYID.get(e.f);if(f)l.push(f);if(l.length>14)break}const rows=t+(l.length?'<h3>Usati di recente</h3>'+l.map(row).join(''):'')+'<h3>Cibi base</h3>'+STAPLE.map(i=>BYID.get(i)).filter(f=>f&&!seen.has(f.id)).map(row).join('');$('res').innerHTML=rows;return}
+    $('res').innerHTML=l.map(row).join('')+(q&&!l.length?'<p>Nessun risultato. Cerca tra i prodotti confezionati o crea l\'alimento.</p>':'')};
+  /* prima i generici, poi le varianti, infine le voci specifiche della banca dati; a parità, quelli già usati */
+  const used=new Map();S.entries.forEach(e=>used.set(e.f,(used.get(e.f)||0)+1));
+  const pre=q=>{let Q=P.norm(q).trim();const core=Q.replace(/\b(alla|al|ai|in) (griglia|piastra|padella|forno|vapore|ferri)\b|\b(cott[oaie]|crud[oaie]|bollit[oaie]|less[oaie]|grigliat[oaie]|normal[ei])\b/g,' ').replace(/\s+/g,' ').trim();if(core&&!/^(prosciutto|salame)\b/.test(Q))Q=core;const w=Q.split(/[^a-z0-9%]+/).filter(Boolean),out=[];if(!w.length)return[];
+    for(const f of ALL){const N=P.norm(f.n),al=(f.a||[]).map(x=>P.norm(x)),ws=[N,...al,f.p||''].join(' ').split(/[^a-z0-9%]+/);if(!w.every(x=>ws.some(y=>y.startsWith(x))))continue;
+      const exact=N===Q||al.includes(Q)||f.p===Q,start=N.startsWith(Q)||al.some(a=>a.startsWith(Q))||(f.p||'').startsWith(Q);
+      const t=f.b&&exact?0:f.b&&start?1:exact&&f.g!=='z'?2:f.g==='z'?(N.startsWith(Q)?6:7):N.startsWith(Q)?3:start?4:5;out.push({f,t,u:used.get(f.id)||0})}
+    out.sort((a,b)=>a.t-b.t||(P.norm(b.f.n)===Q)-(P.norm(a.f.n)===Q)||b.u-a.u||a.f.n.length-b.f.n.length);const l=out.slice(0,40).map(x=>x.f),have=new Set(l);
+    if(l.length<6)P.find(IDX,q,12).forEach(x=>{if(x.s>.5&&!have.has(x.f))l.push(x.f)});return l};
   let ot,oq='';const online=()=>{clearTimeout(ot);const q=$('sq').value.trim(),O=$('onl');if(q.length<3){O.innerHTML='';oq='';return}if(q===oq)return;O.innerHTML='<p class="mu">Cerco anche tra i prodotti confezionati…</p>';
     ot=setTimeout(async()=>{let l;try{l=await offSearch(q)}catch(e){l=null}if(!O.isConnected||$('sq').value.trim()!==q)return;oq=q;O.innerHTML=l&&l.length?'<h3>Prodotti confezionati</h3>'+offRows(l)+'<p class="mu">Da Open Food Facts: confrontali con l\'etichetta.</p>':l?'':'<p class="mu">Prodotti confezionati non raggiungibili ora.</p>';O.onclick=e=>{const b=e.target.closest('[data-o]');if(b)cb(addOff(l[b.dataset.o]))}},900)};
   $('sq').oninput=()=>{draw();online()};if(q0)online();$('res').onclick=e=>{const b=e.target.closest('[data-f]');if(b)cb(BYID.get(b.dataset.f))};
