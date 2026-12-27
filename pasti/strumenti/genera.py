@@ -424,6 +424,227 @@ Birra leggera|o|Alcoholic beverage, beer, light||birra light||1
 Vino rosé|o|Alcoholic beverages, wine, rose||rosato,vino rosato||1
 Hamburger vegetale|o|Veggie burgers or soyburgers, unprepared||burger vegetale,veggie burger
 Sushi: riso cotto condito|o|||
+Avena istantanea|o|Cereals, oats, instant, plain, dry||avena instantanea,fiocchi d'avena istantanei,avena solubile,porridge istantaneo
+Porridge d'avena con acqua|o||Cereals, oats, regular and quick, cooked with water, without salt|porridge,porridge con acqua,avena cotta
+Avena istantanea zuccherata|o|Cereals, oats, instant, maple and brown sugar, dry||porridge zuccherato
+Strudel di mele|o|Strudel, apple||strudel,apfelstrudel
+Weetabix|o|Cereals ready-to-eat, WEETABIX whole grain cereal||biscotti di frumento integrale
+Riso soffiato|o|Cereals ready-to-eat, rice, puffed||
+Frumento soffiato|o|Cereals ready-to-eat, wheat, puffed||grano soffiato
+Cereali al cioccolato|o|Cereals ready-to-eat, chocolate-flavored frosted puffed corn||palline al cioccolato
+Germe di grano tostato|o|Cereals ready-to-eat, wheat germ, toasted, plain||
+Pane alla banana|o|Bread, banana, made with margarine||banana bread
+Pane all'uvetta|o|Bread, raisin||pane con uvetta,pane alle uvette
+Pane all'uovo|o|Bread, egg||challah
+Pane pita integrale|o|Bread, pita, whole-wheat||pita integrale
+Pane naan integrale|o|Bread, naan, whole wheat, refrigerated||
+Pane tostato bianco|o|Bread, white, toasted||pane tostato
+Pane tostato integrale|o|Bread, wheat, toasted||
+Cornetto al formaggio|o|Croissants, cheese||croissant al formaggio
+Cornetto alle mele|o|Croissants, apple||croissant alle mele
+Danese alla cannella|o|Danish pastry, cinnamon||girella alla cannella,cinnamon roll
+Danese alla frutta|o|Danish pastry, raspberry||
+Pasta fillo|o|Phyllo dough||pasta phyllo
+Pasta sfoglia pronta|o|Puff pastry, frozen, ready-to-bake|Puff pastry, frozen, ready-to-bake, baked|pasta sfoglia
+Torta al cioccolato|o|Cake, chocolate, prepared from recipe without frosting||
+Torta al cioccolato glassata|o|Cake, chocolate, commercially prepared with chocolate frosting, in-store bakery||
+Torta paradiso / bianca|o|Cake, white, prepared from recipe without frosting||torta bianca
+Torta allo yogurt o margherita|o|Cake, yellow, prepared from recipe without frosting||torta margherita,torta soffice
+Plumcake al burro|o|Cake, pound, butter||plumcake,plum cake,quattro quarti
+Torta all'ananas rovesciata|o|Cake, pineapple upside-down||torta all'ananas
+Pan di zenzero (dolce)|o|Cake, gingerbread||gingerbread
+Crumble di mele (dolce)|o|Desserts, apple crisp, prepared-from-recipe||crumble
+Crostata di mele (apple pie)|o|Pie, Dutch Apple||apple pie
+Torta meringata al limone|o|Pie, lemon meringue||
+Torta di zucca|o|Pie, pumpkin||pumpkin pie
+Torta alle noci pecan|o|Pie, pecan||pecan pie
+Crème caramel|o|Desserts, flan, caramel custard, prepared-from-recipe||creme caramel,flan
+Crema pasticcera cotta al forno|o|Desserts, egg custard, baked, prepared-from-recipe||
+Mousse al cioccolato|o|Desserts, mousse, chocolate, prepared-from-recipe||
+Bignè alla crema glassato|o|Cream puff, eclair, custard or cream filled, iced||bigne,bignè,eclair,profiterole,profiteroles,bigne alla crema
+Muffin alla crusca d'avena|o|Muffins, oat bran||
+Muffin semplice|o|Muffins, plain, made with low fat (2%) milk||
+Brownie|o|Cookies, fudge, cake-type||
+Biscotti al burro|o|Cookies, butter||
+Biscotti d'avena|o|Cookies, oatmeal||biscotti all'avena
+Biscotti d'avena con uvetta|o|Cookies, oatmeal, with raisins||
+Biscotti integrali tipo digestive|o|Cookies, graham crackers, plain or honey||digestive,biscotti digestive,biscotti integrali,biscotti graham
+Biscotti digestive ricoperti al cioccolato|o|Cookies, graham crackers, chocolate-coated||digestive al cioccolato
+Biscotti al cacao farciti alla crema (tipo Oreo)|o|Cookies, chocolate sandwich, with creme filling||oreo,biscotti oreo
+Biscotti farciti alla vaniglia|o|Cookies, vanilla sandwich with creme filling||
+Wafer farciti|o|Cookies, sugar wafers with creme filling||wafer,wafers
+Wafer ricoperti al cioccolato|o|Cookies, sugar wafer, chocolate-covered||
+Biscotti al burro di arachidi|o|Cookies, peanut butter||
+Biscotti allo zenzero|o|Cookies, gingersnaps||
+Biscotti al cocco (macaroon)|o|Cookies, coconut macaroon||macaroon
+Marshmallow|o|Candies, marshmallows||marshmallows
+Caramelle gelée|o|Candies, gumdrops, starch jelly pieces||gelee,gelatine di frutta
+Caramelle dure senza zucchero|o|Candies, hard, dietetic or low calorie (sorbitol)||caramelle senza zucchero
+Mou (caramella morbida al caramello)|o|Candies, caramels||caramella mou,caramelle mou
+Torrone alle mandorle|o|Candies, nougat, with almonds||torrone
+Croccante al sesamo|o|Candies, sesame crunch||
+Halva|o|Candies, halavah, plain||halva di sesamo
+Tartufo al cioccolato (dolce)|o|Candies, truffles, prepared-from-recipe||tartufi al cioccolato,cioccolatini
+Confetti alle mandorle|o|Candies, sugar-coated almonds||confetti
+Arachidi al cioccolato|o|Candies, milk chocolate coated peanuts||
+M&M's|o|Candies, MARS SNACKFOOD US, M&M's Milk Chocolate Candies||emmeemms,m&m
+M&M's alle arachidi|o|Candies, MARS SNACKFOOD US, M&M's Peanut Chocolate Candies||
+Kit Kat|o|Candies, KIT KAT Wafer Bar||kitkat
+Twix|o|Candies, MARS SNACKFOOD US, TWIX Caramel Cookie Bars||
+Snickers|o|Candies, MARS SNACKFOOD US, SNICKERS Bar||
+Barretta al cocco e cioccolato (tipo Bounty)|o|Candies, MOUNDS Candy Bar||bounty
+Toblerone|o|Candies, TOBLERONE, milk chocolate with honey and almond nougat||
+After Eight|o|Candies, NESTLE, AFTER EIGHT Mints||
+Gelato alla fragola|o|Ice creams, strawberry||
+Gelato alla vaniglia light|o|Ice creams, vanilla, light||gelato light
+Yogurt gelato alla vaniglia|o|Frozen yogurts, vanilla, soft-serve||frozen yogurt
+Yogurt gelato al cioccolato|o|Frozen yogurts, chocolate||
+Stecco gelato ricoperto di cioccolato|o|Ice cream, bar or stick, chocolate covered||stecco ricoperto,gelato ricoperto,magnum
+Cono gelato confezionato|o|Ice cream sundae cone||cono gelato,cornetto gelato
+Cialda per gelato|o|Ice cream cones, cake or wafer-type||cono di cialda
+Biscotto gelato|o|Ice cream sandwich||
+Budino alla vaniglia pronto|o|Puddings, vanilla||
+Budino al cioccolato pronto|o|Puddings, chocolate||
+Gelatina dolce pronta|o|Gelatin desserts, dry mix, prepared with water||gelatina,gelatina di frutta
+Marmellata senza zuccheri aggiunti|o|Jams, preserves, marmalades, sweetened with fruit juice||composta di frutta,marmellata senza zucchero
+Hamburger nel panino con salse|o|Fast foods, hamburger, single, regular patty, with condiments||panino con hamburger,hamburger nel panino
+Cheeseburger|o|Fast foods, cheeseburger, single, regular patty, with condiments||panino cheeseburger
+Doppio cheeseburger|o|Fast foods, cheeseburger, double, regular patty, with condiments||double cheeseburger
+Panino con pollo croccante|o|Fast foods, chicken fillet sandwich, plain with pickles||chicken burger,panino al pollo fritto
+Panino con pesce fritto|o|Fast foods, fish sandwich, with tartar sauce||fish burger
+Bocconcini di pollo fritti|o|Fast foods, chicken, breaded and fried, boneless pieces, plain||nuggets,chicken nuggets,crocchette di pollo,nuggets di pollo
+Strisce di pollo impanate|o|Fast foods, chicken tenders||chicken tenders
+Piadina/wrap con pollo alla griglia|o|Fast foods, grilled chicken in tortilla, with lettuce, cheese, and ranch sauce||wrap di pollo,piadina con pollo,wrap con pollo
+Piadina/wrap con pollo croccante|o|Fast foods, crispy chicken in tortilla, with lettuce, cheese, and ranch sauce||
+Patatine fritte fast food|o|Fast foods, potato, french fried in vegetable oil||
+Anelli di cipolla fritti|o|Fast foods, onion rings, breaded and fried||onion rings,anelli di cipolla
+Burrito con fagioli e carne|o|Fast foods, burrito, with beans and beef||burrito,burritos
+Burrito con fagioli e formaggio|o|Fast foods, burrito, with beans and cheese||
+Taco con carne e formaggio|o|Fast foods, taco with beef, cheese and lettuce, hard shell||taco,tacos
+Taco messicano con carne di pollo|o|Fast foods, taco with chicken, lettuce and cheese, soft||
+Quesadilla con pollo|o|Fast foods, quesadilla, with chicken||quesadilla
+Nachos con formaggio|o|Fast foods, nachos, with cheese||nachos
+Gamberi fritti impanati|o|Fast foods, shrimp, breaded and fried||gamberi fritti
+Frullato fragola e banana con yogurt|o|Fast foods, strawberry banana smoothie made with ice and low-fat yogurt||smoothie
+Frullato di gelato alla vaniglia|o|Milk shakes, thick vanilla||milkshake,frappe
+Frullato di gelato al cioccolato|o|Milk shakes, thick chocolate||frappe al cioccolato
+Involtini primavera alle verdure|o|Egg rolls, vegetable, frozen, prepared||involtini primavera,involtino primavera
+Noodles istantanei secchi|o|Soup, ramen noodle, any flavor, dry||ramen,ramen istantaneo
+Polpette surgelate|o|Meatballs, frozen, Italian style||polpette,polpetta
+Polpette vegetali|o|Meatballs, meatless||
+Zuppa di pollo e noodles|o|Soup, chicken noodle, canned, prepared with equal volume water||zuppa di pollo,brodo di pollo con pasta
+Zuppa di verdure|o|Soup, vegetable beef, canned, prepared with equal volume water||
+Zuppa di lenticchie con prosciutto|o|Soup, lentil with ham, canned, ready-to-serve||zuppa di lenticchie
+Pesto pronto|o|Sauce, pesto, ready-to-serve, refrigerated||
+Salsa al formaggio|o|Cheese sauce||
+Wurstel di pollo|o|Frankfurter, chicken||
+Wurstel di tacchino|o|Frankfurter, turkey||
+Wurstel di maiale|o|Frankfurter, pork||
+Wurstel vegetale|o|Frankfurter, meatless||wurstel vegetali
+Bacon di tacchino|o|Bacon, turkey, unprepared|Bacon, turkey, microwaved|
+Pollo in scatola|o|Chicken, canned, no broth||
+Pollo intero senza pelle|m|Chicken, meat only, raw|Chicken, meat only, cooked, roasted|
+Ali di pollo senza pelle|m|Chicken, wing, meat only, raw|Chicken, wing, meat only, cooked, roasted|
+Ventrigli di pollo|m|Chicken, gizzard, all classes, raw|Chicken, gizzard, all classes, cooked, simmered|
+Cuori di pollo|m|Chicken, heart, all classes, raw|Chicken, heart, all classes, cooked, simmered|
+Albume in polvere|o|Egg, white, dried, powder, stabilized||albume disidratato
+Uovo d'anatra|o|Egg, duck, whole, fresh, raw||
+Mozzarella light|o|Cheese, mozzarella, nonfat||
+Mozzarella parzialmente scremata|o|Cheese, mozzarella, part skim milk||
+Fiocchi di latte magri 1%|o|Cheese, cottage, lowfat, 1% milkfat||cottage cheese magro,fiocchi di latte light
+Formaggio spalmabile magro|o|Cheese, cream, fat free||philadelphia light,formaggio spalmabile light
+Latte magro in polvere|o|Milk, dry, nonfat, without added vitamin A and vitamin D||
+Latte al cioccolato|o|Milk, chocolate, fluid, commercial, whole||latte al cacao|1
+Cioccolata calda con latte|o|Milk, chocolate beverage, hot cocoa, homemade||cioccolata calda|1
+Yogurt alla vaniglia magro|o|Yogurt, vanilla, low fat.||
+Mandorle tostate senza sale|o|Nuts, almonds, dry roasted, without salt added||mandorle tostate
+Anacardi tostati|o|Nuts, cashew nuts, dry roasted, without salt added||
+Nocciole tostate|o|Nuts, hazelnuts or filberts, dry roasted, without salt added||
+Noci macadamia tostate|o|Nuts, macadamia nuts, dry roasted, without salt added||
+Noci pecan tostate|o|Nuts, pecans, dry roasted, without salt added||
+Crema di cocco|o|Nuts, coconut cream, raw (liquid expressed from grated meat)||
+Olive verdi in salamoia|o|Olives, pickled, canned or bottled, green||
+Cetriolini agrodolci|o|Pickles, cucumber, sweet||
+Chips di patate light|o|Potato chips, without salt, reduced fat||
+Farina di patate|o|Potato flour||
+Patate al forno con buccia|o||Potatoes, baked, flesh and skin, without salt|patate al cartoccio
+Lampuga|f|Fish, mahimahi, raw||mahi mahi
+Scorfano|f|Fish, rockfish, Pacific, mixed species, raw|Fish, rockfish, Pacific, mixed species, cooked|
+Squalo / palombo|f|Fish, shark, mixed species, raw||palombo
+Ricciola|f|Fish, yellowtail, mixed species, raw|Fish, yellowtail, mixed species, cooked, dry heat|
+Storione|f|Fish, sturgeon, mixed species, raw|Fish, sturgeon, mixed species, cooked, dry heat|
+Uova di pesce|o|Fish, roe, mixed species, raw||bottarga fresca
+Aringa marinata|o|Fish, herring, Atlantic, pickled||
+Insalata di tonno con maionese|o|Fish, tuna salad||
+Sardine al pomodoro|o|Fish, sardine, Pacific, canned in tomato sauce, drained solids with bone||
+Mele disidratate|o|Apples, dried, sulfured, uncooked||
+Mela Granny Smith|r|Apples, raw, granny smith, with skin||mela verde
+Mela Golden|r|Apples, raw, golden delicious, with skin||mela golden delicious
+Mela Fuji|r|Apples, raw, fuji, with skin||
+Mela Gala|r|Apples, raw, gala, with skin||mela royal gala
+Amarene fresche|r|Cherries, sour, red, raw||visciole
+Pasta agli spinaci fresca|c|Pasta, fresh-refrigerated, spinach|Pasta, fresh-refrigerated, spinach, cooked|pasta verde
+Limonata pronta|o|Beverages, lemonade, frozen concentrate, pink, prepared with water|||1
+Sprite|o|Beverages, carbonated, SPRITE, lemon-lime, without caffeine||gassosa|1
+Aranciata|o|Beverages, carbonated, orange||fanta|1
+Acqua tonica|o|Beverages, carbonated, tonic water||tonica|1
+Energy drink Monster|o|Beverages, Energy Drink, Monster, fortified with vitamins C, B2|||1
+Bevanda sportiva (tipo Gatorade)|o|Beverages, COCA-COLA, POWERADE, lemon-lime flavored, ready-to-drink||gatorade,powerade,bevanda sportiva,integratore salino|1
+Tè freddo al limone zuccherato|o|Beverages, ARIZONA, tea, ready-to-drink, lemon||te al limone|1
+Latte di mandorla dolce alla vaniglia|o|Beverages, almond milk, sweetened, vanilla flavor, ready-to-drink||latte di mandorla zuccherato|1
+Latte di mandorla al cioccolato|o|Beverages, almond milk, chocolate, ready-to-drink|||1
+Succo di aloe vera|o|Beverages, aloe vera juice drink, fortified with Vitamin C|||1
+Succo di mirtillo rosso zuccherato|o|Beverages, Cranberry juice cocktail||succo di cranberry|1
+Vino analcolico|o|Beverages, Wine, non-alcoholic|||1
+Birra forte|o|Alcoholic beverages, beer, higher alcohol||birra doppio malto|1
+Sake|o|Alcoholic beverage, rice (sake)|||1
+Piña colada|o|Alcoholic beverage, pina colada, prepared-from-recipe||pina colada|1
+Liquore al caffè|o|Alcoholic beverage, liqueur, coffee, 53 proof|||1
+Vino dolce da dessert|o|Alcoholic beverage, wine, dessert, sweet||passito,vin santo|1
+Proteine isolate del siero|o|Beverages, Whey protein powder isolate||whey isolate,proteine isolate,isolate
+Proteine della soia in polvere|o|Beverages, Protein powder soy based||proteine vegane in polvere
+Crackers di segale|o|Crackers, crispbread, rye||pane croccante di segale,wasa
+Cracker integrali|o|Crackers, whole-wheat||crackers integrali
+Cracker multicereali|o|Crackers, multigrain||
+Cracker al formaggio|o|Crackers, cheese||
+Cracker senza glutine ai semi|o|Crackers, gluten-free, multi-seeded and multigrain||cracker senza glutine
+Pane azzimo|o|Crackers, matzo, plain||matzo
+Gallette di mais|o|Snacks, corn cakes||galletta di mais
+Bretzel croccanti salati|o|Snacks, pretzels, hard, plain, salted||pretzel,bretzel
+Popcorn senza olio|o|Snacks, popcorn, air-popped||popcorn ad aria
+Popcorn all'olio|o|Snacks, popcorn, oil-popped, microwave, regular flavor||popcorn da cinema,popcorn al microonde
+Popcorn al caramello|o|Snacks, popcorn, caramel-coated, without peanuts||
+Chips di tortilla di mais|o|Snacks, tortilla chips, plain, white corn, salted||tortilla chips
+Mix di frutta secca e uvetta|o|Snacks, trail mix||trail mix
+Chips di patata dolce|o|Snacks, sweet potato chips, unsalted||
+Pane per hamburger|o|Rolls, hamburger or hotdog, plain||bun,panino per hot dog
+Pane per hamburger integrale|o|Rolls, hamburger or hot dog, wheat/cracked wheat||
+Pane ciabatta tipo francese|o|Bread, french or vienna||ciabatta,pane francese
+Lievito per dolci|o|Leavening agents, baking powder, double-acting, straight phosphate||lievito istantaneo
+Dolcificante aspartame in polvere|o|Sweeteners, tabletop, aspartame, EQUAL, packets||dolcificante
+Zucchero a velo|o|Sugars, powdered||
+Tofu fritto|o|Tofu, fried||
+Tofu compatto|o|Tofu, extra firm, prepared with nigari||
+Farina di ceci|o|Chickpea flour (besan)||besan
+Farina di grano saraceno integrale|o|Buckwheat flour, whole-groat||
+Lasagne al ragù (ristorante)|o|Restaurant, Italian, lasagna with meat||lasagne,lasagna,lasagne al forno,lasagne al ragù,pasta al forno
+Spaghetti al ragù (piatto pronto)|o||Restaurant, Italian, spaghetti with meat sauce|pasta al ragù,spaghetti al ragù,spaghetti alla bolognese,pasta alla bolognese
+Spaghetti al pomodoro (piatto pronto)|o||Restaurant, Italian, spaghetti with pomodoro sauce (no meat)|pasta al pomodoro,spaghetti al pomodoro,pasta al sugo
+Ravioli di formaggio al pomodoro (piatto pronto)|o||Restaurant, Italian, cheese ravioli with marinara sauce|ravioli,ravioli al pomodoro
+Spaghetti con polpette (piatto pronto)|o||Restaurant, family style, spaghetti and meatballs|spaghetti con polpette
+Bastoncini di mozzarella fritti|o|Restaurant, family style, fried mozzarella sticks||mozzarelline fritte,mozzarella fritta
+Riso alla cantonese senza carne|o||Restaurant, Chinese, fried rice, without meat|riso alla cantonese,riso cantonese,riso fritto
+Pollo in agrodolce (cinese)|o||Restaurant, Chinese, sweet and sour chicken|pollo in agrodolce
+Pollo al limone (cinese)|o||Restaurant, Chinese, lemon chicken|
+Pollo kung pao (cinese)|o||Restaurant, Chinese, kung pao chicken|pollo kung pao,pollo alle arachidi
+Pollo con verdure (cinese)|o||Restaurant, Chinese, chicken and vegetables|
+Maiale in agrodolce (cinese)|o||Restaurant, Chinese, sweet and sour pork|maiale in agrodolce
+Manzo con verdure (cinese)|o||Restaurant, Chinese, beef and vegetables|
+Noodles con verdure (cinese)|o||Restaurant, Chinese, vegetable lo mein, without meat|noodles saltati
+Chips di banana|o|Snacks, banana chips||
+Lievito di birra fresco|o|Leavening agents, yeast, baker's, compressed||lievito fresco
+Zuppa di fagioli neri|o|Soup, black bean, canned, prepared with equal volume water||
+Dolcificante sucralosio|o|Sweeteners, tabletop, sucralose, SPLENDA packets||sucralosio
 """.strip().split('\n'):
     p=(row.split('|')+['']*7)[:7]
     if not p[2] and not p[3]: continue
@@ -478,6 +699,15 @@ for k,x in S.items():
     slot=st or 'r'
     if slot in base[disp]: disp=n; base.setdefault(disp,{})
     base[disp][slot]=x; base[disp]['st']=st; base[disp]['id']='s'+k
+# altri modi di chiamare le voci svizzere (inizio del nome: alias)
+ALIAS_CH={'Bombolone farcito':['bombolone','krapfen','bomboloni'],'Torta di mele, cotta nel forno (pasta per torta)':['torta di mele','crostata di mele'],'Torta di frutta, cotta nel forno, pasta frolla dolce':['crostata di frutta','crostata','crostata alla frutta'],
+'Kebab in schiacciata':['kebab','doner kebab','piadina kebab','panino kebab'],'Cannelloni con carne':['cannelloni','cannelloni di carne'],'Cannelloni con ricotta':['cannelloni ricotta e spinaci'],'Crêpes al naturale':['crepes','crepe','crêpe'],'Crêpes alla Nutella':['crepes alla nutella','crepe alla nutella'],
+'Risotto senza formaggio':['risotto','risotto in bianco'],'Risotto ai funghi':['risotto ai funghi','risotto funghi'],'Pizza Calzone':['calzone'],'Amaretti (biscotti':['amaretti'],'Salsa Béchamel':['besciamella'],'Zuppa gulasch':['goulash','gulasch'],'Limonata con aromi':['limonata'],
+'Té freddo, zuccherato':['tè freddo','te freddo','the freddo','tè freddo al limone','estathe'],'Brodo di verdura':['brodo vegetale','brodo'],'Formaggio Camembert, grasso':['camembert'],'Formaggio Brie, alla panna':['brie'],'Lievito di birra, secco':['lievito','lievito secco'],'Caramella dura':['caramelle','caramelle dure'],
+'Caramella gommosa':['gommose','caramelle gommose','orsetti gommosi'],'Salatini tipo sils':['salatini bretzel'],'Insalata di pasta con salsa italiana':['insalata di pasta','pasta fredda'],'Birchermüesli':['muesli','bircher'],'Ciambellone al cioccolato':['ciambellone al cioccolato'],"Ciambellone a la nonna":['ciambellone'],
+'Polpettone, cotto':['polpettone'],'Panna semigrassa, UHT':['panna da cucina light'],'Crema alla vaniglia, cotta':['crema pasticcera'],'Lasagne di verdura':['lasagne vegetariane','lasagne alle verdure'],'Zuppa al pomodoro':['zuppa di pomodoro','vellutata di pomodoro'],'Tomino':['tomini'],'Uovo strapazzato al formaggio':['uova strapazzate al formaggio'],'Uovo strapazzato al prosciutto':['uova strapazzate al prosciutto'],
+'Sandwich (baguette) al prosciutto':['panino al prosciutto'],'Sandwich (baguette) con salame':['panino al salame'],'Sandwich (baguette) con mozzarella':['panino con mozzarella','panino caprese'],'Sandwich (Baguette) al formaggio':['panino al formaggio'],'Hot Dog in pane':['hot dog'],'Scaloppina di vitello, cotta':['scaloppina di vitello'],'Vitello tonnato con':['vitello tonnato']}
+presi={a.lower() for f in foods for a in [f['n']]+f.get('a',[])};trovati=set()
 have={f['n'].lower() for f in foods}
 for n,b in base.items():
     x=b.get('r') or b.get('c'); 
@@ -487,7 +717,10 @@ for n,b in base.items():
     if s=='r': e['only']=1
     if x['d']: e['d']=x['d']
     if x['syn']: e['a']=x['syn']
+    for q,l in ALIAS_CH.items():
+        if n.startswith(q) and q not in trovati: trovati.add(q); e['a']=e.get('a',[])+[a for a in l if a.lower() not in presi]
     foods.append(e)
+print('ALIAS NON TROVATI',set(ALIAS_CH)-trovati) if set(ALIAS_CH)-trovati else None
 ids=[f['id'] for f in foods]; assert len(ids)==len(set(ids)),[i for i in ids if ids.count(i)>1]
 old=set()
 for f in foods[:len(C)]:

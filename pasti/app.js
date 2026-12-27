@@ -121,11 +121,13 @@ const ready=it=>it.food&&it.sure&&it.k&&it.g>0&&it.g<=5000;
 const showSeg=f=>f&&((f.r&&f.c)||'mfclp'.includes(f.g)||f.only);
 function vals(it){return it.food&&it.k&&it.g?P.calc(it.food,it.k,it.g):null}
 const V=v=>`<b>${n0(v[0])} kcal</b>, proteine ${n1(v[1])}\u00a0g, carboidrati ${n1(v[2])}\u00a0g, grassi ${n1(v[3])}\u00a0g`;
+/* tra le proposte c'è un cibo che contiene tutte le parole dette? altrimenti si cerca anche online */
+const known=it=>{const w=P.norm(it.phrase).split(/[^a-z0-9]+/).filter(x=>x.length>3);return[it.food,...it.alts].some(f=>{const n=P.norm([f.n,f.s||'',...(f.a||[])].join(' '));return w.every(x=>n.includes(x.slice(0,-1)))})};
 function itemHTML(it,i){
   const f=it.food;let h=`<div class="it" data-i="${i}"><div class="h"><b>${f&&it.sure?esc(f.n)+(f.s?` <em>${esc(f.s)}</em>`:''):`«${esc(it.phrase)}»`}</b><button data-x="chg" aria-label="Cambia alimento"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>${editing?'':`<button data-x="rm" aria-label="Togli"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`}</div>`;
   if(it.meal&&!editing&&it.meal!==rMeal)h+=`<div class="mu">${MN[it.meal]}</div>`;
-  if(!f)return h+`<div class="msg">Non è nella banca dati. Cercalo tra i prodotti confezionati o crealo con i valori dell'etichetta.</div><div class="chips"><button data-x="off">Cerca prodotto</button><button data-x="pho">Fotografa l'etichetta</button><button data-x="new">Scrivi i valori</button></div></div>`;
-  if(!it.sure)return h+`<div class="msg">Quale intendi?</div><div class="chips">${[f,...it.alts].map((a,j)=>`<button data-x="pick" data-j="${j}">${esc(a.n)}${a.s?` <em>${esc(a.s)}</em>`:''}</button>`).join('')}<button data-x="chg">Altro…</button></div></div>`;
+  if(!f)return h+`<div class="msg">Non è nella banca dati. Scegli un prodotto trovato online, oppure usa l'etichetta: la prossima volta lo riconosco.</div><div data-onl="${esc(it.phrase)}" data-auto></div><div class="chips"><button data-x="off">Cerca con altre parole</button><button data-x="pho">Fotografa l'etichetta</button><button data-x="new">Scrivi i valori</button></div></div>`;
+  if(!it.sure)return h+`<div class="msg">Quale intendi?</div><div class="chips">${[f,...it.alts].map((a,j)=>`<button data-x="pick" data-j="${j}">${esc(a.n)}${a.s?` <em>${esc(a.s)}</em>`:''}</button>`).join('')}<button data-x="chg">Altro…</button><button data-x="onl">Prodotti confezionati</button></div><div data-onl="${esc(it.phrase)}" ${known(it)?'':'data-auto'}></div></div>`;
   h+=`<div class="ctl"><label class="gr ${it.g>0?'':'need'}"><input inputmode="decimal" data-g value="${it.g!=null?String(it.g).replace('.',','):''}" placeholder="0" aria-label="Grammi">g</label>`;
   if(showSeg(f))h+=`<div class="seg ${it.k?'':'need'}" role="group" aria-label="Peso a crudo o a cotto"><button data-x="r" class="${it.k==='r'?'on':''}" aria-pressed="${it.k==='r'}" ${f.r?'':'disabled'}>A crudo</button><button data-x="c" class="${it.k==='c'?'on':''}" aria-pressed="${it.k==='c'}" ${f.c?'':'disabled'}>A cotto</button></div>`;
   h+='</div><div data-live>'+live(it)+'</div>';return h+'</div>';
@@ -155,8 +157,15 @@ function drawReview(){
   $('ml').onclick=e=>{const b=e.target.closest('button');if(!b)return;rMeal=b.dataset.m;items.forEach(i=>i.meal=null);drawKeep()};
   if(!one)$('more').onclick=()=>{const keep=items,h=heard;openSearch(rMeal,f=>{items=keep;heard=h;items.push(mkItem({food:f,sure:true}));drawReview()},()=>{items=keep;heard=h;drawReview()})};
   if(one)$('del').onclick=()=>{const e=S.entries.find(x=>x.id===editing);S.entries=S.entries.filter(x=>x!==e);save();done();render();toast(`${e.n} eliminato`,()=>{S.entries.push(e);save();render()})};
-  $('ok').onclick=confirmItems;
+  $('ok').onclick=confirmItems;$('bd').querySelectorAll('[data-auto]').forEach(online);
 }
+/* alimento sconosciuto: si cerca da solo tra i prodotti confezionati; la scelta resta tra i cibi personali e viene ricordata */
+const onlC=new Map();
+async function online(box){const q=box.dataset.onl;if(!q||q.length<3)return;const show=l=>{if(box.isConnected)box.innerHTML=l.length?l.slice(0,4).map((o,j)=>`<button class="row" data-x="pon" data-j="${j}"><span class="t"><b>${esc(o.n)}</b><small>${n0(o.k)} kcal, P ${n1(o.p)} &ensp;C ${n1(o.c)} &ensp;G ${n1(o.f)} per 100 g</small></span></button>`).join('')+'<p class="mu">Da Open Food Facts, dati inseriti dagli utenti: confrontali con l\'etichetta.</p>':'<p class="mu">Nessun prodotto trovato online.</p>'};
+  if(onlC.has(q))return show(onlC.get(q));box.innerHTML='<p class="mu">Cerco online…</p>';
+  try{const l=pert(await offSearch(q),q);onlC.set(q,l);show(l)}catch(e){if(box.isConnected)box.innerHTML='<p class="mu">Ora non riesco a cercare online.</p>'}}
+/* prima i prodotti che contengono tutte le parole dette, i valori simili una volta sola */
+const pert=(l,q)=>{const w=P.norm(q).split(/[^a-z0-9]+/).filter(x=>x.length>2),h=o=>{const n=P.norm(o.n);return w.filter(x=>n.includes(x.slice(0,Math.max(4,x.length-1)))).length};const seen=new Set();return l.map((o,i)=>({o,i,h:h(o)})).filter(x=>x.h>=Math.ceil(w.length/2)&&x.h>0).sort((a,b)=>b.h-a.h||a.i-b.i).map(x=>x.o).filter(o=>{const k=P.norm(o.n)+'|'+o.k;return!seen.has(k)&&seen.add(k)})};
 function drawKeep(){const y=$('bd').scrollTop;drawReview();$('bd').scrollTop=y}
 function foot(){const ok=items.length&&items.every(ready),tot=items.reduce((a,i)=>a+((vals(i)||[0])[0]),0),left=items.filter(i=>!ready(i)).length;
   $('ok').disabled=!ok;$('ok').textContent=editing!==null?'Salva modifiche':ok?`Aggiungi ${n0(tot)} kcal`:items.length?`${left===1?'Manca un dato':`Mancano dati in ${left} alimenti`}`:'Niente da aggiungere'}
@@ -174,6 +183,8 @@ $('bd').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)
   const set=f=>{it.food=f;it.sure=true;it.learn=!!it.key;if(it.q)quant(it);stato(it)};
   if(x==='r'||x==='c'){it.want=x;it.miss=false;it.k=x;it.need=false;drawKeep()}
   else if(x==='rm'){items.splice(i,1);drawKeep()}
+  else if(x==='onl')online(box.querySelector('[data-onl]'));
+  else if(x==='pon'){const o=(onlC.get(box.querySelector('[data-onl]').dataset.onl)||[])[+b.dataset.j];if(o){set(addOff(o));drawKeep()}}
   else if(x==='pick'){set([it.food,...it.alts][+b.dataset.j]);drawKeep()}
   else{const keep=items,h=heard,ed=editing,back=()=>{items=keep;heard=h;editing=ed;drawReview()},cb=f=>{items=keep;heard=h;editing=ed;set(f);drawReview()};
     if(x==='chg')openSearch(rMeal,cb,back,it.sure?'':it.phrase);if(x==='off')openOff(it.phrase,cb,back);if(x==='new')openNew({n:it.phrase},cb,back);if(x==='pho')openPhoto({n:it.phrase},cb,back)}});

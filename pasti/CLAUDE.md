@@ -21,13 +21,15 @@ Online: https://luka2pac-cyber.github.io/trening/pasti/
 1. In `strumenti/genera.py` aggiungi una riga `F('Nome','gruppo',crudo,cotto,'alias1,alias2',{'pezzo':grammi})`. Il riferimento è l'ID della tabella svizzera (es. `'800'`) oppure `'u'` + nome USDA esatto. `None` se manca lo stato.
    Gruppi: `c` cereali, `l` legumi, `p` patate, `m` carne, `f` pesce (questi chiedono crudo/cotto); `v` verdura, `r` frutta, `e` uova, `o` altro.
 2. `cd strumenti && python3 genera.py` e poi `node prova.js`. Deve uscire «Tutto a posto».
+- Molte voci in blocco: elenco `Nome|gruppo|USDA crudo o pronto|USDA cotto|alias` in `genera.py`. I nomi mostrati sono in italiano. `ALIAS_CH`: altri nomi per le voci svizzere.
+- Un alimento sconosciuto viene cercato da solo online (Open Food Facts, `online()` in `app.js`): la scelta diventa un cibo personale e viene ricordata, senza aggiornare l'app.
 - `BASE` = nome semplice per i cibi generici, `SEMPLICI` = altri cibi da mostrare per primi, `CERCA` = parola con cui un cibo deve uscire per primo. La lista «Cibi base» è `STAPLE` in `app.js`.
 - L'`id` nasce dal primo nome in `F(...)`: non rinominarlo, usa `BASE`. Altrimenti si perdono le scelte ricordate.
 - USDA: i carboidrati totali sono già convertiti in disponibili (meno le fibre). Tabella svizzera: le voci per 100 ml sono convertite con la densità.
 
 ## Da non rompere
 - Il diario sta solo nel telefono, in `localStorage`, chiave `pasti_v1`. Non cambiare chiave o formato senza una migrazione: si perderebbero i pasti.
-- A ogni modifica pubblicata aumenta la versione in `sw.js` (`pasti-v10` -> `pasti-v11`), altrimenti il telefono può tenere file vecchi.
+- A ogni modifica pubblicata aumenta la versione in `sw.js` (`pasti-v11` -> `pasti-v12`), altrimenti il telefono può tenere file vecchi.
 - iPhone: il microfono deve partire direttamente dal tocco, campi di testo di almeno 16px, i fogli seguono `visualViewport` (tastiera), rispetta `safe-area-inset`.
 - Se l'app non è sicura di un alimento, del peso o di crudo/cotto, deve chiedere, non indovinare.
 - Colori: bordeaux `#6E1B33` e `#4A0F20`, cipria `#F7E6E1`, rosa `#FF5C93`. Caratteri: DM Serif Display e Manrope.
