@@ -40,29 +40,49 @@ function dial(kcal){
   $('dial').innerHTML=`<svg viewBox="0 0 340 262" aria-hidden="true">${s}<g id="needle" style="transform:rotate(${lastA}deg)"><path d="M170 ${c-R+3}l5 21h-10z" fill="#fff"/></g></svg><div class="read"><b>${n0(kcal)}</b><span>${lab}</span></div>`;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{const n=$('needle');if(n)n.style.transform=`rotate(${a}deg)`}));lastA=a;
 }
-/* il gluteo sulla linea: 0 = partenza, 1 = obiettivo; piatto, poi pompato, moscio se si supera */
-let gCur=0,gAnim;const mix=(a,b,t)=>a+(b-a)*t;
-function gluteo(f){
-  const over=f>1.0001,u=over?1:Math.pow(Math.max(0,f),1.15),s=over?Math.min(1,.55+(f-1)/.15*.45):0;
-  const W=mix(mix(14,27,u),21,s),top=-46,ym=mix(mix(-29,-29,u),-15,s),bot=mix(mix(-15,-12,u),-1,s),cl=mix(mix(-18,-20,u),-15,s),ww=mix(11.5,12.5,s),n=x=>x.toFixed(1);
-  const hip=mix(mix(.5,1.02,u),.42,s)*W+mix(5,0,Math.max(u,s)),lx=W*mix(.5,.56,s),up=mix(-41,-30,s);
-  const side=k=>`C${n(k*hip)} ${n(up)} ${n(k*W)} ${n(ym-9)} ${n(k*W)} ${n(ym)}`;
-  const body=`M0 ${top}L${n(ww)} ${top}${side(1)}C${n(W)} ${n(mix(ym+11,bot-1,s))} ${n(W*.8)} ${n(bot)} ${n(lx)} ${n(bot)}C${n(W*.2)} ${n(bot)} 1 ${n(mix(cl+5,cl+9,s))} 0 ${n(cl)}C-1 ${n(mix(cl+5,cl+9,s))} ${n(-W*.2)} ${n(bot)} ${n(-lx)} ${n(bot)}C${n(-W*.8)} ${n(bot)} ${n(-W)} ${n(mix(ym+11,bot-1,s))} ${n(-W)} ${n(ym)}C${n(-W)} ${n(ym-9)} ${n(-hip)} ${n(up)} ${n(-ww)} ${top}Z`;
-  const legs=k=>`<path d="M${n(k*W*.86)} -20L${n(k*W*.72)} 0H${n(k*3)}L${n(k*1.5)} -20Z" fill="#F2B79F"/>`;
-  let x=legs(1)+legs(-1)+`<path d="${body}" fill="${over?'#C9708E':'#FF5C93'}"/><path d="M${-ww-.6} ${top-1}h${n(2*ww+1.2)}v6h${n(-2*ww-1.2)}z" fill="${over?'#EBC9D3':'#fff'}"/><path d="M0 ${top+9}Q${n(mix(-1.6,0,s))} ${n((top+cl)/2)} 0 ${n(cl)}" fill="none" stroke="#4A0F20" stroke-opacity=".55" stroke-width="1.8" stroke-linecap="round"/>`;
-  if(!over&&u>.3)x+=[-1,1].map(k=>`<ellipse cx="${n(k*W*.56+2)}" cy="${n(ym-3)}" rx="${n(W*.13)}" ry="${n(W*.2)}" transform="rotate(${k*18} ${n(k*W*.56+2)} ${n(ym-3)})" fill="#fff" opacity="${n((u-.3)*.8)}"/>`).join('');
-  if(over)x+=[-1,1].map(k=>`<path d="M${n(k*W*.25)} ${n(bot-7)}q${n(k*W*.28)} 4 ${n(k*W*.55)} -.5M${n(k*W*.3)} ${n(bot-13)}q${n(k*W*.22)} 3 ${n(k*W*.42)} 0" fill="none" stroke="#4A0F20" stroke-opacity=".4" stroke-width="1.4" stroke-linecap="round"/>`).join('');
-  if(!over&&f>=.9)x+=[[-34,-42,5],[27,-55,5],[-36,-22,4]].map(([a,b,r])=>`<path d="M${a} ${b-r}Q${a} ${b} ${a+r} ${b}Q${a} ${b} ${a} ${b+r}Q${a} ${b} ${a-r} ${b}Q${a} ${b} ${a} ${b-r}Z" fill="#FFCF9E"/>`).join('');
-  return x}
+/* la pesca Booty Builder sulla linea: si pompa fino all'obiettivo, se lo supera scoppia */
+let gCur=0,gAnim;const mix=(a,b,t)=>a+(b-a)*t,F1=x=>x.toFixed(1);
+const CROWN='<path d="M-18 -2L-22 -22L-10 -13L0 -27L10 -13L22 -22L18 -2Z"/><rect x="-19" y="-3" width="38" height="5" rx="2"/><circle cx="-22" cy="-22.5" r="3"/><circle cy="-27" r="3"/><circle cx="22" cy="-22.5" r="3"/>';
+const STAR=(a,b,r)=>`<path d="M${a} ${b-r}Q${a} ${b} ${a+r} ${b}Q${a} ${b} ${a} ${b+r}Q${a} ${b} ${a-r} ${b}Q${a} ${b} ${a} ${b-r}Z" fill="#FFCF9E"/>`;
+const LEAF='M0 0C4 -9 13 -10 18 -6C14 1 6 4 0 0Z';
+function pesca(f,hot){
+  const n=F1,u=Math.pow(Math.max(0,Math.min(1,f)),1.1),W=mix(14,29,u),yT=mix(-31,-39,u),hu=mix(2,9,u),ym=mix(-19,-27,u),lx=W*.36,low=mix(-7,-9,u),king=f>=.95;
+  const body=`M0 ${n(yT)}C${n(W*.26)} ${n(yT-hu)} ${n(W*.93)} ${n(yT-hu*.6)} ${n(W)} ${n(ym)}C${n(W*1.04)} ${n(low)} ${n(lx+W*.3)} 0 ${n(lx)} 0H${n(-lx)}C${n(-lx-W*.3)} 0 ${n(-W*1.04)} ${n(low)} ${n(-W)} ${n(ym)}C${n(-W*.93)} ${n(yT-hu*.6)} ${n(-W*.26)} ${n(yT-hu)} 0 ${n(yT)}Z`;
+  return (king?`<g transform="translate(0 ${n(yT-3)}) scale(.5)" fill="#fff">${CROWN}</g>`:[1,-1].map(k=>`<path d="${LEAF}" transform="translate(0 ${n(yT+1)}) scale(${n(k*mix(.65,.9,u))} ${n(mix(.65,.9,u))}) rotate(-14)" fill="${k>0?'#9BD8B6':'#74BF97'}"/>`).join(''))
+   +`<path d="${body}" fill="url(#pg)"/>${hot?`<path d="${body}" fill="#FF1F4B" opacity="${n(hot*.6)}"/>`:''}<path d="M0 ${n(yT+.5)}C${n(mix(-2,-5.5,u))} ${n(yT*.68)} ${n(mix(-2,-5.5,u))} ${n(yT*.25)} -1 -1.5" fill="none" stroke="#4A0F20" stroke-opacity=".5" stroke-width="1.9" stroke-linecap="round"/><ellipse cx="${n(-W*.58)}" cy="${n(ym-5*u)}" rx="${n(W*.12)}" ry="${n(W*.2)}" transform="rotate(24 ${n(-W*.58)} ${n(ym-5*u)})" fill="#fff" opacity="${n(.15+.6*u)}"/>`
+   +(king&&!hot?STAR(-35,-40,5)+STAR(-37,-20,4)+STAR(20,-55,4.5):'')}
+/* resta il nocciolo in una pozza di succo, con la corona caduta */
+const nocciolo=t=>`<ellipse cy="4" rx="${F1(34*t)}" ry="${F1(5.5*t)}" fill="#FF9486"/><ellipse cx="-9" cy="3" rx="${F1(13*t)}" ry="${F1(2*t)}" fill="#FFC79B"/><g transform="translate(0 ${F1(-26*Math.sin(Math.PI*Math.min(1,t)))}) rotate(${F1(mix(-300,0,t))} 0 -11)"><path d="M0 -25C9 -21 12 -13 10 -6C8 1 3 3 0 3C-3 3 -8 1 -10 -6C-12 -13 -9 -21 0 -25Z" fill="#9A5638"/><path d="M0 -21C-3 -14 -3 -6 0 0M-5.500 -16C-7 -10 -6 -5 -4 -2M5.500 -16C7 -10 6 -5 4 -2" fill="none" stroke="#5E2E1D" stroke-width="1.600" stroke-linecap="round"/></g>`;
+const CH=[...Array(22)].map((_,i)=>{const a=-Math.PI*(.04+.92*((i*7)%22)/21),v=95+((i*37)%60);return{x:Math.cos(a)*v,y:Math.sin(a)*v,r:2.5+(i*5)%6,s:(i%2?1:-1)*(200+i*30),c:['#FF9486','#FFC79B','#FF5C93'][i%3],d:i%4===0}});
+function scoppio(t){ // t in secondi dallo scoppio
+  const o=Math.max(0,1-t/1.25),n=F1;let x='';
+  if(t<.3)x+=`<circle cy="-22" r="${n(20+t*300)}" fill="none" stroke="#fff" stroke-width="${n(9*(1-t/.3))}" opacity="${n(1-t/.3)}"/>`;
+  if(t<.14)x+=`<path d="${[...Array(18)].map((_,i)=>{const a=i*Math.PI/9,r=i%2?26:58;return(i?'L':'M')+n(r*Math.cos(a))+' '+n(-22+r*Math.sin(a))}).join('')}Z" fill="#FFF3D9"/>`;
+  x+=CH.map(c=>{const X=c.x*t*1.25,Y=-22+c.y*t*1.25+150*t*t;return c.d?`<circle cx="${n(X)}" cy="${n(Y)}" r="${n(c.r*.8)}" fill="${c.c}" opacity="${o.toFixed(2)}"/>`:`<path d="M${-c.r} 0Q0 ${n(-c.r*2)} ${c.r} 0Q0 ${n(c.r*.8)} ${-c.r} 0Z" transform="translate(${n(X)} ${n(Y)}) rotate(${n(c.s*t)})" fill="${c.c}" opacity="${o.toFixed(2)}"/>`}).join('');
+  const k=Math.min(1,t/.95);
+  x+=nocciolo(Math.min(1,Math.max(0,(t-.12)/.75)));
+  x+=`<g transform="translate(${n(-44*k)} ${n(-46*(1-k)-85*Math.sin(Math.PI*k)*(k<1?1:0)+2*k)}) rotate(${n(-385*k)}) scale(.5)" fill="#fff">${CROWN}</g>`;
+  return x+`<path d="${LEAF}" transform="translate(${n(24*k)} ${n(-40*(1-k)-50*Math.sin(Math.PI*k)*(k<1?1:0)+2*k)}) rotate(${n(360*k)}) scale(.8)" fill="#9BD8B6"/>`}
 function pista(kcal){
-  const goal=S.goal&&S.goal.k,B=$('glu');
-  if(!goal){B.innerHTML='<button class="lk" id="gSet">Imposta l\'obiettivo per far partire il gluteo</button>';$('gSet').onclick=openSet;gCur=0;return}
-  const f=Math.round(kcal)/goal,X0=30,X1=270,X2=330,XF=300,Y=66,xx=v=>v<=1?X0+(X1-X0)*v:X1+(X2-X1)*Math.min(1,(v-1)/.15);
-  const say=f===0?'Pronto a partire':f<.3?'Ancora piatto':f<.7?'Comincia a pomparsi':f<.9?'Quasi al massimo':f<=1?'Pompato al massimo':'È diventato moscio';
-  B.innerHTML=`<svg viewBox="0 0 350 84" role="img" aria-label="${say}: ${n0(f*100)}% dell'obiettivo"><path d="M${X0} ${Y+4}H${X2}" stroke="rgba(247,230,225,.2)" stroke-width="8" stroke-linecap="round"/><path d="M${XF} ${Y+4}H${X2}" stroke="#C9708E" stroke-opacity=".5" stroke-width="8" stroke-linecap="round"/><path id="gTr" stroke-width="8" stroke-linecap="round"/>${[.25,.5,.75].map(v=>`<path d="M${xx(v)} ${Y+1}v6" stroke="#4A0F20" stroke-width="2"/>`).join('')}<path d="M${XF} ${Y+8}V${Y-32}" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M${XF} ${Y-32}h17l-4.5 5.5 4.5 5.5h-17z" fill="#FFCF9E"/><g id="gBo"></g></svg><p><b>${say}</b><span>${n0(f*100)}% di ${n0(goal)} kcal</span></p>`;
-  const draw=v=>{const g=$('gBo');if(!g)return;g.setAttribute('transform',`translate(${xx(v).toFixed(1)} ${Y})`);g.innerHTML=gluteo(v);$('gTr').setAttribute('d',`M${X0} ${Y+4}H${xx(v).toFixed(1)}`);$('gTr').setAttribute('stroke',v>1?'#C9708E':'#FF5C93')};
-  cancelAnimationFrame(gAnim);const from=gCur,to=Math.min(1.15,f),t0=performance.now(),dur=matchMedia('(prefers-reduced-motion: reduce)').matches?0:1200;
-  draw(from);const step=now=>{const k=dur?Math.max(0,Math.min(1,(now-t0)/dur)):1;gCur=k<1?from+(to-from)*(1-Math.pow(1-k,3)):to;draw(gCur);if(k<1)gAnim=requestAnimationFrame(step)};gAnim=requestAnimationFrame(step);
+  const goal=S.goal&&S.goal.k,B=$('glu');cancelAnimationFrame(gAnim);
+  if(!goal){B.innerHTML='<button class="lk" id="gSet">Imposta l\'obiettivo per far partire la pesca</button>';$('gSet').onclick=openSet;gCur=0;return}
+  const f=Math.round(kcal)/goal,over=f>1,X0=30,X1=270,X2=330,XF=303,Y=66,xx=v=>X0+(X1-X0)*Math.min(1,v),n=F1;
+  const say=f===0?'Pronta a partire':f<.3?'Ancora piatta':f<.7?'Comincia a pomparsi':f<.95?'Quasi al massimo':f<=1?'Pompata al massimo!':'È scoppiata!';
+  B.innerHTML=`<button id="gTap" aria-label="${say} ${n0(f*100)}% dell'obiettivo"><svg viewBox="0 0 350 84" aria-hidden="true"><defs><radialGradient id="pg" cx=".32" cy=".3" r=".85"><stop offset="0" stop-color="#FFC79B"/><stop offset=".55" stop-color="#FF9486"/><stop offset="1" stop-color="#FF5C93"/></radialGradient></defs><path d="M${X0} ${Y+4}H${X2}" stroke="rgba(247,230,225,.2)" stroke-width="8" stroke-linecap="round"/><path id="gTr" stroke="#FF5C93" stroke-width="8" stroke-linecap="round"/>${[.25,.5,.75].map(v=>`<path d="M${xx(v)} ${Y+1}v6" stroke="#4A0F20" stroke-width="2"/>`).join('')}<g id="gFl"><path d="M${XF} ${Y+8}V${Y-32}" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M${XF} ${Y-32}h17l-4.5 5.5 4.5 5.5h-17z" fill="#FFCF9E"/></g><g id="gBo"></g></svg></button><p><b id="gSay">${say}</b><span>${n0(f*100)}% di ${n0(goal)} kcal</span></p>`;
+  const G=$('gBo'),put=(v,inner,tr)=>{G.setAttribute('transform',`translate(${n(xx(v))} ${Y}) ${tr||''}`);G.innerHTML=inner;$('gTr').setAttribute('d',`M${X0} ${Y+4}H${n(xx(v))}`)};
+  const end=()=>{$('gTr').setAttribute('d',`M${X0} ${Y+4}H${X2}`);$('gFl').setAttribute('transform',`rotate(16 ${XF} ${Y+8})`);put(1,scoppio(3));$('gTr').setAttribute('d',`M${X0} ${Y+4}H${X2}`);$('gSay').textContent=say;gCur=1};
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,pk=day+'|'+goal;
+  const play=from=>{cancelAnimationFrame(gAnim);const to=Math.min(1,f),walk=Math.abs(to-from)<.005?0:1100,t0=performance.now();let boom=false;$('gFl').removeAttribute('transform');if(over)$('gSay').textContent='Attenzione…';
+    const step=now=>{if(!G.isConnected)return;const t=Math.max(0,now-t0);
+      if(t<walk){const k=t/walk;gCur=from+(to-from)*(1-Math.pow(1-k,3));put(gCur,pesca(gCur),`rotate(${n(Math.sin(t/75)*7*(1-k))})`)}
+      else if(!over){const k=Math.min(1,(t-walk)/700),j=Math.sin(k*Math.PI*4)*.13*(1-k);gCur=to;put(to,pesca(to),`scale(${(1+j).toFixed(3)} ${(1-j).toFixed(3)})`);if(k>=1)return}
+      else{const w=t-walk;if(w<950){const k=w/950;put(1,pesca(1,k),`translate(${n(Math.sin(w/16)*3.2*k)} 0) scale(${(1+.55*k*k+Math.sin(w/45)*.03).toFixed(3)})`)}
+        else{const q=(w-950)/1000;if(!boom){boom=true;flag('pop',pk);$('gSay').textContent=say;$('gFl').setAttribute('transform',`rotate(16 ${XF} ${Y+8})`);if(navigator.vibrate)navigator.vibrate([60,40,120]);const H=document.querySelector('.hero .wrap');if(H.animate)H.animate([0,-7,6,-4,3,0].map((d,i)=>({transform:`translate(${d}px,${i%2?3:0}px)`})),{duration:380})}
+          put(1,scoppio(q));$('gTr').setAttribute('d',`M${X0} ${Y+4}H${X2}`);if(q>=1.3){end();return}}}
+      gAnim=requestAnimationFrame(step)};gAnim=requestAnimationFrame(step)};
+  if(over){if(calm||flag('pop')===pk)end();else{if(scrollY>40)scrollTo({top:0,behavior:'smooth'});put(gCur,pesca(gCur));play(gCur)}}
+  else{if((flag('pop')||'').startsWith(day+'|'))flag('pop',null);if(calm){gCur=f;put(f,pesca(f))}else{put(gCur,pesca(gCur));play(gCur)}}
+  $('gTap').onclick=()=>{if(!calm)play(over?.8:f)};
 }
 function render(){
   $('day').textContent=dayName(day);
@@ -221,30 +241,43 @@ function openOff(q,cb,back){
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const DIC='Tocca il microfono sulla tastiera e parla. Se non c\'è: Impostazioni, Generali, Tastiera, Abilita dettatura.';
 const MIC={'not-allowed':'Il microfono non è autorizzato. Abilitalo nelle impostazioni del sito, oppure usa il microfono della tastiera.','service-not-allowed':'Il riconoscimento vocale qui non è disponibile. Usa il microfono della tastiera.','network':'Il riconoscimento vocale ha bisogno di internet.','audio-capture':'Non riesco a usare il microfono: forse lo usa un\'altra app.','language-not-supported':'Il riconoscimento vocale in italiano non è disponibile su questo telefono.'};
-let rec=null,parts=[],interim='',act=false,empty=0,lMeal=null;
+let rec=null,parts=[],interim='',act=false,empty=0,lMeal=null,quick=0;
+flag('sr',null);flag('srok',null); // vecchio blocco permanente: tolto
+/* solo se iOS dice due volte di fila che il servizio non esiste si passa subito alla tastiera, e si riprova dopo un giorno */
+const blocked=()=>{const[n,t]=(flag('voce')||'0|0').split('|').map(Number);return n>=2&&Date.now()-t<864e5};
 const said=()=>(parts.join(' , ')+(interim?' '+interim:'')).trim();
 function lisDraw(){const t=said();$('lisT').innerHTML=t?esc(t.replace(/ , /g,', ')):'<span class="ex">«120 grammi di pasta a crudo, 150 grammi di petto di pollo a cotto e un cucchiaio d\'olio»<br><br>Puoi fare pause. Quando hai finito tocca Fatto.</span>';$('lisT').scrollTop=1e6}
+function lisState(on,msg){$('lis').classList.toggle('pau',!on);$('lisH').textContent=on?'Dimmi cosa hai mangiato':said()?'Mi sono fermato':'Non ti sento';$('lisM').textContent=msg||'';$('lisGo').hidden=on;$('lisOk').hidden=!on&&!said()}
 function listen(meal){lMeal=meal||nowMeal();
-  if(!SR||(IOS&&flag('sr')==='no')){openText('',IOS?DIC:'Questo browser non riconosce la voce da solo: usa il microfono della tastiera.',!!SR);return}
-  parts=[];interim='';act=true;empty=0;lisDraw();$('lis').classList.add('on');history.pushState({sh:1},'');start()}
-function start(){const r=rec=new SR();r.lang='it-IT';r.interimResults=true;r.continuous=IOS;r.maxAlternatives=1;let fin='',err=null,alive=false;
-  const giveUp=()=>{if(rec!==r)return;rec=null;act=false;try{r.abort()}catch(e){}const t=said();lisHide();if(t){openReview(t,lMeal);return}flag('sr','no');openText('',DIC,true)};
-  if(IOS)setTimeout(()=>{if(!alive&&act)giveUp()},flag('srok')?4000:20000);
+  if(!SR||(IOS&&blocked())){openText('',IOS?DIC:'Questo browser non riconosce la voce da solo: usa il microfono della tastiera.',!!SR);return}
+  parts=[];$('lis').classList.add('on');history.pushState({sh:1},'');resume()}
+/* va chiamata direttamente dal tocco: iOS non avvia il microfono altrimenti */
+function resume(){interim='';act=true;empty=0;quick=0;const o=rec;rec=null;if(o)try{o.abort()}catch(e){}lisDraw();lisState(true);start()}
+function pause(msg,code){act=false;const o=rec;rec=null;if(o)try{o.abort()}catch(e){}if(interim){parts.push(interim);interim=''}lisDraw();lisState(false,msg+(code?` (${code})`:''))}
+function start(){let r;try{r=rec=new SR()}catch(e){pause('Il microfono non si avvia.',e.name);return}
+  r.lang='it-IT';r.interimResults=true;r.continuous=IOS;r.maxAlternatives=1;let fin='',err=null,alive=false;const t0=Date.now();
+  setTimeout(()=>{if(rec===r&&!alive&&act)pause('Il microfono non risponde. Se iPhone ti ha chiesto il permesso, tocca Consenti e riprova. Se succede ancora, chiudi l\'app dal selettore e riaprila.','nessuna risposta')},12000);
   r.onstart=r.onaudiostart=()=>{alive=true};
-  r.onresult=ev=>{alive=true;if(IOS){flag('sr',null);flag('srok','1')}let f='',t='';for(const x of ev.results)(x.isFinal?f+=x[0].transcript+' ':t+=x[0].transcript+' ');fin=f.trim();interim=(f+t).trim();if(act)lisDraw()};
-  r.onerror=e=>{err=e.error};
-  r.onend=()=>{if(rec!==r)return;rec=null;const got=fin||interim;interim='';if(got){parts.push(got);empty=0}else empty++;
-    if(!act){finish();return}lisDraw();
-    if(err&&MIC[err]){const t=said();act=false;lisHide();if(t)openReview(t,lMeal);else if(IOS&&err!=='network'){flag('sr','no');openText('',DIC,true)}else openText('',MIC[err]);return}
-    if(empty>=(IOS?1:3)){if(parts.length){act=false;finish()}else{act=false;lisHide();if(IOS)openText('',DIC,true);else toast('Non ho sentito niente. Tocca il microfono e riprova.')}return}
-    try{start()}catch(e){act=false;finish()}};
-  try{r.start()}catch(e){rec=null;act=false;lisHide();openText('',IOS?DIC:'Non riesco ad avviare il microfono. Usa quello della tastiera.',IOS)}}
+  r.onresult=ev=>{if(rec!==r)return;alive=true;flag('voce',null);let f='',t='';for(const x of ev.results)(x.isFinal?f+=x[0].transcript+' ':t+=x[0].transcript+' ');fin=f.trim();interim=(f+t).trim();lisDraw()};
+  r.onerror=e=>{err=e.error||'errore'};
+  r.onend=()=>{if(rec!==r)return;rec=null;const got=interim||fin;interim='';if(got){parts.push(got);empty=0}else empty++;
+    if(!act){finish();return}
+    if(err==='service-not-allowed'&&!got&&!parts.length){const n=+(flag('voce')||'0').split('|')[0]+1;flag('voce',n+'|'+Date.now());pause('iPhone non concede la voce a questa app. Usa la tastiera: tocca il suo microfono e parla.',err);return}
+    if(err&&MIC[err]){parts.length&&err==='not-allowed'?pause('Tocca Riprendi per continuare, o Fatto se hai finito.'):pause(MIC[err],err);return}
+    // sessione precedente non ancora chiusa: un secondo tentativo, poi pausa
+    if(!got&&Date.now()-t0<1200){if(quick++<1){setTimeout(()=>{if(act&&!rec)start()},350);return}pause('Il microfono si è chiuso subito. Tocca per riprovare.',err||'chiuso');return}
+    if(empty>=(IOS?1:3)){pause(parts.length?'Tocca Riprendi per continuare, o Fatto se hai finito.':'Tocca Riprendi e parla vicino al telefono.');return}
+    start()};
+  try{r.start()}catch(e){rec=null;pause('Il microfono non si avvia.',e.name)}}
 function lisHide(){if($('lis').classList.contains('on')){$('lis').classList.remove('on');if(history.state&&history.state.sh)history.replaceState(null,'')}}
-function finish(){const t=said();lisHide();if(t)openReview(t,lMeal);else toast('Non ho sentito niente. Tocca il microfono e riprova.')}
-function endListen(ok){act=false;const r=rec;if(!ok){rec=null;if(r)try{r.abort()}catch(e){}$('lis').classList.remove('on');return}if(r){try{r.stop()}catch(e){}setTimeout(()=>{if(rec===r){rec=null;finish()}},1500)}else finish()}
-$('lisOk').onclick=()=>endListen(true);$('lisNo').onclick=()=>{endListen(false);if(history.state&&history.state.sh)history.back()};
+function finish(){const t=said();if(t){lisHide();openReview(t,lMeal)}else pause('Tocca Riprendi e parla vicino al telefono.')}
+function endListen(ok){const r=rec;act=false;if(!ok){rec=null;if(r)try{r.abort()}catch(e){}$('lis').classList.remove('on');return}if(r){try{r.stop()}catch(e){}setTimeout(()=>{if(rec===r){rec=null;try{r.abort()}catch(e){}finish()}},1500)}else finish()}
+$('lisOk').onclick=()=>endListen(true);$('lisGo').onclick=resume;$('lisNo').onclick=()=>{endListen(false);if(history.state&&history.state.sh)history.back()};
 $('mic').onclick=()=>listen();$('lisKb').onclick=()=>{const t=said();endListen(false);if(history.state&&history.state.sh)history.replaceState(null,'');openText(t,IOS?DIC:'')};
-function openText(t,msg,retry){items=[];sheet('Scrivi cosa hai mangiato',(msg?`<div class="msg" style="margin:0 0 12px">${msg}</div>`:'')+`<textarea class="heard" id="tx" rows="5" placeholder="120 grammi di pasta a crudo, 150 grammi di petto di pollo a cotto e un cucchiaio d'olio"></textarea>`,`<button class="go" id="txk">Continua</button>${retry?'<button class="lk" id="txr" style="display:block;margin:8px auto 0">Prova il microfono dell\'app</button>':''}`);if(retry)$('txr').onclick=()=>{const m=lMeal;flag('sr',null);close();setTimeout(()=>listen(m),350)};$('tx').value=t;$('txk').onclick=()=>{const v=$('tx').value.trim();if(v)openReview(v,lMeal||nowMeal())};$('tx').focus()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&act)pause('Tocca Riprendi per continuare.')});
+function openText(t,msg,retry){items=[];sheet('Scrivi cosa hai mangiato',(msg?`<div class="msg" style="margin:0 0 12px">${msg}</div>`:'')+`<textarea class="heard" id="tx" rows="5" placeholder="120 grammi di pasta a crudo, 150 grammi di petto di pollo a cotto e un cucchiaio d'olio"></textarea>`,`<button class="go" id="txk">Continua</button>${retry?'<button class="lk" id="txr" style="display:block;margin:8px auto 0">Prova il microfono dell\'app</button>':''}`);
+  if(retry)$('txr').onclick=()=>{flag('voce',null);hide();if(history.state&&history.state.sh)history.replaceState(null,'');listen(lMeal)};
+  $('tx').value=t;$('txk').onclick=()=>{const v=$('tx').value.trim();if(v)openReview(v,lMeal||nowMeal())};$('tx').focus()}
 $('txB').onclick=()=>{lMeal=nowMeal();openText('')};$('srB').onclick=()=>openSearch();
 
 /* ---------- settimana ---------- */
