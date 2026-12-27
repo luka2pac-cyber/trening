@@ -1,0 +1,10 @@
+// Controllo rapido di riconoscimento e valori. Uso: node prova.js   oppure   node prova.js "120 g di pasta cruda e 2 uova"
+const F=require('../foods.js'),P=require('../parse.js'),I=P.Index(F);
+const show=t=>P.parse(t,I).forEach(e=>{const g=P.grams(e.q,e.food,{}),s=P.stateOf(e.food,e.state),v=e.food&&s.k&&g.g?P.calc(e.food,s.k,g.g):null;console.log(`  ${e.food?e.food.n:'NON TROVATO: '+e.phrase}${e.sure?'':' (chiede quale)'} | ${g.g??'chiede i grammi'} g | ${s.k==='c'?'cotto':s.k==='r'?'crudo/pronto':'chiede crudo o cotto'} | ${v?Math.round(v[0])+' kcal':'-'}`)});
+if(process.argv[2]){show(process.argv[2]);process.exit()}
+// [frase, nome atteso, stato atteso, kcal attese]  -  '?' = deve chiedere
+const T=[['120 grammi di pasta a crudo','Pasta','r',424],['150 g di petto di pollo alla griglia','Petto di pollo','c',197],['200 grammi di riso normale cotto','Riso','c',230],["un cucchiaio d'olio","Olio d'oliva",'r',81],['3 uova','Uovo','r',213],['due uova sode','Uovo','c',157],['60 g di avena',"Fiocchi d'avena",'r',223],['100 g di macinato crudo','Carne macinata','r',154],['un etto e mezzo di prosciutto crudo','Prosciutto crudo','r',344],['25 grammi di whey','Proteine in polvere','r',88],['100 g di tonno al naturale','Tonno al naturale, sgocciolato','r',117],['200 g di patate bollite','Patate','c',154],['pizza prosciutto e funghi 300 grammi','Pizza Prosciutto e Funghi, cotta nel forno','c',615],['100 g di pollo','?'],['100 g di tonno','?'],['100 g di yogurt greco','?']];
+let bad=0;for(const [t,n,k,kc] of T){const e=P.parse(t,I)[0],s=P.stateOf(e.food,e.state).k,g=P.grams(e.q,e.food,{}).g;const ok=n==='?'?!e.sure:e.sure&&e.food.n===n&&s===k&&Math.abs(P.calc(e.food,s,g)[0]-kc)<1;if(!ok){bad++;console.log('ERRORE:',t);show(t)}}
+const ids=F.map(f=>f.id);if(new Set(ids).size!==ids.length){bad++;console.log('ERRORE: id doppi')}
+for(const f of F)for(const k of['r','c'])if(f[k]&&(f[k].length!==5||f[k].some(x=>!(x>=0))||f[k][0]>902)){bad++;console.log('ERRORE valori:',f.n,f[k])}
+console.log(bad?bad+' errori':`Tutto a posto: ${T.length} frasi, ${F.length} alimenti`);process.exit(bad?1:0);
