@@ -2,6 +2,13 @@
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MEALS=[['colazione','Colazione'],['pranzo','Pranzo'],['cena','Cena'],['spuntini','Spuntini']],MN=Object.fromEntries(MEALS);
 const KEY='pasti_v1';
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),HOME=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+const flag=(k,v)=>{try{if(v===undefined)return localStorage.getItem('pasti_'+k);v===null?localStorage.removeItem('pasti_'+k):localStorage.setItem('pasti_'+k,v)}catch(e){}return null};
+document.addEventListener('touchstart',()=>{},{passive:true}); // attiva :active su iOS
+/* la tastiera di iOS copre la pagina senza ridimensionarla: il foglio segue l'area visibile */
+const VV=window.visualViewport;function fit(){if(!VV)return;const st=document.documentElement.style,kb=innerHeight-VV.height>120;st.setProperty('--vh',VV.height+'px');st.setProperty('--vt',Math.max(0,VV.offsetTop)+'px');document.documentElement.classList.toggle('kb',kb)}
+if(VV){VV.addEventListener('resize',fit);VV.addEventListener('scroll',fit);fit()}
+let lockY=0;function lock(on){const b=document.body;if(on&&!b.classList.contains('lock')){lockY=scrollY;b.style.top=-lockY+'px';b.classList.add('lock')}else if(!on&&b.classList.contains('lock')){b.classList.remove('lock');b.style.top='';scrollTo(0,lockY)}}
 let S={entries:[],foods:[],goal:null,prof:null,memo:{},pieces:{}};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast('Spazio del telefono pieno: il dato non è stato salvato');return false}}
@@ -38,12 +45,13 @@ function render(){
   const E=ofDay(day),T=sum(E),G=S.goal||{};
   dial(T[0]);
   $('mac').innerHTML=[['Proteine',T[1],G.p,'#FF5C93'],['Carboidrati',T[2],G.c,'#FFCF9E'],['Grassi',T[3],G.f,'#9BD8B6']].map(([n,v,g,c])=>`<div><b>${n0(v)}${g?` <small>/ ${n0(g)} g</small>`:' <small>g</small>'}</b>${n}<i><u style="background:${c};width:${g?Math.min(100,v/g*100):(T[1]+T[2]+T[3]>0?v/(T[1]+T[2]+T[3])*100:0)}%"></u></i></div>`).join('');
-  $('meals').innerHTML=MEALS.map(([m,n])=>{const l=E.filter(e=>e.m===m),y=S.entries.filter(e=>e.d===addD(day,-1)&&e.m===m);
+  $('meals').innerHTML=(IOS&&!HOME&&!flag('inst')?`<aside class="inst"><b>Installala prima di iniziare</b><p>Tocca <svg class="i" viewBox="0 0 24 24" aria-label="Condividi"><path d="M12 15V3M8 6.5 12 3l4 3.5M7 10H5v11h14V10h-2"/></svg> Condividi e poi «Aggiungi alla schermata Home». Usa sempre l'icona sulla Home: lì il diario è separato da quello di Safari, che può cancellare i dati.</p><button class="lk" data-inst>Ho capito</button></aside>`:'')+MEALS.map(([m,n])=>{const l=E.filter(e=>e.m===m),y=S.entries.filter(e=>e.d===addD(day,-1)&&e.m===m);
     return`<section class="meal"><div class="mh"><h2>${n}</h2>${l.length?`<span>${n0(sum(l)[0])} kcal</span>`:''}<button class="plus" data-add="${m}" aria-label="Aggiungi a ${n}"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>`+
     (l.length?l.map(e=>{const v=val(e);return`<button class="row" data-ed="${e.id}"><span class="t"><b>${esc(e.n)}</b><small>${n1(e.g)} g${e.k==='c'?' a cotto':e.k==='r'?' a crudo':''} <span class="nb">P ${n1(v[1])}</span> <span class="nb">C ${n1(v[2])}</span> <span class="nb">G ${n1(v[3])}</span></small></span><span class="k">${n0(v[0])}</span></button>`}).join(''):`<div class="none"><span>Ancora niente</span>${y.length?`<button class="lk" data-rep="${m}">Ripeti ${dayName(addD(day,-1)).toLowerCase()}</button>`:''}</div>`)+'</section>'}).join('');
 }
 $('meals').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;
-  if(b.dataset.add)openSearch(b.dataset.add);
+  if(b.dataset.inst!==undefined){flag('inst','1');render()}
+  else if(b.dataset.add)openSearch(b.dataset.add);
   else if(b.dataset.ed)openEdit(b.dataset.ed);
   else if(b.dataset.rep){const add=S.entries.filter(e=>e.d===addD(day,-1)&&e.m===b.dataset.rep).map(e=>({...e,id:uid(),d:day}));commit(add)}};
 function commit(add){S.entries.push(...add);save();render();const ids=new Set(add.map(e=>e.id));toast(add.length===1?`${add[0].n} aggiunto`:`${add.length} alimenti aggiunti`,()=>{S.entries=S.entries.filter(e=>!ids.has(e.id));save();render()})}
@@ -53,8 +61,8 @@ function nowMeal(){const h=new Date().getHours()+new Date().getMinutes()/60;retu
 /* ---------- foglio ---------- */
 let onClose=null;
 function sheet(title,body,foot){$('toast').classList.remove('on');if(onClose){onClose();onClose=null}$('shT').textContent=title;$('bd').innerHTML=body;$('ft').innerHTML=foot||'';$('ft').style.display=foot?'':'none';$('bd').scrollTop=0;
-  if(!$('ov').classList.contains('on')){$('ov').classList.add('on');document.body.style.overflow='hidden';history.pushState({sh:1},'')}}
-function hide(){if(onClose){onClose();onClose=null}$('ov').classList.remove('on');document.body.style.overflow=''}
+  if(!$('ov').classList.contains('on')){$('ov').classList.add('on');lock(true);history.pushState({sh:1},'')}}
+function hide(){if(onClose){onClose();onClose=null}$('ov').classList.remove('on');lock(false)}
 function close(){if($('ov').classList.contains('on')){hide();if(history.state&&history.state.sh)history.back()}}
 addEventListener('popstate',()=>{if($('lis').classList.contains('on'))endListen(false);else hide()});
 $('shX').onclick=close;$('ov').onclick=e=>{if(e.target===$('ov')&&!items.length)close()};
@@ -68,7 +76,7 @@ function stato(it){const s=P.stateOf(it.food,it.want);it.k=s.k;it.need=!!s.need;
 const ready=it=>it.food&&it.sure&&it.k&&it.g>0&&it.g<=5000;
 const showSeg=f=>f&&((f.r&&f.c)||'mfclp'.includes(f.g)||f.only);
 function vals(it){return it.food&&it.k&&it.g?P.calc(it.food,it.k,it.g):null}
-const V=v=>`<b>${n0(v[0])} kcal</b>, proteine ${n1(v[1])} g, carboidrati ${n1(v[2])} g, grassi ${n1(v[3])} g`;
+const V=v=>`<b>${n0(v[0])} kcal</b>, proteine ${n1(v[1])}\u00a0g, carboidrati ${n1(v[2])}\u00a0g, grassi ${n1(v[3])}\u00a0g`;
 function itemHTML(it,i){
   const f=it.food;let h=`<div class="it" data-i="${i}"><div class="h"><b>${f&&it.sure?esc(f.n):`«${esc(it.phrase)}»`}</b><button data-x="chg" aria-label="Cambia alimento"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>${editing?'':`<button data-x="rm" aria-label="Togli"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`}</div>`;
   if(it.meal&&!editing&&it.meal!==rMeal)h+=`<div class="mu">${MN[it.meal]}</div>`;
@@ -187,28 +195,32 @@ function openOff(q,cb,back){
 
 /* ---------- voce ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const DIC='Tocca il microfono sulla tastiera e parla. Se non c\'è: Impostazioni, Generali, Tastiera, Abilita dettatura.';
 const MIC={'not-allowed':'Il microfono non è autorizzato. Abilitalo nelle impostazioni del sito, oppure usa il microfono della tastiera.','service-not-allowed':'Il riconoscimento vocale qui non è disponibile. Usa il microfono della tastiera.','network':'Il riconoscimento vocale ha bisogno di internet.','audio-capture':'Non riesco a usare il microfono: forse lo usa un\'altra app.','language-not-supported':'Il riconoscimento vocale in italiano non è disponibile su questo telefono.'};
 let rec=null,parts=[],interim='',act=false,empty=0,lMeal=null;
 const said=()=>(parts.join(' , ')+(interim?' '+interim:'')).trim();
 function lisDraw(){const t=said();$('lisT').innerHTML=t?esc(t.replace(/ , /g,', ')):'<span class="ex">«120 grammi di pasta a crudo, 150 grammi di petto di pollo a cotto e un cucchiaio d\'olio»<br><br>Puoi fare pause. Quando hai finito tocca Fatto.</span>';$('lisT').scrollTop=1e6}
 function listen(meal){lMeal=meal||nowMeal();
-  if(!SR){openText('','Questo browser non riconosce la voce da solo: tocca qui sotto e usa il microfono della tastiera.');return}
+  if(!SR||(IOS&&flag('sr')==='no')){openText('',IOS?DIC:'Questo browser non riconosce la voce da solo: usa il microfono della tastiera.',!!SR);return}
   parts=[];interim='';act=true;empty=0;lisDraw();$('lis').classList.add('on');history.pushState({sh:1},'');start()}
-function start(){const r=rec=new SR();r.lang='it-IT';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;let fin='',err=null;
-  r.onresult=ev=>{let f='',t='';for(const x of ev.results)(x.isFinal?f+=x[0].transcript+' ':t+=x[0].transcript+' ');fin=f.trim();interim=(f+t).trim();if(act)lisDraw()};
+function start(){const r=rec=new SR();r.lang='it-IT';r.interimResults=true;r.continuous=IOS;r.maxAlternatives=1;let fin='',err=null,alive=false;
+  const giveUp=()=>{if(rec!==r)return;rec=null;act=false;try{r.abort()}catch(e){}const t=said();lisHide();if(t){openReview(t,lMeal);return}flag('sr','no');openText('',DIC,true)};
+  if(IOS)setTimeout(()=>{if(!alive&&act)giveUp()},flag('srok')?4000:20000);
+  r.onstart=r.onaudiostart=()=>{alive=true};
+  r.onresult=ev=>{alive=true;if(IOS){flag('sr',null);flag('srok','1')}let f='',t='';for(const x of ev.results)(x.isFinal?f+=x[0].transcript+' ':t+=x[0].transcript+' ');fin=f.trim();interim=(f+t).trim();if(act)lisDraw()};
   r.onerror=e=>{err=e.error};
   r.onend=()=>{if(rec!==r)return;rec=null;const got=fin||interim;interim='';if(got){parts.push(got);empty=0}else empty++;
     if(!act){finish();return}lisDraw();
-    if(err&&MIC[err]){const t=said();act=false;lisHide();t?openReview(t,lMeal):openText('',MIC[err]);return}
-    if(empty>=3){if(parts.length){act=false;finish()}else{act=false;lisHide();toast('Non ho sentito niente. Tocca il microfono e riprova.')}return}
+    if(err&&MIC[err]){const t=said();act=false;lisHide();if(t)openReview(t,lMeal);else if(IOS&&err!=='network'){flag('sr','no');openText('',DIC,true)}else openText('',MIC[err]);return}
+    if(empty>=(IOS?1:3)){if(parts.length){act=false;finish()}else{act=false;lisHide();if(IOS)openText('',DIC,true);else toast('Non ho sentito niente. Tocca il microfono e riprova.')}return}
     try{start()}catch(e){act=false;finish()}};
-  try{r.start()}catch(e){rec=null;act=false;lisHide();openText('','Non riesco ad avviare il microfono. Usa quello della tastiera.')}}
+  try{r.start()}catch(e){rec=null;act=false;lisHide();openText('',IOS?DIC:'Non riesco ad avviare il microfono. Usa quello della tastiera.',IOS)}}
 function lisHide(){if($('lis').classList.contains('on')){$('lis').classList.remove('on');if(history.state&&history.state.sh)history.replaceState(null,'')}}
 function finish(){const t=said();lisHide();if(t)openReview(t,lMeal);else toast('Non ho sentito niente. Tocca il microfono e riprova.')}
 function endListen(ok){act=false;const r=rec;if(!ok){rec=null;if(r)try{r.abort()}catch(e){}$('lis').classList.remove('on');return}if(r){try{r.stop()}catch(e){}setTimeout(()=>{if(rec===r){rec=null;finish()}},1500)}else finish()}
 $('lisOk').onclick=()=>endListen(true);$('lisNo').onclick=()=>{endListen(false);if(history.state&&history.state.sh)history.back()};
-$('mic').onclick=()=>listen();
-function openText(t,msg){items=[];sheet('Scrivi cosa hai mangiato',(msg?`<div class="msg" style="margin:0 0 12px">${msg}</div>`:'')+`<textarea class="heard" id="tx" rows="5" placeholder="120 grammi di pasta a crudo, 150 grammi di petto di pollo a cotto e un cucchiaio d'olio"></textarea>`,'<button class="go" id="txk">Continua</button>');$('tx').value=t;$('txk').onclick=()=>{const v=$('tx').value.trim();if(v)openReview(v,lMeal||nowMeal())};$('tx').focus()}
+$('mic').onclick=()=>listen();$('lisKb').onclick=()=>{const t=said();endListen(false);if(history.state&&history.state.sh)history.replaceState(null,'');openText(t,IOS?DIC:'')};
+function openText(t,msg,retry){items=[];sheet('Scrivi cosa hai mangiato',(msg?`<div class="msg" style="margin:0 0 12px">${msg}</div>`:'')+`<textarea class="heard" id="tx" rows="5" placeholder="120 grammi di pasta a crudo, 150 grammi di petto di pollo a cotto e un cucchiaio d'olio"></textarea>`,`<button class="go" id="txk">Continua</button>${retry?'<button class="lk" id="txr" style="display:block;margin:8px auto 0">Prova il microfono dell\'app</button>':''}`);if(retry)$('txr').onclick=()=>{const m=lMeal;flag('sr',null);close();setTimeout(()=>listen(m),350)};$('tx').value=t;$('txk').onclick=()=>{const v=$('tx').value.trim();if(v)openReview(v,lMeal||nowMeal())};$('tx').focus()}
 $('txB').onclick=()=>{lMeal=nowMeal();openText('')};$('srB').onclick=()=>openSearch();
 
 /* ---------- settimana ---------- */
