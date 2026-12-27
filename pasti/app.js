@@ -124,7 +124,7 @@ const V=v=>`<b>${n0(v[0])} kcal</b>, proteine ${n1(v[1])}\u00a0g, carboidrati ${
 function itemHTML(it,i){
   const f=it.food;let h=`<div class="it" data-i="${i}"><div class="h"><b>${f&&it.sure?esc(f.n):`«${esc(it.phrase)}»`}</b><button data-x="chg" aria-label="Cambia alimento"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>${editing?'':`<button data-x="rm" aria-label="Togli"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`}</div>`;
   if(it.meal&&!editing&&it.meal!==rMeal)h+=`<div class="mu">${MN[it.meal]}</div>`;
-  if(!f)return h+`<div class="msg">Non è nella banca dati. Cercalo tra i prodotti confezionati o crealo con i valori dell'etichetta.</div><div class="chips"><button data-x="off">Cerca prodotto</button><button data-x="new">Crea alimento</button></div></div>`;
+  if(!f)return h+`<div class="msg">Non è nella banca dati. Cercalo tra i prodotti confezionati o crealo con i valori dell'etichetta.</div><div class="chips"><button data-x="off">Cerca prodotto</button><button data-x="pho">Fotografa l'etichetta</button><button data-x="new">Scrivi i valori</button></div></div>`;
   if(!it.sure)return h+`<div class="msg">Quale intendi?</div><div class="chips">${[f,...it.alts].map((a,j)=>`<button data-x="pick" data-j="${j}">${esc(a.n)}</button>`).join('')}<button data-x="chg">Altro…</button></div></div>`;
   h+=`<div class="ctl"><label class="gr ${it.g>0?'':'need'}"><input inputmode="decimal" data-g value="${it.g!=null?String(it.g).replace('.',','):''}" placeholder="0" aria-label="Grammi">g</label>`;
   if(showSeg(f))h+=`<div class="seg ${it.k?'':'need'}" role="group" aria-label="Peso a crudo o a cotto"><button data-x="r" class="${it.k==='r'?'on':''}" aria-pressed="${it.k==='r'}" ${f.r?'':'disabled'}>A crudo</button><button data-x="c" class="${it.k==='c'?'on':''}" aria-pressed="${it.k==='c'}" ${f.c?'':'disabled'}>A cotto</button></div>`;
@@ -176,7 +176,7 @@ $('bd').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)
   else if(x==='rm'){items.splice(i,1);drawKeep()}
   else if(x==='pick'){set([it.food,...it.alts][+b.dataset.j]);drawKeep()}
   else{const keep=items,h=heard,ed=editing,back=()=>{items=keep;heard=h;editing=ed;drawReview()},cb=f=>{items=keep;heard=h;editing=ed;set(f);drawReview()};
-    if(x==='chg')openSearch(rMeal,cb,back,it.sure?'':it.phrase);if(x==='off')openOff(it.phrase,cb,back);if(x==='new')openNew({n:it.phrase},cb,back)}});
+    if(x==='chg')openSearch(rMeal,cb,back,it.sure?'':it.phrase);if(x==='off')openOff(it.phrase,cb,back);if(x==='new')openNew({n:it.phrase},cb,back);if(x==='pho')openPhoto({n:it.phrase},cb,back)}});
 function openEdit(id){const e=S.entries.find(x=>x.id===id);if(!e)return;const f=BYID.get(e.f)||{id:e.f,n:e.n,g:'mio',r:e.v};
   const ff=e.k&&f[e.k]?f:e.k?{...f,[e.k]:e.v}:f;const k=e.k||(f.r?'r':'c');
   editing=id;rMeal=e.m;heard=null;items=[{food:ff,sure:true,alts:[],phrase:e.n,key:'',want:e.k,q:null,meal:null,g:e.g,approx:null,k,need:false,miss:false}];drawReview()}
@@ -185,30 +185,73 @@ function openEdit(id){const e=S.entries.find(x=>x.id===id);if(!e)return;const f=
 function openSearch(meal,cb,back,q0){
   rMeal=meal||nowMeal();cb=cb||(f=>{heard=null;editing=null;items=[mkItem({food:f,sure:true})];const l=[...S.entries].reverse().find(e=>e.f===f.id);if(l){items[0].g=l.g;if(!items[0].k&&l.k){items[0].k=l.k;items[0].want=l.k}}drawReview()});
   if(!back)items=[];
-  sheet('Cerca un alimento',`<input class="inp" id="sq" type="search" placeholder="Es. petto di pollo" autocomplete="off" value="${esc(q0||'')}"><div class="chips"><button id="bOff">Prodotti confezionati</button><button id="bNew">Crea alimento</button></div><div id="res"></div>`,back?'<button class="go alt" id="bk" style="margin:0">Torna indietro</button>':'');
+  sheet('Cerca un alimento',`<input class="inp" id="sq" type="search" placeholder="Es. petto di pollo" autocomplete="off" value="${esc(q0||'')}"><div class="chips"><button id="bPho">Fotografa l'etichetta</button><button id="bOff">Codice a barre</button><button id="bNew">Crea alimento</button></div><div id="res"></div><div id="onl"></div>`,back?'<button class="go alt" id="bk" style="margin:0">Torna indietro</button>':'');
   if(back)$('bk').onclick=back;
   const draw=()=>{const q=$('sq').value.trim();let l,t='';
     if(q)l=pre(q);else{const seen=new Set();l=[];for(const e of[...S.entries].reverse()){if(seen.has(e.f))continue;seen.add(e.f);const f=BYID.get(e.f);if(f)l.push(f);if(l.length>14)break}if(l.length)t='<h3>Usati di recente</h3>'}
     $('res').innerHTML=t+l.map(f=>`<button class="row" data-f="${esc(f.id)}"><span class="t"><b>${esc(f.n)}</b><small>${['r','c'].filter(k=>f[k]).map(k=>`${showSeg(f)?(k==='r'?'a crudo ':'a cotto '):''}${n0(f[k][0])} kcal`).join(', ')} per 100 g</small></span></button>`).join('')+(q&&!l.length?'<p>Nessun risultato. Cerca tra i prodotti confezionati o crea l\'alimento.</p>':'')};
   // mentre si digita: anche inizi di parola
   const pre=q=>{const a=P.find(IDX,q,25).filter(x=>x.s>.4).map(x=>x.f),w=P.norm(q).split(/\s+/),s=new Set(a);const b=ALL.filter(f=>!s.has(f)&&w.every(x=>P.norm([f.n,...(f.a||[])].join(' ')).split(/[^a-z0-9]+/).some(y=>y.startsWith(x)))).slice(0,25);return a.length&&P.find(IDX,q,1)[0].s>.9?a.concat(b).slice(0,30):b.concat(a).slice(0,30)};
-  $('sq').oninput=draw;$('res').onclick=e=>{const b=e.target.closest('[data-f]');if(b)cb(BYID.get(b.dataset.f))};
+  let ot,oq='';const online=()=>{clearTimeout(ot);const q=$('sq').value.trim(),O=$('onl');if(q.length<3){O.innerHTML='';oq='';return}if(q===oq)return;O.innerHTML='<p class="mu">Cerco anche tra i prodotti confezionati…</p>';
+    ot=setTimeout(async()=>{let l;try{l=await offSearch(q)}catch(e){l=null}if(!O.isConnected||$('sq').value.trim()!==q)return;oq=q;O.innerHTML=l&&l.length?'<h3>Prodotti confezionati</h3>'+offRows(l)+'<p class="mu">Da Open Food Facts: confrontali con l\'etichetta.</p>':l?'':'<p class="mu">Prodotti confezionati non raggiungibili ora.</p>';O.onclick=e=>{const b=e.target.closest('[data-o]');if(b)cb(addOff(l[b.dataset.o]))}},900)};
+  $('sq').oninput=()=>{draw();online()};if(q0)online();$('res').onclick=e=>{const b=e.target.closest('[data-f]');if(b)cb(BYID.get(b.dataset.f))};
   const again=()=>openSearch(meal,cb,back,$('sq')?$('sq').value:q0);const q=()=>$('sq').value.trim();
-  $('bOff').onclick=()=>openOff(q(),cb,again);$('bNew').onclick=()=>openNew({n:q()},cb,again);
+  $('bPho').onclick=()=>openPhoto({n:q()},cb,again);$('bOff').onclick=()=>openOff(q(),cb,again);$('bNew').onclick=()=>openNew({n:q()},cb,again);
   draw();if(!q0)$('sq').focus({preventScroll:true});
 }
 /* ---------- alimento personale ---------- */
 const num=id=>{const v=parseFloat($(id).value.replace(',','.'));return isNaN(v)?null:v};
 function openNew(o,cb,back){
   const F=[['k','Calorie (kcal)'],['p','Proteine (g)'],['c','Carboidrati (g)'],['f','Grassi (g)'],['b','Fibre (g), se indicate']];
-  sheet('Crea alimento',`<p class="mu">Copia i valori per 100 g dall'etichetta.</p><label class="f">Nome<input class="inp" id="nn" value="${esc(o.n||'')}"></label><div class="g2">${F.map(([k,l])=>`<label class="f">${l}<input class="inp" id="n_${k}" inputmode="decimal" value="${o[k]!=null?String(o[k]).replace('.',','):''}"></label>`).join('')}</div><div id="nm"></div>`,'<button class="go" id="nok">Salva alimento</button><button class="go alt" id="bk">Torna indietro</button>');
-  $('bk').onclick=back;let forced=false;
+  sheet('Crea alimento',`${o.img?`<img class="ph" src="${o.img}" alt="Etichetta fotografata">`:''}${o.note?`<div class="msg" style="margin:0 0 6px">${o.note}</div>`:'<p class="mu">Copia i valori per 100 g dall\'etichetta, o fotografala.</p>'}<div class="chips"><button id="nPh">${o.img?'Rifai la foto':'Fotografa l\'etichetta'}</button></div><label class="f">Nome<input class="inp" id="nn" value="${esc(o.n||'')}"></label><div class="g2">${F.map(([k,l])=>`<label class="f">${l}<input class="inp" id="n_${k}" inputmode="decimal" value="${o[k]!=null?String(o[k]).replace('.',','):''}"></label>`).join('')}</div><div id="nm"></div>`,'<button class="go" id="nok">Salva alimento</button><button class="go alt" id="bk">Torna indietro</button>');
+  $('bk').onclick=back;$('nPh').onclick=()=>openPhoto({n:$('nn').value.trim(),code:o.code},cb,()=>openNew(o,cb,back));let forced=false;
   $('nok').onclick=()=>{const n=$('nn').value.trim(),v=['n_k','n_p','n_c','n_f'].map(num),b=num('n_b')||0,err=m=>{$('nm').innerHTML=`<div class="msg">${m}</div>`};
     if(!n)return err('Scrivi il nome.');if(v.some(x=>x===null||x<0))return err('Compila calorie, proteine, carboidrati e grassi.');
     if(v[1]+v[2]+v[3]>101||v[0]>902)return err('Valori impossibili per 100 g: ricontrolla l\'etichetta.');
     const e=4*v[1]+4*v[2]+9*v[3]+2*b;if(!forced&&Math.abs(e-v[0])>Math.max(25,v[0]*.2)){forced=true;return err(`I macronutrienti danno circa ${n0(e)} kcal, non ${n0(v[0])}. Ricontrolla, oppure salva di nuovo se l'etichetta dice proprio così.`)}
     cb(addFood(n,[...v,b],o.code))}}
 function addFood(n,v,code){const id='m'+(code||uid());S.foods=S.foods.filter(f=>f.id!==id);const f={id,n,g:'mio',r:v.map(x=>Math.round(x*10)/10)};S.foods.unshift(f);save();reindex();return f}
+/* ---------- foto dell'etichetta: lettura sul telefono, la foto non viene inviata ---------- */
+const KW={p:/protein|beljakovin|eiwei|proteines/,c:/carboidrat|carbohydrat|ogljikov|kohlenhydrat|glucides|glucidi/,f:/grassi|fat\b|ma\S{1,4}ob|fett\b|matieres grasses|lipidi/,b:/fibr|vlaknin|ballast|fiber/};
+function parseLabel(txt){
+  let t=P.norm(txt).replace(/acidi\s+grassi/g,'saturi').replace(/od\s+tega\s+\S+\s+ma\S{1,4}ob\S*/g,'od tega').replace(/(\d)\s*[.,]\s*(\d)/g,'$1.$2').replace(/\bo([.,]\d)/g,'0$1').replace(/<\s*/g,' ').replace(/\d+(\.\d+)?\s*%/g,' ');
+  const h=t.search(/(per|je|na|pro)?\s*100\s*(g|ml)/),po=t.search(/porzion|porcij|portion|serving/),en=t.search(/energ|valore|kcal/),col=h>=0&&po>=0&&po<h&&h<(t.search(/grassi|fat\b|mascob|fett\b/)+1||1e9)?1:0;
+  const pick=(l)=>l.length?l[Math.min(col,l.length-1)]:null,o={};
+  const kc=[...t.matchAll(/(\d{1,4}(?:\.\d+)?)\s*k?cal/g)].map(m=>+m[1]).filter(v=>v<=902),kj=[...t.matchAll(/(\d{2,4}(?:\.\d+)?)\s*kj/g)].map(m=>+m[1]).filter(v=>v<=3800);
+  o.k=kc.length?pick(kc):kj.length?Math.round(pick(kj)/4.184):null;
+  const stop=/di cui|of which|od tega|davon|dont|satur|zuccher|sugar|sladkor|zucker|\bsale\b|\bsalt\b|\bsol\b|salz|\bsel\b/;
+  for(const w of'pcfb'){const m=t.match(KW[w]);o[w]=null;if(!m)continue;let seg=t.slice(m.index+m[0].length,m.index+m[0].length+90);
+    let cut=seg.search(stop);for(const z of'pcfb'){if(z===w)continue;const x=seg.search(KW[z]);if(x>=0&&(cut<0||x<cut))cut=x}if(cut>=0)seg=seg.slice(0,cut);
+    const l=[...seg.matchAll(/(\d{1,3})(\.\d{1,2})?\s*(g|9\b)?/g)].map(x=>{let v=x[1]+(x[2]||'');if(!x[3]&&x[2]&&x[2].length===3&&/9$/.test(v))v=v.slice(0,-1);let n=+v;if(n>100&&/[90]$/.test(v))n=+v.slice(0,-1);return n}).filter(v=>v<=100);o[w]=pick(l)}
+  return o}
+const gapOf=o=>Math.abs(4*o.p+4*o.c+9*o.f+2*(o.b||0)-o.k),coerente=o=>['k','p','c','f'].every(w=>o[w]!==null)&&o.p+o.c+o.f<=101&&gapOf(o)<=Math.max(7,o.k*.07);
+let ocrW=null;
+async function readLabel(file,prog){
+  const url=URL.createObjectURL(file),im=new Image();im.src=url;await im.decode();
+  const z=Math.min(1,1800/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*z);c.height=Math.round(im.naturalHeight*z);const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);
+  const view=c.toDataURL('image/jpeg',.7),d=x.getImageData(0,0,c.width,c.height),a=d.data,hist=new Uint32Array(256);
+  for(let i=0;i<a.length;i+=4){const g=(a[i]*77+a[i+1]*150+a[i+2]*29)>>8;a[i]=g;hist[g]++}
+  const N=a.length/4;let lo=0,hi=255,s=0;while((s+=hist[lo])<N*.02)lo++;s=0;while((s+=hist[hi])<N*.02)hi--;const k=255/Math.max(30,hi-lo);
+  for(let i=0;i<a.length;i+=4){const g=Math.max(0,Math.min(255,(a[i]-lo)*k));a[i]=a[i+1]=a[i+2]=g}x.putImageData(d,0,0);
+  if(!window.Tesseract)await new Promise((ok,no)=>{const e=document.createElement('script');e.src='ocr/tesseract.min.js';e.onload=ok;e.onerror=no;document.head.append(e)});
+  const abs=p=>new URL(p,location.href).href;let say=prog;
+  if(!ocrW)ocrW=await Tesseract.createWorker('ita',1,{workerPath:abs('ocr/worker.min.js'),corePath:abs('ocr/core.wasm.js'),langPath:abs('ocr'),workerBlobURL:false,logger:m=>readLabel.p&&readLabel.p(m)});
+  // più letture: tra i valori letti vince la combinazione che torna con le calorie
+  const cand={k:[],p:[],c:[],f:[],b:[]};let best=null;
+  const choose=()=>{const L=w=>cand[w].length?cand[w]:[null];let top=null;for(const k of L('k'))for(const p of L('p'))for(const c of L('c'))for(const f of L('f'))for(const b of L('b')){const o={k,p,c,f,b},miss=[k,p,c,f].filter(x=>x===null).length,gap=miss?1e3*miss:gapOf(o),rank=['k','p','c','f','b'].reduce((a,w)=>a+cand[w].indexOf(o[w]),0)*.01;if(!top||gap+rank<top.s)top={s:gap+rank,o}}return top.o};
+  for(const psm of['6','4','11']){await ocrW.setParameters({tessedit_pageseg_mode:psm,preserve_interword_spaces:'1'});const o=parseLabel((await ocrW.recognize(c)).data.text);
+    for(const w of'kpcfb')if(o[w]!==null&&!cand[w].includes(o[w]))cand[w].push(o[w]);
+    best=choose();if(coerente(best))break}
+  return{...best,img:view}}
+function openPhoto(o,cb,back){
+  let i=$('phI');if(!i){i=document.createElement('input');i.type='file';i.accept='image/*';i.id='phI';i.hidden=true;document.body.append(i)}
+  i.value='';i.onchange=async()=>{const f=i.files[0];if(!f)return;
+    sheet('Leggo l\'etichetta','<div class="pg"><i id="pgI"></i></div><p id="pgT">Preparo la lettura. La prima volta ci vuole un po\' di più.</p><p class="mu">La foto resta sul telefono.</p>','<button class="go alt" id="bk" style="margin:0">Annulla</button>');let off=false;$('bk').onclick=()=>{off=true;back()};const box=$('pgI');
+    readLabel.p=m=>{if(box.isConnected){box.style.width=(m.status==='recognizing text'?40+60*m.progress:40*(m.progress||0))+'%';if(m.status==='recognizing text')$('pgT').textContent='Leggo i valori…'}};
+    let v;try{v=await readLabel(f)}catch(e){if(!off&&box.isConnected)openNew({...o,note:'Non sono riuscito a leggere la foto. Scrivi tu i valori, oppure riprova più da vicino.'},cb,back);return}
+    if(off||!box.isConnected)return;const mm=[['k','calorie'],['p','proteine'],['c','carboidrati'],['f','grassi']].filter(([k])=>v[k]===null).map(x=>x[1]);
+    openNew({...o,...v,note:mm.length===4?'Non ho trovato la tabella. Inquadra solo i valori nutrizionali, da vicino e dritti, e riprova.':mm.length?`Non ho letto bene: ${mm.join(', ')}. Completa guardando la foto.`:!coerente(v)?'I valori letti non tornano tra loro: correggili guardando la foto.':'Ho letto questi valori per 100 g. Confrontali con la foto prima di salvare.'},cb,back)};
+  i.click()}
 /* ---------- prodotti confezionati (Open Food Facts) ---------- */
 const FL='code,product_name,product_name_it,brands,nutriments';
 async function jget(u,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||12000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok&&r.status!==404)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}}
@@ -219,11 +262,13 @@ const full=o=>o.n&&[o.k,o.p,o.c,o.f].every(x=>x!==null&&x>=0&&isFinite(x))&&o.p+
 async function offSearch(q){const e=encodeURIComponent(q);let l;
   try{l=(await jget(`https://search.openfoodfacts.org/search?q=${e}&langs=it&page_size=24&fields=${FL}`)).hits}catch(x){l=(await jget(`https://world.openfoodfacts.org/cgi/search.pl?search_terms=${e}&search_simple=1&action=process&json=1&page_size=24&lc=it&fields=${FL}`,20000)).products}
   return(l||[]).map(prod).filter(full)}
+const offRows=l=>l.map((o,i)=>`<button class="row" data-o="${i}"><span class="t"><b>${esc(o.n)}</b><small>${n0(o.k)} kcal, P ${n1(o.p)} &ensp;C ${n1(o.c)} &ensp;G ${n1(o.f)} per 100 g</small></span></button>`).join('');
+const addOff=o=>addFood(o.n,[o.k,o.p,o.c,o.f,o.b||0],o.code);
 function openOff(q,cb,back){
   sheet('Prodotti confezionati',`<input class="inp" id="oq" type="search" enterkeyhint="search" placeholder="Nome e marca, o codice a barre" value="${esc(q||'')}"><div class="chips"><button id="oGo" class="on">Cerca</button><button id="oCam">Inquadra il codice a barre</button></div><div id="oV"></div><div id="oR"></div><p class="mu">Dati di Open Food Facts, inseriti dagli utenti: confrontali con l'etichetta.</p>`,'<button class="go alt" id="bk" style="margin:0">Torna indietro</button>');
   $('bk').onclick=back;const R=$('oR'),again=()=>openOff($('oq')?$('oq').value:q,cb,back);
-  const list=l=>{R.innerHTML=l.map((o,i)=>`<button class="row" data-o="${i}"><span class="t"><b>${esc(o.n)}</b><small>${n0(o.k)} kcal, P ${n1(o.p)}  C ${n1(o.c)}  G ${n1(o.f)} per 100 g</small></span></button>`).join('');R.onclick=e=>{const b=e.target.closest('[data-o]');if(b){const o=l[b.dataset.o];cb(addFood(o.n,[o.k,o.p,o.c,o.f,o.b||0],o.code))}}};
-  const miss=(m,o)=>{R.innerHTML=`<p>${m}</p><button class="lk" id="oN">Crea alimento dall'etichetta</button>`;$('oN').onclick=()=>openNew(o||{n:''},cb,again)};
+  const list=l=>{R.innerHTML=offRows(l);R.onclick=e=>{const b=e.target.closest('[data-o]');if(b)cb(addOff(l[b.dataset.o]))}};
+  const miss=(m,o)=>{R.innerHTML=`<p>${m}</p><button class="go alt" id="oP">Fotografa l'etichetta</button><button class="lk" id="oN" style="display:block;margin:10px auto 0">Scrivi i valori</button>`;$('oN').onclick=()=>openNew(o||{n:''},cb,again);$('oP').onclick=()=>openPhoto({n:(o&&o.n)||'',code:o&&o.code},cb,again)};
   const run=async()=>{const t=$('oq').value.trim();if(!t)return;R.onclick=null;R.innerHTML='<p>Cerco…</p>';
     try{if(/^\d{8,14}$/.test(t)){const j=await jget(`https://world.openfoodfacts.org/api/v2/product/${t}.json?fields=${FL}`);if(!R.isConnected)return;if(!j.product)return miss('Questo codice non è presente.',{n:'',code:t});const o=prod({...j.product,code:t});full(o)?list([o]):miss('Il prodotto c\'è, ma i valori sono incompleti o non tornano.',o)}
       else{const l=await offSearch(t);if(!R.isConnected)return;l.length?list(l):miss('Nessun prodotto con valori completi.',{n:t})}}
@@ -289,20 +334,31 @@ $('wkB').onclick=()=>{items=[];const D=[...Array(7)].map((_,i)=>addD(day,i-6)),T
 /* ---------- obiettivi ---------- */
 const LAF=[['1.45','Poco movimento'],['1.6','Attività leggera'],['1.75','Mi alleno spesso'],['2.1','Attività intensa']];
 function calcGoal(p){const mb=10*p.w+6.25*p.h-5*p.a+(p.s==='m'?5:-161),t=mb*p.l;let k=t*(p.o==='giu'?.85:p.o==='su'?1.1:1);k=Math.max(k,mb);k=Math.round(k/10)*10;const pr=Math.round(p.w*p.g),f=Math.round(k*.3/9);return{mb,t,k,p:pr,f,c:Math.max(0,Math.round((k-4*pr-9*f)/4))}}
+/* macro legati alle calorie. Base: 25% proteine, 45% carboidrati, 30% grassi */
+function fixM(k,m){if(!m||4*m.p+4*m.c+9*m.f<=0)m={p:k*.25/4,c:k*.45/4,f:k*.3/9};const p=Math.min(Math.round(m.p),Math.floor(k*.6/4)),left=k-4*p,o=4*m.c+9*m.f,f=Math.round(left*(o>0?9*m.f/o:.4)/9);return{p,f,c:Math.max(0,Math.round((left-9*f)/4))}}
+/* proteine: carboidrati e grassi si dividono il resto nella stessa proporzione; carboidrati o grassi: si compensano tra loro, le proteine restano */
+function moveM(k,m,w,v){if(w==='p')return fixM(k,{...m,p:Math.max(0,v)});const left=k-4*m.p;if(w==='c'){const c=Math.min(v,Math.floor(left/4));return{p:m.p,c,f:Math.max(0,Math.round((left-4*c)/9))}}const f=Math.min(v,Math.floor(left/9));return{p:m.p,f,c:Math.max(0,Math.round((left-9*f)/4))}}
 $('setB').onclick=openSet;
 function openSet(){items=[];const G=S.goal||{},p=S.prof||{s:'f',l:1.6,o:'pari',g:1.6};let th='auto';try{th=localStorage.getItem('pasti_tema')||'auto'}catch(e){}
   const inp=(id,l,v)=>`<label class="f">${l}<input class="inp" id="${id}" inputmode="decimal" value="${v!=null?String(v).replace('.',','):''}"></label>`,sel=(id,l,o,v)=>`<label class="f">${l}<select class="inp" id="${id}">${o.map(([a,b])=>`<option value="${a}" ${String(v)===String(a)?'selected':''}>${b}</option>`).join('')}</select></label>`;
-  sheet('Obiettivi',`<h3>Obiettivo giornaliero</h3><div class="g2">${inp('gk','Calorie (kcal)',G.k)}${inp('gp','Proteine (g)',G.p)}${inp('gc','Carboidrati (g)',G.c)}${inp('gf','Grassi (g)',G.f)}</div><div id="gm" class="val"></div>
+  sheet('Obiettivi',`<h3>Obiettivo giornaliero</h3><label class="f">Calorie (kcal)<input class="inp kc" id="gk" inputmode="numeric" placeholder="es. 2000" value="${G.k||''}"></label><div id="gm"></div><div id="mcs">${[['p','Proteine','--dp'],['c','Carboidrati','--dc'],['f','Grassi','--df']].map(([k,l,c])=>`<div class="mc"><div><b>${l}</b><span class="pc" id="pc_${k}"></span><label class="gr"><input id="g${k}" inputmode="numeric" aria-label="${l} in grammi">g</label></div><input type="range" id="r${k}" min="0" step="1" aria-label="${l}" style="--c:var(${c})"></div>`).join('')}</div><p class="mu">Muovi un macro e gli altri si sistemano da soli per restare nelle calorie.</p>
   <h3>Calcolalo per me</h3><div class="g2">${sel('cs','Sesso',[['f','Donna'],['m','Uomo']],p.s)}${inp('ca','Età',p.a)}${inp('ch','Altezza (cm)',p.h)}${inp('cw','Peso (kg)',p.w)}</div>${sel('cl','Attività',LAF,p.l)}<div class="g2">${sel('co','Obiettivo',[['pari','Mantenere'],['giu','Definizione (−15%)'],['su','Massa (+10%)']],p.o)}${inp('cg','Proteine (g per kg)',p.g)}</div><button class="go alt" id="cGo">Calcola</button><div id="cm"></div>
   <h3>Aspetto</h3><div class="chips" id="thm">${[['auto','Automatico'],['light','Chiaro'],['dark','Scuro']].map(([a,b])=>`<button data-t="${a}" class="${a===th?'on':''}">${b}</button>`).join('')}</div>
   <h3>I tuoi dati</h3><p class="mu">Il diario resta solo su questo telefono. Salva una copia ogni tanto: se cancelli i dati del browser si perde.</p><div class="chips"><button id="ex">Salva una copia</button><button id="im">Ripristina una copia</button></div><input type="file" id="fi" accept=".json,application/json" hidden>
   <h3>Da dove vengono i valori</h3><p class="mu">Banca dati svizzera dei valori nutritivi (USAV) e, dove manca, USDA SR Legacy tramite TempoLife (tempolife.app, CC BY 4.0). Prodotti confezionati: Open Food Facts (ODbL). Pesi di cucchiai, uova e porzioni: LARN. Fabbisogno: formula di Mifflin-St Jeor per il livello di attività. È una stima, non sostituisce un nutrizionista.</p>`,'<button class="go" id="gs">Salva obiettivo</button>');
-  const chk=()=>{const k=num('gk'),a=num('gp'),b=num('gc'),c=num('gf');$('gm').textContent=a!==null&&b!==null&&c!==null?`Questi macronutrienti fanno ${n0(4*a+4*b+9*c)} kcal.`:''};['gk','gp','gc','gf'].forEach(i=>$(i).oninput=chk);chk();
-  $('gs').onclick=()=>{const k=num('gk');if(k!==null&&(k<800||k>8000)){$('gm').innerHTML='<div class="msg">Inserisci un obiettivo tra 800 e 8.000 kcal.</div>';$('bd').scrollTop=0;return}
-    S.goal=k?{k,p:num('gp'),c:num('gc'),f:num('gf')}:null;save();close();render();toast(k?'Obiettivo salvato':'Obiettivo tolto')};
+  let M=G.k?fixM(G.k,G.p!=null&&G.c!=null&&G.f!=null?{p:G.p,c:G.c,f:G.f}:null):null,K=G.k||0;
+  const show=skip=>{$('mcs').style.display=M?'':'none';if(!M)return;const mx={p:Math.floor(K*.6/4),c:Math.floor((K-4*M.p)/4),f:Math.floor((K-4*M.p)/9)};
+    for(const k of'pcf'){if(skip!=='g'+k)$('g'+k).value=M[k];const R=$('r'+k);R.max=Math.max(1,mx[k]);R.value=M[k];R.style.setProperty('--v',Math.min(100,M[k]/Math.max(1,mx[k])*100)+'%');$('pc_'+k).textContent=n0(M[k]*(k==='f'?9:4)/K*100)+'%'}};
+  const setK=(k,skip)=>{if(!(k>=800&&k<=8000)){if(!k){K=0;M=null;show()}return}
+    M=M&&K?fixM(k,{p:M.p*k/K,c:M.c*k/K,f:M.f*k/K}):fixM(k,null);K=k;$('gm').innerHTML='';show(skip)};
+  $('gk').oninput=()=>setK(Math.round(num('gk')||0));
+  for(const k of'pcf'){$('r'+k).oninput=e=>{M=moveM(K,M,k,+e.target.value);show()};$('g'+k).oninput=()=>{const v=num('g'+k);if(v!==null&&v>=0){M=moveM(K,M,k,Math.round(v));show('g'+k)}};$('g'+k).onblur=()=>show()}
+  show();
+  $('gs').onclick=()=>{const k=Math.round(num('gk')||0);if(k&&(k<800||k>8000)){$('gm').innerHTML='<div class="msg">Inserisci un obiettivo tra 800 e 8.000 kcal.</div>';$('bd').scrollTop=0;return}
+    if(k&&k!==K)setK(k);S.goal=k?{k,...M}:null;save();close();render();toast(k?'Obiettivo salvato':'Obiettivo tolto')};
   $('cGo').onclick=()=>{const q={s:$('cs').value,a:num('ca'),h:num('ch'),w:num('cw'),l:+$('cl').value,o:$('co').value,g:num('cg')};const er=m=>{$('cm').innerHTML=`<div class="msg">${m}</div>`};
     if(!(q.a>=18&&q.a<=100))return er('Il calcolo vale per adulti: inserisci un\'età tra 18 e 100.');if(!(q.h>=120&&q.h<=230))return er('Inserisci l\'altezza in centimetri.');if(!(q.w>=35&&q.w<=250))return er('Inserisci il peso in chili.');if(!(q.g>=.8&&q.g<=2.5))return er('Proteine: inserisci un valore tra 0,8 e 2,5 g per kg.');
-    const r=calcGoal(q);S.prof=q;save();$('gk').value=r.k;$('gp').value=r.p;$('gc').value=r.c;$('gf').value=r.f;chk();$('cm').innerHTML=`<p>Metabolismo basale ${n0(r.mb)} kcal, fabbisogno ${n0(r.t)} kcal. Ho compilato l'obiettivo qui sopra: ${n0(r.k)} kcal. Controllalo e salva.</p>`};
+    const r=calcGoal(q);S.prof=q;save();$('gk').value=r.k;K=r.k;M=fixM(K,{p:r.p,c:r.c,f:r.f});show();$('bd').scrollTo({top:0,behavior:'smooth'});$('cm').innerHTML=`<p>Metabolismo basale ${n0(r.mb)} kcal, fabbisogno ${n0(r.t)} kcal. Obiettivo impostato qui sopra: ${n0(r.k)} kcal. Salvalo quando va bene.</p>`};
   $('thm').onclick=e=>{const b=e.target.closest('button');if(!b)return;try{localStorage.setItem('pasti_tema',b.dataset.t)}catch(x){}theme();[...$('thm').children].forEach(c=>c.classList.toggle('on',c===b))};
   $('ex').onclick=async()=>{const f=new File([JSON.stringify(S)],`pasti-${today()}.json`,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
   $('im').onclick=()=>$('fi').click();$('fi').onchange=async e=>{try{const o=JSON.parse(await e.target.files[0].text());const okE=x=>x&&typeof x.d==='string'&&MN[x.m]&&x.g>0&&Array.isArray(x.v)&&x.v.length===5&&x.v.every(Number.isFinite);if(!Array.isArray(o.entries)||!o.entries.every(okE)||!Array.isArray(o.foods))throw 0;if(!confirm(`La copia contiene ${o.entries.length} voci e sostituisce il diario attuale. Continuo?`))return;S={entries:o.entries,foods:o.foods,goal:o.goal||null,prof:o.prof||null,memo:o.memo||{},pieces:o.pieces||{}};save();reindex();close();render();toast('Copia ripristinata')}catch(x){toast('Questo file non è una copia di Pasti')}};

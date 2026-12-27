@@ -30,7 +30,7 @@ function Index(foods){
   return rows;
 }
 function find(index,text,limit){
-  let q=key(text);const q2=q.filter(w=>!FILLS.has(w));if(q2.length)q=q2;
+  let q=key(text);const fq=q.filter(w=>FILLS.has(w));const q2=q.filter(w=>!FILLS.has(w));if(q2.length)q=q2;
   if(!q.length)return[];
   const best=new Map();
   for(const r of index){
@@ -38,7 +38,7 @@ function find(index,text,limit){
     let hit=0;const left=k.slice();
     for(const w of q){let i=left.indexOf(w);if(i>=0){hit+=1;left.splice(i,1);continue}i=left.findIndex(x=>lev1(x,w));if(i>=0){hit+=.85;left.splice(i,1)}}
     if(!hit)continue;
-    let s=.62*hit/q.length+.38*hit/k.length;if(!r.main)s-=.02;if(r.f.g==='mio')s+=.03;
+    let s=.62*hit/q.length+.38*hit/k.length;if(!r.main)s-=.02;for(const w of r.k)if(FILLS.has(w))s+=fq.includes(w)?.012:-.012;if(r.f.g==='mio')s+=.03;
     const o=best.get(r.f);if(!o||s>o)best.set(r.f,s);
   }
   return[...best].map(([f,s])=>({f,s})).sort((a,b)=>b.s-a.s||a.f.n.length-b.f.n.length).slice(0,limit||8);
