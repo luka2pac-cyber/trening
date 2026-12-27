@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="it"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Prova lettura etichette</title>
 <style>body{font:14px sans-serif;margin:16px}td{border-bottom:1px solid #ccc;padding:3px 8px}</style>
-<h1>Prova su foto vere (Open Food Facts)</h1><p>?q=yogurt greco&amp;n=20&amp;pagina=1. I valori di confronto sono inseriti dagli utenti e a volte sono sbagliati.</p><p id="s">Carico</p><table id="t"></table>
+<h1>Prova su foto vere (Open Food Facts)</h1><p>?q=yogurt greco&amp;n=20&amp;pagina=1. I valori di confronto sono inseriti dagli utenti e a volte sono sbagliati.</p><p id="s">Carico</p><table id="t"></table><div id="log"></div>
 <script>
 const q=new URLSearchParams(location.search),N=+q.get('n')||20,$=i=>document.getElementById(i);
 const W=new Worker('../ocr/lettore.js'),leggi=async u=>{const r=await fetch(u);const b=await createImageBitmap(await r.blob());const c=document.createElement('canvas');c.width=b.width;c.height=b.height;const x=c.getContext('2d');x.drawImage(b,0,0);const d=x.getImageData(0,0,c.width,c.height);
@@ -9,9 +9,9 @@ const W=new Worker('../ocr/lettore.js'),leggi=async u=>{const r=await fetch(u);c
  try{const h=(await J(`https://search.openfoodfacts.org/search?q=${encodeURIComponent(q.get('q')||'yogurt greco')}&langs=it&page_size=${N}&page=${q.get('pagina')||1}&fields=code`)).hits;
   for(const x of h){try{const r=await J(`https://world.openfoodfacts.org/api/v2/product/${x.code}.json?fields=code,nutriments,image_nutrition_url`);if(r.product)j.products.push(r.product)}catch(e){}$('s').textContent='Prodotti '+j.products.length}}catch(e){$('s').textContent='Elenco non raggiungibile: '+e;return}
  let n=0,k=0,p=0,sic=0,err=0;for(const x of j.products){const g=z=>x.nutriments[z+'_100g'];if(!x.image_nutrition_url||g('energy-kcal')==null)continue;const u=x.image_nutrition_url.replace(/\.\d+\.jpg$/,'.full.jpg');let o,m,L='';
-  try{const r=await leggi(u);o=r.o||{};L=JSON.stringify(r.log.map(l=>l.map(z=>[z.t,...[z.x,z.y,z.ux,z.uy,z.h].map(Math.round)])));m=`${r.w}x${r.h} ${r.ms}ms`}catch(e){o={};m=String(e)}
+  try{const r=await leggi(u);o=r.o||{};L=r.log[0].map(z=>[z.t,...[z.x,z.y,z.ux,z.uy,z.h].map(Math.round)].join(' | '));m=`${r.w}x${r.h} ${r.ms}ms`}catch(e){o={};m=String(e)}
   const V=[g('energy-kcal'),g('proteins'),g('carbohydrates'),g('fat')],O=[o.k,o.p,o.c,o.f],a=O[0]!=null&&Math.abs(O[0]-V[0])<=1.5,b=O[1]!=null&&Math.abs(O[1]-V[1])<=.06;n++;k+=a;p+=b;if(o.ok&&o.per100){sic++;if(!(a&&b))err++}
-  const tr=document.createElement('tr');for(const z of[x.code,a&&b?'OK':'NO','letto '+O.map(v=>v??'-').join(' '),'OFF '+V.map(v=>v??'-').join(' '),o.ok&&o.per100?'sicuro':'da controllare',m,u,a&&b?'':L]){const td=document.createElement('td');td.textContent=z;tr.append(td)}$('t').append(tr);
+  const tr=document.createElement('tr');for(const z of[x.code,a&&b?'OK':'NO','letto '+O.map(v=>v??'-').join(' '),'OFF '+V.map(v=>v??'-').join(' '),o.ok&&o.per100?'sicuro':'da controllare',m,u]){const td=document.createElement('td');td.textContent=z;tr.append(td)}$('t').append(tr);if(!(a&&b)&&L)for(const z of['### '+x.code+' '+V.join(' '),...L]){const d=document.createElement('p');d.textContent=z;$('log').append(d)}
   $('s').textContent=`Foto ${n}: calorie ${k}, proteine ${p}, dichiarate sicure ${sic}, di cui diverse da OFF ${err}`}
  $('s').textContent+=' FINE'})();
 </script></html>
