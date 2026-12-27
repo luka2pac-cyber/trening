@@ -25,6 +25,8 @@ function parse(lines){
   const an=L.filter(l=>Math.hypot(l.ux,l.uy)>l.h*3).map(l=>[Math.atan2(l.uy,l.ux),Math.hypot(l.ux,l.uy)]).sort((a,b)=>a[0]-b[0]);let sk=0;
   if(an.length){const T=an.reduce((s,a)=>s+a[1],0);let s=0;for(const a of an){s+=a[1];if(s>=T/2){sk=a[0];break}}}
   const C=Math.cos(sk),S=Math.sin(sk),rot=(x,y)=>[x*C+y*S,-x*S+y*C];
+  // etichette con l'unità davanti al numero ("g 8,2"): la g iniziale può essere letta 9
+  const pre0=L.filter(l=>/^\s*g\s?\d/i.test(l.t)).length>1;
   const N=[],K=[],H=[];let k100=false;
   for(const l of L){
     const at=i=>{const a=l.X[Math.max(0,Math.min(l.X.length-1,i))]||0;return rot(l.x+l.ux*a,l.y+l.uy*a)};
@@ -32,6 +34,7 @@ function parse(lines){
     let s=[...l.t].map(c=>c==='ß'?'s':(nz(c)[0]||' ')).join('');
     s=s.replace(/，/g,',').replace(/[‚·]/g,'.').replace(/[（]/g,'(');
     s=s.replace(/\bo(?=\s?[.,]\s?\d)/g,'0').replace(/(\d[.,])o/g,'$10').replace(/(^|\s)o(?= ?g\b)/g,'$10').replace(/(\d)[lit](?=\s?[.,]\d)/g,'$11').replace(/(^|\s)[li](?=[.,]\d)/g,'$11').replace(/kca[1i]/g,'kcal').replace(/kc[ao]l?\b/g,'kcal').replace(/(\d ?)kal\b/g,'$1kcal').replace(/(\d ?)k[i1l|3](?=[^a-z0-9]|$)/g,'$1kj').replace(/(\d ?)k3(?=\/)/g,'$1kj');
+    const pg=pre0&&/^\s*[g9]\s?(?=\d)/.test(s);if(pg)s=s.replace(/^\s*[g9]\s?(?=\d)/,m=>' '.repeat(m.length));
     // intestazioni delle colonne
     const used=[];
     for(const m of s.matchAll(/(?:per|je|na|pro|v|\/|auf|pour|por|je)?\s*\b10[0o]\s*(?:g|m[l1i]|9)(?![a-z0-9])/g)){const n=m.index+m[0].search(/1/);H.push({k:'100',p:at(n+1),h:l.h});k100=true;used.push([m.index,m.index+m[0].length])}
@@ -41,7 +44,7 @@ function parse(lines){
     const ks=keys(s);for(const q of ks)K.push({...q,l,p:at(q.i),h:l.h});if(!ks.length&&/[a-z]{4,}/.test(s.replace(/kcal/g,'')))K.push({k:'?',l,p:at(0),h:l.h,i:0});
     for(const m of s.matchAll(/(\d{1,4})(?:\s?([.,])\s?(\d{1,3})(?!\d))?\s*(kj|kcal|cal\b|mg|ug|µg|mcg|g|%|ml)?/g)){
       if(used.some(([a,b])=>m.index<b&&m.index+m[0].length>a))continue;const pre=s[m.index-1]||' ';if(/[a-z\d]/.test(pre)&&!/kj|kcal|\/$/.test(s.slice(0,m.index).slice(-4)))continue;
-      const u=m[4]||'';if(m[1]==='100'&&!m[3]&&/(per|na|pro|je|por|pour)\s?$/.test(s.slice(0,m.index)))continue;let v=+(m[1]+(m[3]?'.'+m[3]:''));if(u==='%'||u==='mg'||u==='ug'||u==='µg'||u==='mcg'||u==='ml')continue;
+      const u=m[4]||(pg?'g':'');if(m[1]==='100'&&!m[3]&&/(per|na|pro|je|por|pour)\s?$/.test(s.slice(0,m.index)))continue;let v=+(m[1]+(m[3]?'.'+m[3]:''));if(u==='%'||u==='mg'||u==='ug'||u==='µg'||u==='mcg'||u==='ml')continue;
       // 1.567 kJ o 1,567 kJ: separatore delle migliaia
       if(u==='kj'&&m[3]&&m[3].length===3)v=+(m[1]+m[3]);
       // la "g" letta come 9 o 8: 3,3 g -> 3,39
@@ -54,6 +57,8 @@ function parse(lines){
   let c100=null;if(h100.length){const b=h100.filter(h=>h.p[1]<top+h.h*3);c100=(b.length?b:h100).sort((a,b)=>Math.abs(a.p[1]-top)-Math.abs(b.p[1]-top))[0]}
   const col=(n)=>c100?Math.abs(n.p[0]-c100.p[0]):n.p[0];
   const nearOther=n=>c100&&hot.some(h=>h.p[1]<top+h.h*3&&Math.abs(h.p[1]-c100.p[1])<c100.h*5&&Math.abs(n.p[0]-h.p[0])<col(n)*.6);
+  // con i polioli i carboidrati valgono da 2,4 a 4 kcal
+  const pol=L.some(l=>/pol[yil1]+ol|maltitol|eritritol|erythrit/.test(nz(l.t))),gapP=o=>{const g=gap(o);if(!pol)return g;const hi=4*o.p+4*o.c+9*o.f+2*(o.b||0),lo=4*o.p+2.4*o.c+9*o.f;return o.k>hi?o.k-hi:o.k<lo?lo-o.k:0};
   const cand={k:[],p:[],c:[],f:[],b:[]},add=(w,v,c)=>{if(v==null||isNaN(v))return;const e=cand[w].find(x=>x.v===v);if(e){e.c=Math.min(e.c,c);e.n++}else cand[w].push({v,c,n:1})};
   // --- calorie: prima le coppie kJ/kcal che tornano tra loro
   const E=K.filter(k=>k.k==='e'),nE=n=>E.length?Math.min(...E.map(e=>Math.abs(n.p[1]-e.p[1])/Math.max(e.h,n.h))):9;
@@ -93,7 +98,7 @@ function parse(lines){
     n.w=best.k.k;n.d=best.d+(nearOther(n)?5:0)}
   // in ogni riga ordina per vicinanza alla colonna dei 100 g (o da sinistra)
   for(const w of'pcfb'){const l=g.filter(n=>n.w===w).sort((a,b)=>(a.d>=5)-(b.d>=5)||(c100?col(a)-col(b):a.p[0]-b.p[0]));
-    l.forEach((n,i)=>{const c=i*.8+(n.d>=5?3:n.d)+(n.u==='g'?0:.15);hyp(w,n,c)})}
+    l.forEach((n,i)=>{const c=i*.8+(n.d>=5?6:n.d)+(n.u==='g'?0:.15);hyp(w,n,c)})}
   // testo di seguito, senza tabella: il numero dopo la parola, anche a capo
   {const ev=[...K.map(k=>({k:k.k,p:k.p,h:k.h})),...g.map(n=>({n,p:n.p,h:n.h}))].sort((a,b)=>a.p[1]-b.p[1]),rows=[];
     for(const e of ev){const r=rows.find(r=>Math.abs(r.y-e.p[1])<e.h*.5);if(r){r.l.push(e);r.y+=(e.p[1]-r.y)*.3}else rows.push({y:e.p[1],l:[e]})}
@@ -106,10 +111,10 @@ function parse(lines){
   const l=w=>{const a=cand[w].sort((x,y)=>x.c-y.c).slice(0,w==='k'?6:8);return a.length?a:[{v:null,c:0}]};let bst=null;const all=[];
   for(const k of l('k'))for(const p of l('p'))for(const c of l('c'))for(const f of l('f'))for(const b of[...l('b'),{v:null,c:cand.b.length?1.2:0}]){
     const o={k:k.v,p:p.v,c:c.v,f:f.v,b:b.v};let s=k.c+p.c+c.c+f.c+b.c;
-    if([k,p,c,f].every(x=>x.v!==null)){const gp=gap(o),t=Math.max(6,o.k*.05);s+=o.p+o.c+o.f>101?30:gp<=t?gp/t*1.5:Math.min(12,3+gp/t);if(gp<=t&&o.p+o.c+o.f<=101)all.push({s,o})}
-    if(!bst||s<bst.s)bst={s,o}}
+    if([k,p,c,f].every(x=>x.v!==null)){const gp=gapP(o),t=Math.max(6,o.k*.05);s+=o.p+o.c+o.f+(o.b||0)>101?30:gp<=t?gp/t*1.5:Math.min(12,3+gp/t);if(gp<=t&&o.p+o.c+o.f+(o.b||0)<=101)all.push({s,o})}
+    if(!bst||s<bst.s)bst={s,o,cs:{p:p.c,c:c.c,f:f.c}}}
   bst.s+=((e0||0)-(slopes[0][2]||0))*4;if(!win||bst.s<win.s)win={...bst,all}}
-  const o=win.o,ok=['k','p','c','f'].every(w=>o[w]!==null)&&o.p+o.c+o.f<=101&&gap(o)<=Math.max(6,o.k*.045);
+  const o=win.o,ok=['k','p','c','f'].every(w=>o[w]!==null)&&o.p+o.c+o.f+(o.b||0)<=101&&gapP(o)<=Math.max(6,o.k*.045)&&'pcf'.split('').every(w=>win.cs[w]<4);
   // due spiegazioni diverse quasi ugualmente buone: non è una lettura sicura
   const dub=win.all.some(x=>x.s<win.s+1.2&&(Math.abs(x.o.p-o.p)>Math.max(.5,o.p*.12)||Math.abs(x.o.k-o.k)>Math.max(3,o.k*.02)));
   return{...o,k:o.k===null?null:Math.round(o.k),dub,ok:ok&&!dub&&(pair.some(p=>p.v===o.k)||kc.some(n=>n.v===o.k)||kj.some(n=>Math.round(n.v/4.184)===o.k)),kOk:o.k!==null&&pair.some(p=>p.v===o.k),per100:k100,n:['k','p','c','f'].filter(w=>o[w]!==null).length,kw:new Set(lab.map(k=>k.k)).size}}

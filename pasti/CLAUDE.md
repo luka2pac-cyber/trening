@@ -27,7 +27,7 @@ Online: https://luka2pac-cyber.github.io/trening/pasti/
 
 ## Da non rompere
 - Il diario sta solo nel telefono, in `localStorage`, chiave `pasti_v1`. Non cambiare chiave o formato senza una migrazione: si perderebbero i pasti.
-- A ogni modifica pubblicata aumenta la versione in `sw.js` (`pasti-v9` -> `pasti-v10`), altrimenti il telefono può tenere file vecchi.
+- A ogni modifica pubblicata aumenta la versione in `sw.js` (`pasti-v10` -> `pasti-v11`), altrimenti il telefono può tenere file vecchi.
 - iPhone: il microfono deve partire direttamente dal tocco, campi di testo di almeno 16px, i fogli seguono `visualViewport` (tastiera), rispetta `safe-area-inset`.
 - Se l'app non è sicura di un alimento, del peso o di crudo/cotto, deve chiedere, non indovinare.
 - Colori: bordeaux `#6E1B33` e `#4A0F20`, cipria `#F7E6E1`, rosa `#FF5C93`. Caratteri: DM Serif Display e Manrope.

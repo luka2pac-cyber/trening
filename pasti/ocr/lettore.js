@@ -90,7 +90,7 @@ async function run(m){
   let o=tries[0]||null;
   // se nessuna lettura è completa, i buchi si riempiono con le altre letture e si ricontrolla il conto
   if(o&&!o.ok){let best=null;const F=w=>{const v=[...new Set(tries.map(t=>t[w]).filter(x=>x!==null))];return v.length?v:[null]};
-    for(const k of F('k'))for(const p of F('p'))for(const c of F('c'))for(const f of F('f'))for(const b of[...F('b'),null]){const q={k,p,c,f,b};if([k,p,c,f].some(x=>x===null))continue;const g=Etichetta.gap(q);if(p+c+f<=101&&(!best||g<best.g))best={g,q}}
+    for(const k of F('k'))for(const p of F('p'))for(const c of F('c'))for(const f of F('f'))for(const b of[...F('b'),null]){const q={k,p,c,f,b};if([k,p,c,f].some(x=>x===null))continue;const g=Etichetta.gap(q);if(p+c+f+(b||0)<=101&&(!best||g<best.g))best={g,q}}
     if(best&&best.g<=Math.max(5,best.q.k*.035))o={...o,...best.q,ok:true,kOk:tries.some(t=>t.kOk&&t.k===best.q.k)};
     else{o={...o};for(const w of'kpcfb')if(o[w]===null)for(const t of tries)if(t[w]!==null){o[w]=t[w];break}}
     o.per100=tries.some(t=>t.per100);o.n=['k','p','c','f'].filter(w=>o[w]!==null).length}
