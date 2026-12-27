@@ -40,10 +40,34 @@ function dial(kcal){
   $('dial').innerHTML=`<svg viewBox="0 0 340 262" aria-hidden="true">${s}<g id="needle" style="transform:rotate(${lastA}deg)"><path d="M170 ${c-R+3}l5 21h-10z" fill="#fff"/></g></svg><div class="read"><b>${n0(kcal)}</b><span>${lab}</span></div>`;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{const n=$('needle');if(n)n.style.transform=`rotate(${a}deg)`}));lastA=a;
 }
+/* il gluteo sulla linea: 0 = partenza, 1 = obiettivo; piatto, poi pompato, moscio se si supera */
+let gCur=0,gAnim;const mix=(a,b,t)=>a+(b-a)*t;
+function gluteo(f){
+  const over=f>1.0001,u=over?1:Math.pow(Math.max(0,f),1.15),s=over?Math.min(1,.55+(f-1)/.15*.45):0;
+  const W=mix(mix(14,27,u),21,s),top=-46,ym=mix(mix(-29,-29,u),-15,s),bot=mix(mix(-15,-12,u),-1,s),cl=mix(mix(-18,-20,u),-15,s),ww=mix(11.5,12.5,s),n=x=>x.toFixed(1);
+  const hip=mix(mix(.5,1.02,u),.42,s)*W+mix(5,0,Math.max(u,s)),lx=W*mix(.5,.56,s),up=mix(-41,-30,s);
+  const side=k=>`C${n(k*hip)} ${n(up)} ${n(k*W)} ${n(ym-9)} ${n(k*W)} ${n(ym)}`;
+  const body=`M0 ${top}L${n(ww)} ${top}${side(1)}C${n(W)} ${n(mix(ym+11,bot-1,s))} ${n(W*.8)} ${n(bot)} ${n(lx)} ${n(bot)}C${n(W*.2)} ${n(bot)} 1 ${n(mix(cl+5,cl+9,s))} 0 ${n(cl)}C-1 ${n(mix(cl+5,cl+9,s))} ${n(-W*.2)} ${n(bot)} ${n(-lx)} ${n(bot)}C${n(-W*.8)} ${n(bot)} ${n(-W)} ${n(mix(ym+11,bot-1,s))} ${n(-W)} ${n(ym)}C${n(-W)} ${n(ym-9)} ${n(-hip)} ${n(up)} ${n(-ww)} ${top}Z`;
+  const legs=k=>`<path d="M${n(k*W*.86)} -20L${n(k*W*.72)} 0H${n(k*3)}L${n(k*1.5)} -20Z" fill="#F2B79F"/>`;
+  let x=legs(1)+legs(-1)+`<path d="${body}" fill="${over?'#C9708E':'#FF5C93'}"/><path d="M${-ww-.6} ${top-1}h${n(2*ww+1.2)}v6h${n(-2*ww-1.2)}z" fill="${over?'#EBC9D3':'#fff'}"/><path d="M0 ${top+9}Q${n(mix(-1.6,0,s))} ${n((top+cl)/2)} 0 ${n(cl)}" fill="none" stroke="#4A0F20" stroke-opacity=".55" stroke-width="1.8" stroke-linecap="round"/>`;
+  if(!over&&u>.3)x+=[-1,1].map(k=>`<ellipse cx="${n(k*W*.56+2)}" cy="${n(ym-3)}" rx="${n(W*.13)}" ry="${n(W*.2)}" transform="rotate(${k*18} ${n(k*W*.56+2)} ${n(ym-3)})" fill="#fff" opacity="${n((u-.3)*.8)}"/>`).join('');
+  if(over)x+=[-1,1].map(k=>`<path d="M${n(k*W*.25)} ${n(bot-7)}q${n(k*W*.28)} 4 ${n(k*W*.55)} -.5M${n(k*W*.3)} ${n(bot-13)}q${n(k*W*.22)} 3 ${n(k*W*.42)} 0" fill="none" stroke="#4A0F20" stroke-opacity=".4" stroke-width="1.4" stroke-linecap="round"/>`).join('');
+  if(!over&&f>=.9)x+=[[-34,-42,5],[27,-55,5],[-36,-22,4]].map(([a,b,r])=>`<path d="M${a} ${b-r}Q${a} ${b} ${a+r} ${b}Q${a} ${b} ${a} ${b+r}Q${a} ${b} ${a-r} ${b}Q${a} ${b} ${a} ${b-r}Z" fill="#FFCF9E"/>`).join('');
+  return x}
+function pista(kcal){
+  const goal=S.goal&&S.goal.k,B=$('glu');
+  if(!goal){B.innerHTML='<button class="lk" id="gSet">Imposta l\'obiettivo per far partire il gluteo</button>';$('gSet').onclick=openSet;gCur=0;return}
+  const f=Math.round(kcal)/goal,X0=30,X1=270,X2=330,XF=300,Y=66,xx=v=>v<=1?X0+(X1-X0)*v:X1+(X2-X1)*Math.min(1,(v-1)/.15);
+  const say=f===0?'Pronto a partire':f<.3?'Ancora piatto':f<.7?'Comincia a pomparsi':f<.9?'Quasi al massimo':f<=1?'Pompato al massimo':'È diventato moscio';
+  B.innerHTML=`<svg viewBox="0 0 350 84" role="img" aria-label="${say}: ${n0(f*100)}% dell'obiettivo"><path d="M${X0} ${Y+4}H${X2}" stroke="rgba(247,230,225,.2)" stroke-width="8" stroke-linecap="round"/><path d="M${XF} ${Y+4}H${X2}" stroke="#C9708E" stroke-opacity=".5" stroke-width="8" stroke-linecap="round"/><path id="gTr" stroke-width="8" stroke-linecap="round"/>${[.25,.5,.75].map(v=>`<path d="M${xx(v)} ${Y+1}v6" stroke="#4A0F20" stroke-width="2"/>`).join('')}<path d="M${XF} ${Y+8}V${Y-32}" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M${XF} ${Y-32}h17l-4.5 5.5 4.5 5.5h-17z" fill="#FFCF9E"/><g id="gBo"></g></svg><p><b>${say}</b><span>${n0(f*100)}% di ${n0(goal)} kcal</span></p>`;
+  const draw=v=>{const g=$('gBo');if(!g)return;g.setAttribute('transform',`translate(${xx(v).toFixed(1)} ${Y})`);g.innerHTML=gluteo(v);$('gTr').setAttribute('d',`M${X0} ${Y+4}H${xx(v).toFixed(1)}`);$('gTr').setAttribute('stroke',v>1?'#C9708E':'#FF5C93')};
+  cancelAnimationFrame(gAnim);const from=gCur,to=Math.min(1.15,f),t0=performance.now(),dur=matchMedia('(prefers-reduced-motion: reduce)').matches?0:1200;
+  draw(from);const step=now=>{const k=dur?Math.max(0,Math.min(1,(now-t0)/dur)):1;gCur=k<1?from+(to-from)*(1-Math.pow(1-k,3)):to;draw(gCur);if(k<1)gAnim=requestAnimationFrame(step)};gAnim=requestAnimationFrame(step);
+}
 function render(){
   $('day').textContent=dayName(day);
   const E=ofDay(day),T=sum(E),G=S.goal||{};
-  dial(T[0]);
+  dial(T[0]);pista(T[0]);
   $('mac').innerHTML=[['Proteine',T[1],G.p,'#FF5C93'],['Carboidrati',T[2],G.c,'#FFCF9E'],['Grassi',T[3],G.f,'#9BD8B6']].map(([n,v,g,c])=>`<div><b>${n0(v)}${g?` <small>/ ${n0(g)} g</small>`:' <small>g</small>'}</b>${n}<i><u style="background:${c};width:${g?Math.min(100,v/g*100):(T[1]+T[2]+T[3]>0?v/(T[1]+T[2]+T[3])*100:0)}%"></u></i></div>`).join('');
   $('meals').innerHTML=(IOS&&!HOME&&!flag('inst')?`<aside class="inst"><b>Installala prima di iniziare</b><p>Tocca <svg class="i" viewBox="0 0 24 24" aria-label="Condividi"><path d="M12 15V3M8 6.5 12 3l4 3.5M7 10H5v11h14V10h-2"/></svg> Condividi e poi «Aggiungi alla schermata Home». Usa sempre l'icona sulla Home: lì il diario è separato da quello di Safari, che può cancellare i dati.</p><button class="lk" data-inst>Ho capito</button></aside>`:'')+MEALS.map(([m,n])=>{const l=E.filter(e=>e.m===m),y=S.entries.filter(e=>e.d===addD(day,-1)&&e.m===m);
     return`<section class="meal"><div class="mh"><h2>${n}</h2>${l.length?`<span>${n0(sum(l)[0])} kcal</span>`:''}<button class="plus" data-add="${m}" aria-label="Aggiungi a ${n}"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>`+

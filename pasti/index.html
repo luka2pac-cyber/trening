@@ -50,6 +50,7 @@ svg{display:block}.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke
 .read{position:absolute;left:0;right:0;top:42%;text-align:center;pointer-events:none}
 .read b{display:block;font:400 62px/1 var(--serif);font-variant-numeric:lining-nums}
 .read span{display:block;line-height:1.35;font-size:15px;color:#F0CFCB}
+.glu{max-width:440px;margin:2px auto 20px}.glu svg{width:100%;overflow:visible}.glu p{display:flex;justify-content:space-between;gap:12px;margin:2px 8px 0;font-size:14px;color:#F0CFCB}.glu p b{color:#fff}.glu .lk{color:#fff;display:block;margin:6px auto 0}
 .mac{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:440px;margin:4px auto 0;padding:0 8px}
 .mac div{font-size:14px;color:#F0CFCB}.mac b{display:block;font:400 25px/1.15 var(--serif);color:#fff}
 .mac b small{font:500 14px var(--sans);color:#F0CFCB}
@@ -132,6 +133,7 @@ video{width:100%;border-radius:14px;background:#000;aspect-ratio:4/3;object-fit:
     <div class="nav"><button class="ib" id="pv" aria-label="Giorno precedente"><svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button class="day" id="day"></button><button class="ib" id="nx" aria-label="Giorno successivo"><svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
     <button class="ib" id="setB" aria-label="Obiettivi e impostazioni"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></div>
   <div class="dial" id="dial"></div>
+  <div class="glu" id="glu"></div>
   <div class="mac" id="mac"></div>
 </div></div>
 <main class="wrap" id="meals"></main>
