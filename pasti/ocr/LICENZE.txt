@@ -1,0 +1,2 @@
+trova.onnx (PP-OCRv5 mobile det), trova2.onnx (PP-OCRv6 tiny det), leggi.onnx (PP-OCRv6 tiny rec), caratteri.txt: PaddleOCR, PaddlePaddle Authors, licenza Apache 2.0 (https://www.apache.org/licenses/LICENSE-2.0). Versione ONNX: github.com/PT-Perkasa-Pilar-Utama/ppu-paddle-ocr-models.
+ort.wasm.min.js, ort-wasm-simd.wasm: ONNX Runtime Web 1.18.0, Microsoft Corporation, licenza MIT.

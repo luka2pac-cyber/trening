@@ -15,7 +15,7 @@ Online: https://luka2pac-cyber.github.io/trening/pasti/
 - `index.html`: struttura e stile. `app.js`: tutta la logica (diario, ricerca, voce, foto, obiettivi, pesca).
 - `parse.js`: trasforma il parlato italiano in alimenti e quantità. Nessuna IA e nessuna rete.
 - `foods.js`: alimenti, GENERATO. Non modificarlo a mano: cambia `strumenti/genera.py` e rilancialo.
-- `sw.js`: uso offline. `ocr/`: lettura etichette (Tesseract). `zxing.js`: codici a barre. `pesca-*.png`: icona.
+- `sw.js`: uso offline. `ocr/`: lettura etichette sul telefono (PaddleOCR con ONNX Runtime Web), `lettore.js` è il worker. `etichetta.js`: dalle righe di testo ai valori per 100 g (colonna giusta, kJ/kcal, conto dei macronutrienti). `pesca-*.png`: icona.
 
 ## Aggiungere o cambiare un alimento
 1. In `strumenti/genera.py` aggiungi una riga `F('Nome','gruppo',crudo,cotto,'alias1,alias2',{'pezzo':grammi})`. Il riferimento è l'ID della tabella svizzera (es. `'800'`) oppure `'u'` + nome USDA esatto. `None` se manca lo stato.
@@ -27,10 +27,12 @@ Online: https://luka2pac-cyber.github.io/trening/pasti/
 
 ## Da non rompere
 - Il diario sta solo nel telefono, in `localStorage`, chiave `pasti_v1`. Non cambiare chiave o formato senza una migrazione: si perderebbero i pasti.
-- A ogni modifica pubblicata aumenta la versione in `sw.js` (`pasti-v8` -> `pasti-v9`), altrimenti il telefono può tenere file vecchi.
+- A ogni modifica pubblicata aumenta la versione in `sw.js` (`pasti-v9` -> `pasti-v10`), altrimenti il telefono può tenere file vecchi.
 - iPhone: il microfono deve partire direttamente dal tocco, campi di testo di almeno 16px, i fogli seguono `visualViewport` (tastiera), rispetta `safe-area-inset`.
 - Se l'app non è sicura di un alimento, del peso o di crudo/cotto, deve chiedere, non indovinare.
 - Colori: bordeaux `#6E1B33` e `#4A0F20`, cipria `#F7E6E1`, rosa `#FF5C93`. Caratteri: DM Serif Display e Manrope.
+
+- Foto dell'etichetta: il pulsante deve aprire subito la fotocamera (`capture`), la foto resta sul telefono, e un valore non letto resta vuoto. Se cambi un modello in `ocr/`, aumenta `R` in `sw.js`.
 
 ## Fonti (da lasciare citate nell'app)
 Banca dati svizzera dei valori nutritivi (USAV); USDA SR Legacy tramite TempoLife, tempolife.app, CC BY 4.0; Open Food Facts (ODbL); porzioni LARN.
