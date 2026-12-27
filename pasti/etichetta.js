@@ -63,12 +63,15 @@ function parse(lines){
   pair.sort((x,y)=>x.c-y.c);if(pair.length){kOk=pair[0].v;pair.forEach((p,i)=>add('k',p.v,i*.6))}
   kc.filter(n=>n.v<=902).sort((a,b)=>col(a)-col(b)).forEach((n,i)=>add('k',n.v,1+i*.6));
   if(!cand.k.length){kj.filter(n=>n.v<=3800).sort((a,b)=>col(a)-col(b)).forEach((n,i)=>add('k',Math.round(n.v/4.184),2+i*.6));if(!cand.k.length)free.filter(n=>n.v<=902&&n.v>=10).sort((a,b)=>col(a)-col(b)).forEach((n,i)=>add('k',n.v,4+i))}
+  // letture possibili di un numero: com'è, senza la "g" letta come cifra, con la virgola persa (8,0 g -> 80 g o 809)
+  const hyp=(w,n,c)=>{const dec=(v,c)=>{if(v>=10&&Number.isInteger(v)&&!/\D/.test(String(v)))add(w,v/10,c+(v%10?1.3:.8))};
+    if(n.v<=100)add(w,n.v,c+(n.alt.length?.5:0));if(!n.alt.length)dec(n.v,c);n.alt.forEach(a=>{if(a<=100)add(w,a,c);dec(a,c)})};
   // --- macro: ogni numero va alla scritta più vicina in altezza
   K.sort((a,b)=>a.p[1]-b.p[1]||a.p[0]-b.p[0]);
   // le righe senza parola nota continuano quella sopra (nomi lunghi o in più lingue)
   K.forEach((k,i)=>{if(k.k!=='?')return;for(let j=i-1;j>=0;j--){const q=K[j];if(k.p[1]-q.p[1]>k.h*1.7)break;if(q.k!=='?'&&Math.abs(q.p[0]-k.p[0])<k.h*5){k.k=q.k;k.cont=true;break}}});
   const lab=K.filter(k=>k.k!=='?');
-  const g=N.filter(n=>(n.u===''||n.u==='g')&&n.v<=999);
+  const g=N.filter(n=>(n.u===''||n.u==='g')&&(n.v<=999||(!n.u&&n.alt.length&&n.v<=9999)));
   // inclinazione delle righe della tabella: quella in cui numeri e scritte combaciano meglio, vicino a quella del testo
   const far=g.filter(n=>!lab.some(k=>k.l===n.l)&&lab.some(k=>k.p[0]<n.p[0])),en=[...kc,...kj].filter(n=>!lab.some(k=>k.l===n.l)),eL=lab.filter(k=>k.k==='e');
   const res=(n,k,a,b)=>Math.abs(n.p[1]-k.p[1]-(n.p[0]-k.p[0])*(a+b*(n.p[1]-ym)/yh))/Math.max(k.h,n.h);
@@ -90,26 +93,26 @@ function parse(lines){
     n.w=best.k.k;n.d=best.d+(nearOther(n)?5:0)}
   // in ogni riga ordina per vicinanza alla colonna dei 100 g (o da sinistra)
   for(const w of'pcfb'){const l=g.filter(n=>n.w===w).sort((a,b)=>(a.d>=5)-(b.d>=5)||(c100?col(a)-col(b):a.p[0]-b.p[0]));
-    l.forEach((n,i)=>{const c=i*.8+(n.d>=5?3:n.d)+(n.u==='g'?0:.15);if(n.v<=100)add(w,n.v,c+(n.alt.length?.5:0));n.alt.forEach(a=>{if(a<=100)add(w,a,c)});
-      // virgola persa: 135 -> 13,5
-      if(n.v>=10&&Number.isInteger(n.v)&&n.u==='g'&&String(n.v).length>1)add(w,n.v/10,c+1.5)})}
+    l.forEach((n,i)=>{const c=i*.8+(n.d>=5?3:n.d)+(n.u==='g'?0:.15);hyp(w,n,c)})}
   // testo di seguito, senza tabella: il numero dopo la parola, anche a capo
   {const ev=[...K.map(k=>({k:k.k,p:k.p,h:k.h})),...g.map(n=>({n,p:n.p,h:n.h}))].sort((a,b)=>a.p[1]-b.p[1]),rows=[];
     for(const e of ev){const r=rows.find(r=>Math.abs(r.y-e.p[1])<e.h*.5);if(r){r.l.push(e);r.y+=(e.p[1]-r.y)*.3}else rows.push({y:e.p[1],l:[e]})}
     const q=rows.sort((a,b)=>a.y-b.y).flatMap(r=>r.l.sort((a,b)=>a.p[0]-b.p[0]));
     q.forEach((e,i)=>{if(!e.k||!'pcfb'.includes(e.k))return;let j=i+1;while(q[j]&&q[j].k==='?')j++;const n=q[j]&&q[j].n;if(!n||Math.abs(n.p[1]-e.p[1])>e.h*3.2)return;
-      if(n.v<=100)add(e.k,n.v,1.1+(n.alt.length?.5:0));n.alt.forEach(a=>{if(a<=100)add(e.k,a,1.1)})})}
+      hyp(e.k,n,1.1)})}
   // valori sotto le parole (tabelline orizzontali)
   for(const w of'pcfb')if(!cand[w].length)for(const k of lab.filter(k=>k.k===w&&!k.cont)){const l=g.filter(n=>!n.w&&n.p[1]>k.p[1]+k.h*.5&&n.p[1]<k.p[1]+k.h*4&&Math.abs(n.p[0]-k.p[0]-k.h)<k.h*4).sort((a,b)=>a.p[1]-b.p[1]);if(l[0]&&l[0].v<=100)add(w,l[0].v,2)}
   // --- scegli la combinazione in cui i macronutrienti danno le calorie
-  const l=w=>{const a=cand[w].sort((x,y)=>x.c-y.c).slice(0,w==='k'?6:5);return a.length?a:[{v:null,c:0}]};let bst=null;
+  const l=w=>{const a=cand[w].sort((x,y)=>x.c-y.c).slice(0,w==='k'?6:8);return a.length?a:[{v:null,c:0}]};let bst=null;const all=[];
   for(const k of l('k'))for(const p of l('p'))for(const c of l('c'))for(const f of l('f'))for(const b of[...l('b'),{v:null,c:cand.b.length?1.2:0}]){
     const o={k:k.v,p:p.v,c:c.v,f:f.v,b:b.v};let s=k.c+p.c+c.c+f.c+b.c;
-    if([k,p,c,f].every(x=>x.v!==null)){const gp=gap(o),t=Math.max(6,o.k*.05);s+=o.p+o.c+o.f>101?30:gp<=t?gp/t*.5:Math.min(12,2+gp/t)}
+    if([k,p,c,f].every(x=>x.v!==null)){const gp=gap(o),t=Math.max(6,o.k*.05);s+=o.p+o.c+o.f>101?30:gp<=t?gp/t*1.5:Math.min(12,3+gp/t);if(gp<=t&&o.p+o.c+o.f<=101)all.push({s,o})}
     if(!bst||s<bst.s)bst={s,o}}
-  bst.s+=((e0||0)-(slopes[0][2]||0))*4;if(!win||bst.s<win.s)win=bst}
+  bst.s+=((e0||0)-(slopes[0][2]||0))*4;if(!win||bst.s<win.s)win={...bst,all}}
   const o=win.o,ok=['k','p','c','f'].every(w=>o[w]!==null)&&o.p+o.c+o.f<=101&&gap(o)<=Math.max(6,o.k*.045);
-  return{...o,ok,kOk:o.k!==null&&pair.some(p=>p.v===o.k),per100:k100,n:['k','p','c','f'].filter(w=>o[w]!==null).length,kw:new Set(lab.map(k=>k.k)).size}}
+  // due spiegazioni diverse quasi ugualmente buone: non è una lettura sicura
+  const dub=win.all.some(x=>x.s<win.s+1.2&&(Math.abs(x.o.p-o.p)>Math.max(.5,o.p*.12)||Math.abs(x.o.k-o.k)>Math.max(3,o.k*.02)));
+  return{...o,k:o.k===null?null:Math.round(o.k),dub,ok:ok&&!dub&&(pair.some(p=>p.v===o.k)||kc.some(n=>n.v===o.k)||kj.some(n=>Math.round(n.v/4.184)===o.k)),kOk:o.k!==null&&pair.some(p=>p.v===o.k),per100:k100,n:['k','p','c','f'].filter(w=>o[w]!==null).length,kw:new Set(lab.map(k=>k.k)).size}}
 const gap=o=>Math.abs(4*o.p+4*o.c+9*o.f+2*(o.b||0)-o.k);
 G.Etichetta={parse,gap,keys};if(typeof module!=='undefined')module.exports=G.Etichetta;
 })(typeof self!=='undefined'?self:globalThis);
