@@ -30,9 +30,9 @@ Online: https://luka2pac-cyber.github.io/trening/pasti/
 - USDA: i carboidrati totali sono già convertiti in disponibili (meno le fibre). Tabella svizzera: le voci per 100 ml sono convertite con la densità.
 
 ## Schermata principale (scelta da Luka)
-- In alto minimale: logo, giorno, contatore con «Restano» grande e «Obiettivo», macro in una riga. Niente disegni.
+- In alto minimale: logo, giorno, contatore con «Restano» grande e «Obiettivo», le kcal mangiate in rosa che viaggiano con la freccia, macro in una riga. Niente altri disegni.
 - Un tocco sul contatore apre «Cosa mi manca?». «I miei prodotti» sta in Cerca. La media è nella settimana.
-- Il personaggio con la corsa è nascosto; si riaccende in Obiettivi, Aspetto (`flag('pista')`).
+- Sotto il contatore corre il personaggio scelto (pesca, maialino, atleta), piccolo, senza frasi sullo stato e con «cambia» appena visibile. Si nasconde in Obiettivi, Aspetto (`flag('pista')` = '0').
 - Le sezioni dei pasti e la barra in basso piacciono così: non cambiarle.
 
 ## Da non rompere
