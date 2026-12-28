@@ -1,0 +1,103 @@
+Farina di mais fumetto|o|Corn flour, whole-grain, yellow||
+Pane di patate|o|Bread, potato||
+Pane integrale tostato di frumento|o|Bread, whole-wheat, toasted||
+Pane di segale nero (pumpernickel)|o|Bread, pumpernickel||pumpernickel,pane nero
+Pane all'aglio|o|Garlic bread, frozen||
+Crostini di pane|o|Croutons, plain||crostini
+Grano saraceno tostato|c|Buckwheat groats, roasted, dry|Buckwheat groats, roasted, cooked|kasha
+Orzo mondo|o|Barley, hulled||orzo decorticato
+Fagioli rossi (kidney)|l|Beans, kidney, red, mature seeds, raw|Beans, kidney, red, mature seeds, cooked|
+Fagioli pinto|l|Beans, pinto, mature seeds, raw|Beans, pinto, mature seeds, cooked, boiled|
+Fagioli mung|l|Mung beans, mature seeds, raw|Mung beans, mature seeds, cooked, boiled, without salt|soia verde
+Fagiolini gialli|v|Beans, snap, yellow, raw|Beans, snap, yellow, cooked, boiled|cornetti gialli
+Germogli di erba medica|o|Alfalfa seeds, sprouted, raw||alfalfa
+Trippa di manzo|m|Beef, variety meats and by-products, tripe, raw|Beef, variety meats and by-products, tripe, cooked, simmered|
+Cuore di manzo|m|Beef, variety meats and by-products, heart, raw|Beef, variety meats and by-products, heart, cooked, simmered|
+Rognone di manzo|m|Beef, variety meats and by-products, kidneys, raw|Beef, variety meats and by-products, kidneys, cooked, simmered|
+Carne in scatola (corned beef)|o|Corned beef loaf, jellied||carne in scatola
+Bisonte|m|Game meat, bison, raw|Game meat, bison, cooked, roasted|
+Cinghiale|m|Game meat, boar, wild, raw|Game meat, boar, wild, cooked, roasted|carne di cinghiale
+Cervo|m|Game meat, deer, raw|Game meat, deer, cooked, roasted|carne di cervo
+Anatra con pelle|m|Duck, domesticated, meat and skin, raw|Duck, domesticated, meat and skin, cooked, roasted|
+Quaglia|m|Quail, meat and skin, raw|Quail, cooked, total edible|quaglie
+Fagiano|m|Pheasant, raw, meat and skin|Pheasant, cooked, total edible|
+Bratwurst|o||Bratwurst, pork, cooked|salsiccia bratwurst
+Salame piccante (tipo pepperoni)|o|Pepperoni, beef and pork, sliced||salame piccante,spianata piccante,pepperoni
+Chorizo|m|Sausage, pork, chorizo, link or ground, raw||
+Tonno rosso|f|Fish, tuna, fresh, bluefin, raw|Fish, tuna, fresh, bluefin, cooked|
+Persico spigola|f|Fish, bass, striped, raw|Fish, bass, striped, cooked, dry heat|
+Pesce persico|f|Fish, perch, mixed species, raw|Fish, perch, mixed species, cooked, dry heat|filetti di persico,persico
+Trota salmonata|f|Fish, trout, rainbow, farmed, raw|Fish, trout, rainbow, farmed, cooked|trota iridea
+Sogliola o platessa|f|Fish, flatfish (flounder and sole species), raw|Fish, flatfish (flounder and sole species), cooked, dry heat|platessa,filetti di platessa
+Merlano|f|Fish, whiting, mixed species, raw|Fish, whiting, mixed species, cooked, dry heat|
+Pesce gatto|f|Fish, catfish, channel, farmed, raw|Fish, catfish, channel, farmed, cooked|
+Coregone|f|Fish, whitefish, mixed species, raw|Fish, whitefish, mixed species, cooked, dry heat|lavarello
+Molva|f|Fish, ling, raw|Fish, ling, cooked, dry heat|
+Sperlano (latterini)|f|Fish, smelt, rainbow, raw|Fish, smelt, rainbow, cooked, dry heat|latterini
+Gamberi di fiume|f|Crustaceans, crayfish, mixed species, wild, raw|Crustaceans, crayfish, mixed species, wild, cooked|
+Granchio reale|f|Crustaceans, crab, alaska king, raw|Crustaceans, crab, alaska king, cooked, moist heat|
+Uovo d'oca|o|Egg, goose, whole, fresh, raw||
+Formaggio Monterey Jack|o|Cheese, monterey||monterey
+Formaggio caprino semi stagionato|o|Cheese, goat, semisoft type||caprino semistagionato
+Queso fresco|o|Cheese, fresh, queso fresco||
+Port Salut|o|Cheese, port de salut||
+Fiocchi di latte con frutta|o|Cheese, cottage, creamed, with fruit||
+Ghee|o|Butter, Clarified butter (ghee)||burro chiarificato
+Burro salato|o|Butter, salted||
+Pak choi|v|Cabbage, chinese (pak-choi), raw|Cabbage, chinese (pak-choi), cooked, boiled, drained|bok choy
+Kimchi|o|Cabbage, kimchi||
+Scarola|v|Endive, raw|Escarole, cooked, boiled, drained, no salt added|
+Daikon|v|Radishes, oriental, raw|Radishes, oriental, cooked, boiled, drained|
+Igname|v|Yam, raw|Yam, cooked, boiled, drained, or baked|yam
+Taro|v|Taro, raw|Taro, cooked, without salt|
+Germogli di soia (fagioli mung)|v|Mung beans, mature seeds, sprouted, raw|Mung beans, mature seeds, sprouted, cooked, boiled|germogli di fagioli mung
+Pompelmo rosa|r|Grapefruit, raw, pink and red, all areas||
+Jackfruit|r|Jackfruit, raw||
+Carambola|r|Carambola, (starfruit), raw||
+Gelsi|r|Mulberries, raw||
+Kumquat|r|Kumquats, raw||mandarino cinese
+Feijoa|r|Feijoa, raw||
+Durian|r|Durian, raw or frozen||
+Olio di avocado|o|Oil, avocado||
+Olio di lino|o|Oil, flaxseed, cold pressed||
+Olio di sesamo|o|Oil, sesame, salad or cooking||
+Olio di noci|o|Oil, walnut||
+Olio di riso|o|Oil, rice bran||
+Semi di papavero|o|Spices, poppy seed||
+Curcuma|o|Spices, turmeric, ground||
+Cannella|o|Spices, cinnamon, ground||
+Curry in polvere|o|Spices, curry powder||curry
+Pepe nero|o|Spices, pepper, black||pepe
+Origano secco|o|Spices, oregano, dried||origano
+Paprika dolce|o|Spices, paprika||paprika
+Peperoncino in polvere|o|Spices, pepper, red or cayenne||
+Estratto di vaniglia|o|Vanilla extract||
+Mix trail con cioccolato|o|Snacks, trail mix, with chocolate chips, salted nuts and seeds||
+Carne secca snack|o|Snacks, beef jerky, chopped and formed||beef jerky,jerky
+Uvetta al cioccolato|o|Candies, milk chocolate coated raisins||
+Tavoletta di cioccolato con mandorle|o|Candies, milk chocolate, with almonds||cioccolato al latte con mandorle
+Cioccolato con riso soffiato|o|Candies, milk chocolate, with rice cereal||
+Cioccolato fondente 60%|o|Chocolate, dark, 60-69% cacao solids||cioccolato fondente 60
+Cioccolato fondente 50%|o|Chocolate, dark, 45- 59% cacao solids||cioccolato fondente 50
+Biscotti ai fichi|o|Cookies, fig bars||
+Pan di Spagna|o|Cake, sponge||
+Panfrutto (fruitcake)|o|Cake, fruitcake||plumcake alla frutta
+Angel cake|o|Cake, angelfood||
+Bignè vuoto|o|Cream puff shell||pasta choux
+Caffè americano|o|Beverages, coffee, brewed, prepared with tap water|||1
+Camomilla|o|Beverages, tea, herb, brewed, chamomile||infuso di camomilla|1
+Tè nero|o|Beverages, tea, black, brewed, prepared with tap water||te nero|1
+Tè freddo alla pesca|o|Beverages, tea, black, ready-to-drink, peach||te freddo alla pesca|1
+Bevanda di cocco|o|Beverages, coconut milk, sweetened, fortified with calcium, vitamins A||latte di cocco da bere|1
+Succo di melograno|o|Pomegranate juice, bottled|||1
+Succo di ananas|o|Pineapple juice, canned or bottled, unsweetened, without added ascorbic acid|||1
+Succo di pompelmo|o|Grapefruit juice, white, raw||spremuta di pompelmo|1
+Daiquiri|o|Alcoholic beverage, daiquiri, prepared-from-recipe|||1
+Yogurt di soia|o|SILK Plain soy yogurt||yogurt vegetale
+Bacon vegetale|o|Bacon, meatless||
+Riso fritto (ristorante)|o||Restaurant, Chinese, fried rice, without meat|riso saltato
+Pollo del generale Tso|o||Restaurant, Chinese, general tso's chicken|
+Zuppa agropiccante|o||Soup, hot and sour, Chinese restaurant|
+Arepa|o||Restaurant, Latino, arepa (unleavened cornmeal bread)|arepas
+Tamales|o||Restaurant, Latino, tamale, pork|
+Mac and cheese|o||Macaroni and cheese, box mix with cheese sauce, prepared|maccheroni al formaggio

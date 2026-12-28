@@ -23,6 +23,8 @@ Online: https://luka2pac-cyber.github.io/trening/pasti/
 2. `cd strumenti && python3 genera.py` e poi `node prova.js`. Deve uscire «Tutto a posto».
 - Molte voci in blocco: elenco `Nome|gruppo|USDA crudo o pronto|USDA cotto|alias` in `genera.py`. I nomi mostrati sono in italiano. `ALIAS_CH`: altri nomi per le voci svizzere.
 - Un alimento sconosciuto viene cercato da solo online (Open Food Facts, `online()` in `app.js`): la scelta diventa un cibo personale e viene ricordata, senza aggiornare l'app.
+- `strumenti/nuovi.txt`: altre voci USDA, stesso formato. `strumenti/ricette.txt`: piatti pronti; si scrivono solo ingredienti e grammi di una porzione, i valori li calcola `genera.py`.
+- `strumenti/dati/marche.txt`: prodotti di marca copiati dall'etichetta, sempre con la fonte.
 - `BASE` = nome semplice per i cibi generici, `SEMPLICI` = altri cibi da mostrare per primi, `CERCA` = parola con cui un cibo deve uscire per primo. La lista «Cibi base» è `STAPLE` in `app.js`.
 - L'`id` nasce dal primo nome in `F(...)`: non rinominarlo, usa `BASE`. Altrimenti si perdono le scelte ricordate.
 - USDA: i carboidrati totali sono già convertiti in disponibili (meno le fibre). Tabella svizzera: le voci per 100 ml sono convertite con la densità.
@@ -38,3 +40,5 @@ Online: https://luka2pac-cyber.github.io/trening/pasti/
 
 ## Fonti (da lasciare citate nell'app)
 Banca dati svizzera dei valori nutritivi (USAV); USDA SR Legacy tramite TempoLife, tempolife.app, CC BY 4.0; Open Food Facts (ODbL); porzioni LARN.
+
+- A ogni pubblicazione aumenta insieme `C` in `sw.js` e il `?v=` degli script in `index.html`: così chi ha già l'app non resta con un misto di file vecchi e nuovi.

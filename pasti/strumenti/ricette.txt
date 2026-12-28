@@ -1,0 +1,168 @@
+# Piatti pronti, UNA porzione. Nome|ingrediente:stato grammi, ...|peso finale se diverso dalla somma|altri nomi
+# I valori si calcolano dagli ingredienti di foods.js: qui si scrivono solo i grammi. Con @ si cerca per inizio del nome.
+Pasta al pomodoro|pasta-di-semola:c 175, salsa-di-pomodoro 100, olio-extravergine-d-oliva 8, parmigiano 7||pasta al sugo,pasta col pomodoro,spaghetti al pomodoro,penne al pomodoro,pasta pomodoro
+Pasta al pesto|pasta-di-semola:c 175, pesto-alla-genovese 35||trofie al pesto,pasta col pesto,spaghetti al pesto,pasta pesto
+Pasta al ragù|pasta-di-semola:c 175, ragu-alla-bolognese 120, parmigiano 7||pasta alla bolognese,tagliatelle al ragù,spaghetti alla bolognese,pasta al sugo di carne
+Pasta alla carbonara|pasta-di-semola:c 175, pancetta 30, tuorlo 25, pecorino-romano 20||carbonara,spaghetti alla carbonara
+Pasta all'amatriciana|pasta-di-semola:c 175, salsa-di-pomodoro 90, pancetta 30, pecorino-romano 12||amatriciana,bucatini all'amatriciana
+Pasta cacio e pepe|pasta-di-semola:c 180, pecorino-romano 40||cacio e pepe,spaghetti cacio e pepe
+Pasta all'arrabbiata|pasta-di-semola:c 175, salsa-di-pomodoro 110, olio-extravergine-d-oliva 10||penne all'arrabbiata,arrabbiata
+Pasta aglio, olio e peperoncino|pasta-di-semola:c 180, olio-extravergine-d-oliva 15, aglio 3||pasta aglio e olio,spaghetti aglio e olio,aglio olio e peperoncino,spaghetti aglio olio e peperoncino
+Pasta al tonno|pasta-di-semola:c 175, tonno-sott-olio-sgocciolato 60, salsa-di-pomodoro 80, olio-extravergine-d-oliva 5||pasta col tonno,spaghetti al tonno,pasta tonno
+Pasta panna e prosciutto|pasta-di-semola:c 175, panna-fresca 40, prosciutto-cotto 35, parmigiano 7||pasta panna prosciutto,tortellini panna e prosciutto
+Pasta al salmone|pasta-di-semola:c 175, salmone-affumicato 45, panna-fresca 35||penne al salmone,pasta panna e salmone
+Pasta alle vongole|pasta-di-semola:c 180, vongole:c 70, olio-extravergine-d-oliva 12||spaghetti alle vongole,linguine alle vongole
+Pasta allo scoglio|pasta-di-semola:c 175, cozze:c 35, vongole:c 25, gamberi:c 35, calamari 30, salsa-di-pomodoro 40, olio-extravergine-d-oliva 12||spaghetti allo scoglio,pasta ai frutti di mare,linguine allo scoglio
+Pasta alla norma|pasta-di-semola:c 170, melanzane 90, salsa-di-pomodoro 80, olio-extravergine-d-oliva 15, ricotta-di-latte-intero 20||
+Pasta con zucchine e gamberi|pasta-di-semola:c 170, zucchine:c 90, gamberi:c 60, olio-extravergine-d-oliva 10||pasta gamberi e zucchine,pasta zucchine gamberi
+Pasta con le zucchine|pasta-di-semola:c 175, zucchine:c 110, olio-extravergine-d-oliva 10, parmigiano 8||pasta e zucchine,pasta zucchine
+Pasta con i broccoli|pasta-di-semola:c 175, broccoli:c 120, olio-extravergine-d-oliva 10, parmigiano 8||pasta e broccoli,pasta broccoli
+Orecchiette con le cime di rapa|pasta-di-semola:c 175, cime-di-rapa 130, olio-extravergine-d-oliva 14, acciughe-sott-olio 5||orecchiette cime di rapa,pasta alle cime di rapa
+Pasta ai funghi|pasta-di-semola:c 175, funghi-champignon 100, olio-extravergine-d-oliva 10, parmigiano 8||tagliatelle ai funghi,pasta coi funghi,tagliatelle ai porcini
+Pasta al burro e parmigiano|pasta-di-semola:c 180, burro 12, parmigiano 12||pasta burro e parmigiano,pasta al burro
+Pasta in bianco con olio|pasta-di-semola:c 180, olio-extravergine-d-oliva 10||pasta all'olio,pasta in bianco,pasta bianca con olio
+Pasta ai quattro formaggi|pasta-di-semola:c 175, gorgonzola 18, fontina 18, emmental 15, parmigiano 10, latte-intero 30||pasta 4 formaggi,gnocchi ai quattro formaggi
+Pasta al forno|pasta-di-semola:c 160, ragu-alla-bolognese 80, mozzarella 40, @salsa béchamel 50, parmigiano 10|325|pasta pasticciata,timballo di pasta
+Pasta e fagioli|pasta-di-semola:c 80, fagioli:c 120, salsa-di-pomodoro 40, carote 15, cipolla 15, olio-extravergine-d-oliva 8|350|pasta fagioli,zuppa di pasta e fagioli
+Pasta e ceci|pasta-di-semola:c 80, ceci:c 120, salsa-di-pomodoro 40, olio-extravergine-d-oliva 8|350|pasta ceci
+Pasta e lenticchie|pasta-di-semola:c 80, lenticchie:c 130, salsa-di-pomodoro 40, olio-extravergine-d-oliva 8|350|pasta lenticchie
+Insalata di riso|riso-bianco:c 180, tonno-sott-olio-sgocciolato 30, prosciutto-cotto 20, mais-in-scatola:c 20, piselli:c 20, olive-verdi 12, emmental 15, olio-extravergine-d-oliva 6||riso freddo
+Insalata di farro|farro-spelta:c 180, pomodori 60, mozzarella 40, olive-nere 12, basilico 3, olio-extravergine-d-oliva 10||farro freddo
+Gnocchi di patate|patate:c 160, farina-bianca 45, uovo-intero:r 8|230|gnocchi
+Gnocchi al pomodoro|=Gnocchi di patate 230, salsa-di-pomodoro 100, olio-extravergine-d-oliva 8, parmigiano 7||gnocchi al sugo
+Gnocchi alla sorrentina|=Gnocchi di patate 220, salsa-di-pomodoro 100, mozzarella 50, olio-extravergine-d-oliva 8, parmigiano 7|370|
+Gnocchi al pesto|=Gnocchi di patate 230, pesto-alla-genovese 35||
+Gnocchi al ragù|=Gnocchi di patate 230, ragu-alla-bolognese 110, parmigiano 7||
+Gnocchi burro e salvia|=Gnocchi di patate 230, burro 15, parmigiano 10||gnocchi al burro
+Risotto alla milanese|riso-bianco:c 230, burro 12, parmigiano 15, cipolla 12, olio-extravergine-d-oliva 4||risotto allo zafferano,risotto giallo
+Risotto alla zucca|riso-bianco:c 220, zucca 100, burro 10, parmigiano 12, cipolla 12, olio-extravergine-d-oliva 4|330|risotto zucca
+Risotto ai frutti di mare|riso-bianco:c 220, cozze:c 25, vongole:c 25, gamberi:c 35, calamari 30, olio-extravergine-d-oliva 12||risotto alla pescatora,risotto di pesce,risotto alla marinara
+Risotto al radicchio|riso-bianco:c 230, radicchio-rosso 70, burro 10, parmigiano 12, cipolla 12, olio-extravergine-d-oliva 4|320|risotto radicchio
+Risi e bisi|riso-bianco:c 170, piselli:c 100, pancetta 15, burro 8, parmigiano 10|350|riso e piselli,riso piselli
+Tortellini in brodo|tortellini-freschi-al-formaggio 80, @brodo di carne 250|400|tortellini brodo
+Pasta fredda pomodoro e mozzarella|pasta-di-semola:c 175, pomodori 80, mozzarella 50, olio-extravergine-d-oliva 10, basilico 3||pasta alla caprese,pasta pomodoro e mozzarella
+Lasagne al pesto|@lasagne di verdura 260, pesto-alla-genovese 30||
+Caprese|mozzarella 125, pomodori 150, olio-extravergine-d-oliva 10, basilico 3||insalata caprese,mozzarella e pomodoro,pomodoro e mozzarella
+Parmigiana di melanzane|melanzane 200, salsa-di-pomodoro 90, mozzarella 50, parmigiano 15, olio-extravergine-d-oliva 20|270|parmigiana,melanzane alla parmigiana
+Cotoletta alla milanese|vitello-fettina 110, uovo-intero:r 15, pangrattato 20, burro 14|140|cotoletta di vitello,milanese,wiener schnitzel
+Cotoletta di pollo|petto-di-pollo 120, uovo-intero:r 15, pangrattato 20, olio-di-semi-di-girasole 14|145|pollo impanato,petto di pollo impanato,cotoletta,cotoletta di pollo impanata
+Cotoletta di pollo al forno|petto-di-pollo 120, uovo-intero:r 15, pangrattato 20, olio-extravergine-d-oliva 5|135|
+Scaloppine al limone|vitello-fettina 120, farina-bianca 8, burro 10, @succo di limone 15|125|scaloppina al limone,scaloppine
+Pollo al curry|petto-di-pollo 140, panna-fresca 30, cipolla 30, farina-bianca 5, olio-extravergine-d-oliva 6|190|curry di pollo
+Pollo alla cacciatora|sovracoscia-di-pollo-senza-pelle 160, salsa-di-pomodoro 70, cipolla 20, carote 15, sedano 15, olio-extravergine-d-oliva 8|230|cacciatora di pollo
+Polpette al sugo|manzo-macinato 90, pangrattato 12, uovo-intero:r 12, parmigiano 8, salsa-di-pomodoro 90, olio-extravergine-d-oliva 6|195|polpette,polpette di carne al sugo,polpette al pomodoro
+Brasato al vino|manzo-media-dei-tagli 180, carote 25, cipolla 25, sedano 15, olio-extravergine-d-oliva 8|180|brasato,brasato di manzo
+Ossobuco|vitello-media-dei-tagli 180, burro 8, farina-bianca 6, cipolla 20, carote 15|170|ossobuco alla milanese
+Tagliata con rucola e grana|bistecca-di-manzo 180, rucola 30, parmigiano 15, olio-extravergine-d-oliva 8|190|tagliata,tagliata di manzo
+Carpaccio con rucola e grana|filetto-di-manzo 100, rucola 25, parmigiano 15, olio-extravergine-d-oliva 8||carpaccio,carpaccio di manzo
+Bresaola, rucola e grana|bresaola 80, rucola 30, parmigiano 20, olio-extravergine-d-oliva 5||bresaola rucola e grana,bresaola e rucola
+Prosciutto e melone|prosciutto-crudo 60, melone 200||prosciutto crudo e melone
+Peperoni ripieni|peperone-rosso 180, manzo-macinato 70, pangrattato 12, parmigiano 8, uovo-intero:r 10, olio-extravergine-d-oliva 8|240|peperone ripieno
+Zucchine ripiene|zucchine 200, manzo-macinato 60, pangrattato 10, parmigiano 8, uovo-intero:r 10, olio-extravergine-d-oliva 6|240|zucchina ripiena
+Spezzatino con patate|manzo-media-dei-tagli 130, patate 150, carote 25, cipolla 20, salsa-di-pomodoro 30, olio-extravergine-d-oliva 8|300|spezzatino e patate,spezzatino
+Trippa al pomodoro|trippa-di-manzo 160, salsa-di-pomodoro 90, parmigiano 8, olio-extravergine-d-oliva 8|220|trippa,trippa alla romana
+Baccalà alla vicentina|merluzzo 130, latte-intero 60, cipolla 40, olio-extravergine-d-oliva 25, farina-bianca 5|210|baccala in umido
+Fritto misto di pesce|calamari 100, gamberi 60, farina-bianca 25, olio-di-semi-di-girasole 22|180|fritto misto,calamari fritti,frittura di pesce
+Insalata di polpo e patate|polpo:c 100, patate:c 150, olio-extravergine-d-oliva 10, prezzemolo 3||polpo e patate,polpo con patate,insalata di polpo
+Impepata di cozze|cozze:c 120, olio-extravergine-d-oliva 8, prezzemolo 3||cozze alla marinara,peppata di cozze
+Pesce al cartoccio|branzino-spigola 180, pomodori 50, olio-extravergine-d-oliva 8|195|branzino al cartoccio
+Frittata di zucchine|uovo-intero:r 120, zucchine 80, parmigiano 8, olio-extravergine-d-oliva 7|185|frittata con zucchine,frittata alle zucchine
+Frittata di patate|uovo-intero:r 100, patate 120, cipolla 20, olio-extravergine-d-oliva 10|215|tortilla spagnola,tortilla di patate,frittata con patate
+Frittata di spinaci|uovo-intero:r 120, spinaci 90, parmigiano 8, olio-extravergine-d-oliva 7|180|frittata agli spinaci,frittata con spinaci
+Patate al forno|patate 220, olio-extravergine-d-oliva 10|175|patate arrosto,patate arrostite,patatine al forno
+Verdure grigliate|zucchine 80, melanzane 80, peperone-rosso 60, olio-extravergine-d-oliva 8|165|verdure alla griglia,grigliata di verdure
+Caponata|melanzane 130, sedano 25, cipolla 20, salsa-di-pomodoro 35, olive-verdi 12, zucchero 4, olio-extravergine-d-oliva 15|190|caponata di melanzane
+Peperonata|peperone-rosso 150, cipolla 35, salsa-di-pomodoro 40, olio-extravergine-d-oliva 10|195|
+Spinaci al burro|spinaci 200, burro 10, parmigiano 5|165|
+Insalata mista con olio|insalata-mista-lattughe 70, pomodori 60, carote 25, olio-extravergine-d-oliva 8||insalata condita,insalata mista condita
+Insalata greca|feta 50, pomodori 100, cetriolo 80, cipolla 15, olive-nere 15, olio-extravergine-d-oliva 10||
+Insalata di pollo|petto-di-pollo:c 100, insalata-mista-lattughe 80, pomodori 50, mais-in-scatola:c 25, olio-extravergine-d-oliva 8||insalatona di pollo,insalatona con pollo
+Insalata di tonno|tonno-al-naturale-sgocciolato 80, insalata-mista-lattughe 80, pomodori 60, mais-in-scatola:c 25, olio-extravergine-d-oliva 8||insalatona,insalatona al tonno,insalatona con tonno
+Insalata di ceci e tonno|ceci-in-scatola-sgocciolati:c 120, tonno-al-naturale-sgocciolato 60, pomodori 60, cipolla 10, olio-extravergine-d-oliva 8||ceci e tonno
+Vellutata di zucca|zucca 220, patate 50, cipolla 20, olio-extravergine-d-oliva 8|300|crema di zucca,zuppa di zucca
+Vellutata di zucchine|zucchine 220, patate 50, cipolla 20, olio-extravergine-d-oliva 8|300|crema di zucchine
+Vellutata di piselli|piselli 160, patate 30, cipolla 20, olio-extravergine-d-oliva 8|300|crema di piselli
+Zuppa di legumi e cereali|fagioli:c 70, lenticchie:c 60, orzo-perlato 20, carote 20, cipolla 15, olio-extravergine-d-oliva 8|330|zuppa di legumi,zuppa di farro,zuppa di farro e legumi
+Zuppa di lenticchie|lenticchie:c 160, carote 25, cipolla 15, salsa-di-pomodoro 40, olio-extravergine-d-oliva 8|320|lenticchie in umido
+Zuppa di pesce|merluzzo 80, cozze 50, gamberi 40, calamari 40, salsa-di-pomodoro 90, olio-extravergine-d-oliva 10|350|brodetto di pesce,cacciucco
+Polenta e funghi|polenta:c 220, funghi-champignon 120, olio-extravergine-d-oliva 8|320|polenta con funghi
+Polenta e formaggio|polenta:c 230, fontina 50||polenta concia,polenta con formaggio
+Bruschetta al pomodoro|pane-bianco 50, pomodori 60, olio-extravergine-d-oliva 6||bruschetta,bruschette
+Crostini con salmone e avocado|pane-integrale 60, salmone-affumicato 50, avocado 50||toast salmone e avocado,avocado toast con salmone
+Avocado toast|pane-integrale 60, avocado 70||toast avocado,pane e avocado,toast con avocado
+Avocado toast con uovo|pane-integrale 60, avocado 60, uovo-in-camicia 50||avocado toast e uovo,toast avocado e uovo
+Toast prosciutto e formaggio|pane-per-toast 60, prosciutto-cotto 40, fontina 30|125|toast,toast al prosciutto,toast farcito
+Tramezzino tonno e pomodoro|pane-per-toast 50, tonno-sott-olio-sgocciolato 35, pomodori 30, maionese 12||tramezzino al tonno,tramezzino
+Tramezzino prosciutto e funghi|pane-per-toast 50, prosciutto-cotto 35, funghi-champignon 20, maionese 12||
+Club sandwich|pane-per-toast 90, petto-di-pollo:c 70, pancetta 20, uovo-intero:c 25, pomodori 40, lattuga 15, maionese 18||
+Panino con crudo e mozzarella|panino-bianco 80, prosciutto-crudo 40, mozzarella 50||panino crudo e mozzarella
+Panino con bresaola|panino-bianco 80, bresaola 50, rucola 10||panino alla bresaola
+Panino con tonno e pomodoro|panino-bianco 80, tonno-sott-olio-sgocciolato 50, pomodori 40||panino al tonno,panino col tonno
+Panino con mortadella|panino-bianco 80, mortadella 50||panino alla mortadella
+Panino con porchetta|panino-bianco 80, maiale-media-dei-tagli 90|155|panino alla porchetta
+Piadina|farina-bianca 85, @strutto 12|120|piadina vuota,piadina romagnola
+Piadina con crudo e mozzarella|=Piadina 120, prosciutto-crudo 40, mozzarella 50||piadina crudo e mozzarella,piadina con prosciutto crudo e mozzarella,piadina prosciutto crudo mozzarella
+Piadina con crudo, formaggio fresco e rucola|=Piadina 120, prosciutto-crudo 40, @formaggio fresco 50, rucola 15||piadina crudo squacquerone e rucola,piadina crudo e stracchino,piadina squacquerone e rucola
+Piadina con cotto e formaggio|=Piadina 120, prosciutto-cotto 45, fontina 35||piadina cotto e formaggio,piadina prosciutto cotto e formaggio,piadina prosciutto e formaggio
+Piadina con pollo e verdure|=Piadina 120, petto-di-pollo:c 80, insalata-mista-lattughe 25, pomodori 40||piadina col pollo,piadina pollo,piadina con pollo
+Wrap di pollo|tortilla-di-grano 60, petto-di-pollo:c 80, lattuga 25, pomodori 30, yogurt-greco-magro-0 20||wrap con pollo,wrap pollo
+Wrap integrale con tacchino|tortilla-integrale 60, petto-di-tacchino:c 80, lattuga 25, pomodori 30||wrap di tacchino
+Pinsa bianca|farina-bianca 115, olio-extravergine-d-oliva 6|180|
+Pinsa margherita|=Pinsa bianca 180, salsa-di-pomodoro 70, mozzarella 80|310|pinsa
+Pizza marinara|farina-bianca 165, salsa-di-pomodoro 90, olio-extravergine-d-oliva 12, aglio 3|330|
+Pizza diavola|pizza-margherita 300, salame 40|335|pizza alla diavola,pizza al salame piccante,pizza salame
+Pizza con wurstel|pizza-margherita 300, wurstel 50|345|pizza wurstel
+Pizza quattro stagioni|pizza-margherita 290, prosciutto-cotto 25, funghi-champignon 30, carciofi:c 25, olive-nere 12|375|pizza capricciosa,capricciosa,quattro stagioni
+Pizza bufala e pomodorini|pizza-margherita 280, mozzarella 60, pomodori 50|385|pizza alla bufala,pizza bufala
+Pizza crudo e rucola|pizza-margherita 300, prosciutto-crudo 45, rucola 20||pizza al crudo,pizza prosciutto crudo e rucola
+Pizza bianca|farina-bianca 65, olio-extravergine-d-oliva 7|100|pizza bianca al trancio
+Supplì|riso-bianco:c 60, ragu-alla-bolognese 15, mozzarella 10, pangrattato 10, uovo-intero:r 5, olio-di-semi-di-girasole 9|105|suppli
+Arancino al ragù|riso-bianco:c 120, ragu-alla-bolognese 30, mozzarella 12, piselli:c 10, pangrattato 14, farina-bianca 6, olio-di-semi-di-girasole 14|200|arancino,arancina,arancini
+Mozzarella in carrozza|pane-per-toast 40, mozzarella 50, uovo-intero:r 20, farina-bianca 5, olio-di-semi-di-girasole 12|120|
+Frico con patate|patate 110, emmental 75, cipolla 20, olio-extravergine-d-oliva 4|165|frico,frico friulano,frico morbido
+Frico croccante|emmental 60|45|frico secco
+Polenta e frico|polenta:c 200, =Frico con patate 165||frico e polenta,frico con polenta
+Cotechino con lenticchie|cotechino 100, lenticchie:c 150, olio-extravergine-d-oliva 5||cotechino e lenticchie
+Musetto e brovada|cotechino 100, rape 150, olio-extravergine-d-oliva 5|235|brovada e musetto,musetto con brovada
+Jota|crauti 100, fagioli:c 80, patate 70, pancetta 15, olio-extravergine-d-oliva 5|320|jota triestina
+Cevapcici|maiale-macinato 70, manzo-macinato 90|120|cevapi,cevapcici alla griglia,cevapcici alla piastra
+Cevapcici con ajvar e cipolla|=Cevapcici 120, peperone-rosso 40, cipolla 25, olio-di-semi-di-girasole 3|185|
+Gnocchi di susine|=Gnocchi di patate 180, prugna 60, burro 10, pangrattato 8, zucchero 8||gnocchi con le susine
+Prosciutto cotto in crosta con kren|prosciutto-cotto 100, pane-bianco 40, @rafano 5||cotto con kren,prosciutto con kren
+Palacinke alla marmellata|@crêpes al naturale 100, marmellata 30||palacinche,palacinka,crepes alla marmellata
+Sushi nigiri al salmone|riso-glutinoso-sushi:c 130, salmone-d-allevamento 70||nigiri,nigiri salmone,sushi
+Sashimi di salmone|salmone-d-allevamento 120||sashimi,sashimi salmone
+Uramaki salmone e avocado|riso-glutinoso-sushi:c 140, salmone-d-allevamento 45, avocado 30, alga-nori 3||uramaki,uramaki salmone,sushi roll
+Hosomaki al salmone|riso-glutinoso-sushi:c 90, salmone-d-allevamento 30, alga-nori 3||hosomaki,maki
+Poke al salmone|riso-bianco:c 180, salmone-d-allevamento 100, avocado 40, edamame:c 30, cetriolo 40, salsa-di-soia 10||poke,poke bowl,poke salmone,poke di salmone
+Poke al tonno|riso-bianco:c 180, tonno-fresco-pinna-gialla 100, avocado 40, edamame:c 30, cetriolo 40, salsa-di-soia 10||poke tonno,poke di tonno
+Poke al pollo|riso-bianco:c 180, petto-di-pollo:c 100, avocado 40, mais-in-scatola:c 25, carote 30, salsa-di-soia 10||poke pollo,poke di pollo
+Riso alla cantonese|riso-bianco:c 200, uovo-intero:r 30, prosciutto-cotto 25, piselli:c 30, olio-di-semi-di-girasole 10||riso cantonese
+Pollo alle mandorle|petto-di-pollo 130, mandorle 20, salsa-di-soia 10, maizena 5, olio-di-semi-di-girasole 10|160|pollo mandorle
+Falafel nel pane pita|falafel 85, pane-pita 60, lattuga 20, pomodori 30, tahina 10||panino con falafel,pita con falafel
+Riso, pollo e verdure|riso-bianco:c 180, petto-di-pollo:c 110, zucchine:c 100, olio-extravergine-d-oliva 8||riso pollo e zucchine,riso con pollo e verdure,riso e pollo con verdure
+Riso, pollo e broccoli|riso-bianco:c 180, petto-di-pollo:c 110, broccoli:c 120, olio-extravergine-d-oliva 5||pollo riso e broccoli,riso pollo broccoli,pollo riso broccoli
+Porridge con latte e banana|fiocchi-d-avena 45, latte-parzialmente-scremato 200, banana 60|290|porridge,porridge al latte,porridge con banana,porridge con latte
+Overnight oats|fiocchi-d-avena 40, yogurt-greco-magro-0 100, latte-parzialmente-scremato 100, semi-di-chia 8||porridge freddo
+Yogurt greco, avena e frutti di bosco|yogurt-greco-magro-0 170, fiocchi-d-avena 30, mirtilli 60||yogurt bowl,yogurt greco con avena e frutta,yogurt con avena e frutta
+Yogurt greco, miele e noci|yogurt-greco-magro-0 170, miele 10, noci 15||yogurt greco con miele e noci,yogurt miele e noci
+Pancake proteici|albume 120, fiocchi-d-avena 45, banana 60|185|pancake proteico,pancake avena e albume,pancake albume e avena,pancakes proteici
+Pancake avena e uova|uovo-intero:r 100, fiocchi-d-avena 45, banana 60|170|pancake alla banana,pancake di avena
+Frittata di albumi|albume 200, olio-extravergine-d-oliva 4|165|omelette di albumi,albumi strapazzati,albume cotto
+Frullato proteico alla banana|proteine-del-siero-in-polvere 30, latte-parzialmente-scremato 250, banana 100||shake proteico,frullato proteico,shake proteico con banana
+Shake proteico con latte|proteine-del-siero-in-polvere 30, latte-parzialmente-scremato 250||proteine con latte,whey con latte
+Frullato di frutta e latte|latte-parzialmente-scremato 200, banana 60, fragole 80||frullato,frullato di frutta
+Fette biscottate con marmellata|fette-biscottate 30, marmellata 25||fette biscottate e marmellata
+Pane, burro e marmellata|pane-bianco 50, burro 8, marmellata 20||pane burro e marmellata
+Pane e burro di arachidi|pane-integrale 50, burro-di-arachidi 20||toast con burro di arachidi
+Gallette con burro di arachidi|gallette-di-riso 18, burro-di-arachidi 20||gallette e burro di arachidi
+Gallette con fesa di tacchino|gallette-di-riso 18, petto-di-tacchino:c 50||gallette e tacchino
+Latte e cereali|latte-parzialmente-scremato 200, cornflakes 35||cereali con latte,latte con cereali
+Pane e nutella|pane-bianco 50, crema-spalmabile-alle-nocciole-e-cacao 20||pane con nutella
+Tiramisù|mascarpone 45, uovo-intero:r 22, savoiardi 22, zucchero 13, @espresso crema 20, cacao-amaro 2||tiramisu
+Panna cotta|panna-fresca 85, latte-intero 25, zucchero 14||
+Macedonia|mela 50, banana 40, arancia 50, kiwi 30, fragole 30||macedonia di frutta,macedonia di frutta fresca
+Banana bread fit|banana 45, farina-d-avena 25, uovo-intero:r 20, yogurt-greco-magro-0 15|85|banana bread proteico
+Porridge proteico|fiocchi-d-avena 45, proteine-del-siero-in-polvere 25, latte-parzialmente-scremato 200|255|avena e whey,porridge con whey,avena proteica
+Fragole con panna|fragole 150, panna-montata-spray 25||
+Affogato al caffè|gelato-alla-vaniglia 100, @espresso crema 30||affogato

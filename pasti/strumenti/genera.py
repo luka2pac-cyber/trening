@@ -645,7 +645,7 @@ Chips di banana|o|Snacks, banana chips||
 Lievito di birra fresco|o|Leavening agents, yeast, baker's, compressed||lievito fresco
 Zuppa di fagioli neri|o|Soup, black bean, canned, prepared with equal volume water||
 Dolcificante sucralosio|o|Sweeteners, tabletop, sucralose, SPLENDA packets||sucralosio
-""".strip().split('\n'):
+""".strip().split('\n')+[r for r in open(QUI+'nuovi.txt',encoding='utf-8').read().split('\n') if r.strip()]:
     p=(row.split('|')+['']*7)[:7]
     if not p[2] and not p[3]: continue
     al=','.join(x for x in p[4:] if x and x!='1'); den=1.0 if '1' in p[4:] else None
@@ -735,6 +735,41 @@ for f in foods[:len(C)]:
     for a in [f['n'].lower()]+f.get('a',[]):
         if a in al and al[a]!=f['n']: print('ALIAS DOPPIO',a,al[a],f['n'])
         al[a]=f['n']
+# piatti pronti: valori calcolati dagli ingredienti, mai scritti a mano
+ORD=foods[:len(C)]+foods[len(C):]; byid={f['id']:f for f in foods}; R_={}
+NOMI_USATI={a.lower() for f in foods for a in [f['n']]+f.get('a',[])}
+def slug(n): return re.sub(r'[^a-z0-9]+','-',unicodedata.normalize('NFD',n.lower()).encode('ascii','ignore').decode()).strip('-')
+def trova(t):
+    t=t.strip(); st=None
+    if t.startswith('='): f=R_[t[1:]]; return f,'r'
+    if t[-2:] in(':r',':c'): st=t[-1]; t=t[:-2]
+    if t.startswith('@'): f=next(f for f in foods if f['n'].lower().startswith(t[1:]))
+    else: f=byid['x'+t]
+    k=st or('r' if 'r' in f else 'c'); assert k in f,(t,k); return f,k
+for row in open(QUI+'ricette.txt',encoding='utf-8').read().split('\n'):
+    if not row.strip() or row[0]=='#': continue
+    n,ing,peso,al=(row.split('|')+['','',''])[:4]; tot=[0]*5; som=0; L=[]
+    for q in re.split(r', (?=[^,]*? \d+(?:,|$))',ing):
+        t,gr=q.rsplit(' ',1); gr=float(gr); f,k=trova(t); som+=gr
+        L.append((gr,f['n'].split(',')[0].split(' (')[0].lower())); tot=[a+b*gr/100 for a,b in zip(tot,f[k])]
+    p=float(peso) if peso else som; v=[x*100/p for x in tot]
+    e={'n':n,'g':'o','id':'k'+slug(n),'r':[round(v[0])]+[round(x,1) for x in v[1:]],'rs':['RIC',''],'rt':[x for _,x in sorted(L,key=lambda x:-x[0])],'po':round(p)}
+    a=[x.strip() for x in al.split(',') if x.strip()]; dop=[x for x in a if x.lower() in NOMI_USATI]
+    if dop: print('ALIAS GIA USATO',n,dop)
+    a=[x for x in a if x.lower() not in NOMI_USATI]; NOMI_USATI|={x.lower() for x in a+[n]}
+    if a: e['a']=a
+    R_[n]=e; foods.append(e)
+ids=[f['id'] for f in foods]; assert len(ids)==len(set(ids))
+for f in foods:
+    if f['n']=='Bacche (in media)': f['a']=f.get('a',[])+['frutti di bosco','bacche miste']
+# prodotti di marca, dall'etichetta (dati/marche.txt)
+for row in open(QUI+'dati/marche.txt',encoding='utf-8').read().split('\n'):
+    if not row.strip() or row[0]=='#': continue
+    n,k,p,c,f_,b,al,po,un,src=row.split('|')
+    e={'n':n,'g':'o','id':'b'+slug(n),'r':[float(x) if '.' in x else int(x) for x in(k,p,c,f_,b)],'rs':['ET',src],'br':1,'a':al.split(','),'po':int(po)}
+    if un: u,w=un.split(':'); e['u']={u:int(w)}
+    foods.append(e)
+ids=[f['id'] for f in foods]; assert len(ids)==len(set(ids))
 # controllo coerenza energetica
 for f in foods:
     for k in 'rc':

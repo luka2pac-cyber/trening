@@ -27,8 +27,16 @@ function lev1(a,b){if(a===b)return true;const la=a.length,lb=b.length;if(Math.ab
 function Index(foods){
   const rows=[];
   foods.forEach(f=>{[f.n,...(f.a||[])].forEach(a=>{const k=key(f.g==='z'?words(a).filter(w=>!COOKED.test(w)&&!RAW.test(w)&&!/^(forno|griglia|vapore|preparat[oaie])$/.test(w)).join(' '):a);if(k.length)rows.push({f,k,main:f.g!=='z'})})});
+  /* nomi di piatti di più parole («pasta e fagioli», «panna cotta»): si riconoscono interi, prima di dividere la frase */
+  rows.piatti=[];foods.forEach(f=>{if(f.rt)[f.n,...(f.a||[])].forEach(a=>{const w=norm(a).replace(/[^a-z0-9]+/g,' ').trim();if(w.includes(' ')||w==='parmigiana')rows.piatti.push({f,w,re:new RegExp('(^|[^a-z0-9])'+w.split(' ').join("[ ']+")+'(?![a-z0-9])','g'),
+    /* con un peso davanti il numero può riferirsi al solo ingrediente: in quel caso si divide come sempre */
+    amb:/ (e|con|col|coi) |bianco|(patat|verdur|grigliat).*|cotto$/.test(w)})})});
+  rows.piatti.sort((a,b)=>b.w.length-a.w.length);
   return rows;
 }
+const PESO=/\d\s*(g|gr|grammi|grammo|kg|etti|etto|hg)( di| d)?\s*$/;
+function interi(t,index){t=norm(t);if(!/\d/.test(t))t=t.replace(/,\s*(?=\S)/g,' ,');
+  (index.piatti||[]).forEach((p,i)=>{t=t.replace(p.re,(m,b,at)=>p.amb&&PESO.test(t.slice(0,at)+b)?m:b+' zzp'+i+' ')});return t}
 function find(index,text,limit){
   let q=key(text);const fq=q.filter(w=>FILLS.has(w));const q2=q.filter(w=>!FILLS.has(w));if(q2.length)q=q2;
   if(!q.length)return[];
@@ -94,7 +102,7 @@ function tokens(t){
 function dropPrep(o){while(o.length&&o[o.length-1].t==='P')o.pop()}
 function parse(text,index,opt){
   opt=opt||{};
-  const tk=tokens(pre(text)),segs=[];let cur={x:null,k:[]};
+  const tk=tokens(pre(interi(text,index))),segs=[];let cur={x:null,k:[]};
   for(const k of tk){if(k.t==='X'){segs.push(cur);cur={x:k,k:[]}}else cur.k.push(k)}segs.push(cur);
   let glob=null;const list=[];let meal=null,firstMealAt=-1;
   const fresh=()=>({q:null,w:[],s:null,meal});
@@ -120,7 +128,8 @@ function parse(text,index,opt){
     // "ricotta e spinaci", "prosciutto e funghi": unisci solo se esiste davvero un alimento con quel nome
     if(sg.x&&!sg.x.strong&&done.length===1&&done[0].w.length&&list.length&&(!done[0].q||!list[list.length-1].q&&!qFirst)){
       const p=list[list.length-1],j=p.w.concat(done[0].w).join(' ');
-      if(p.w.length){const a=find(index,j,1)[0];if(a&&a.s>=SURE){p.w=p.w.concat(done[0].w);if(done[0].s)p.s=done[0].s;if(done[0].q)p.q=done[0].q;continue}}
+      if(p.w.length){const a=find(index,j,1)[0];/* un piatto pronto non assorbe un peso dato al solo ingrediente: «80 g di pasta con tonno» resta due voci */
+        const pesato=p.q&&(p.q.u in METRIC||p.q.u in VOL||!p.q.u&&p.q.n>=20);if(a&&a.s>=SURE&&!(a.f.rt&&(pesato||p.s||done[0].s||done[0].q))){p.w=p.w.concat(done[0].w);if(done[0].s)p.s=done[0].s;if(done[0].q)p.q=done[0].q;continue}}
     }
     // solo stato ("... , crudo") o solo quantità ("pasta, 120 grammi") riferiti alla voce precedente
     for(const d of done){const p=list[list.length-1];
@@ -131,15 +140,19 @@ function parse(text,index,opt){
   return list.filter(e=>e.w.length).map(e=>resolve(e,index,glob,opt));
 }
 function resolve(e,index,glob,opt){
-  const phrase=e.w.join(' '),memo=opt.memo||{};
+  const hit=e.w.map(w=>/^zzp(\d+)$/.exec(w)).find(Boolean),pt=hit&&index.piatti[+hit[1]];
+  const phrase=e.w.map(w=>/^zzp\d+$/.test(w)?index.piatti[+w.slice(3)].w:w).join(' '),memo=opt.memo||{};
   let c=find(index,phrase,6);
   const mk=key(phrase).join(' '),m=memo[mk];
   let food=null,sure=false;
   if(m&&(food=index.map(r=>r.f).find(f=>f.id===m)))sure=true;
   else if(c.length&&c[0].s>=.45){food=c[0].f;sure=c[0].s>=SURE&&!(c[1]&&c[1].s>=c[0].s-.0001&&c[1].f.g!=='z')}
+  if(pt){food=pt.f;sure=true}
   let st=e.s||glob||null;
+  /* «80 g di pasta al pesto a crudo»: il peso è della pasta, non del piatto. Meglio chiedere */
+  if(food&&food.rt&&(st==='r'||e.q&&e.q.u in METRIC&&e.q.n*METRIC[e.q.u]<food.po*.5))sure=false;
   if(!st&&e.dry&&food&&'clp'.includes(food.g))st='r';
-  return{phrase,key:mk,food,sure,alts:c.map(x=>x.f).filter(f=>f!==food).slice(0,3),state:st,q:e.q?{n:e.q.n,u:e.q.u||null}:null,meal:e.meal||null};
+  return{phrase,key:mk,food,sure,alts:(food&&food.rt&&!sure?find(index,phrase.split(' ')[0],1):[]).concat(c).map(x=>x.f).filter((f,i,A)=>f!==food&&A.indexOf(f)===i).slice(0,3),state:st,q:e.q?{n:e.q.n,u:e.q.u||null}:null,meal:e.meal||null};
 }
 /* quantità -> grammi. approx = stima da porzioni LARN o da un peso ricordato */
 function grams(q,food,mem){
