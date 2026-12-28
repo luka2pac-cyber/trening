@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Pasti</title>
+<title>Booty Builder Food App</title>
 <meta name="description" content="Diario di calorie e macronutrienti a voce, con pesi a crudo o a cotto.">
 <meta name="format-detection" content="telephone=no,date=no,address=no">
 <meta name="theme-color" content="#4A0F20">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Pasti">
+<meta name="apple-mobile-web-app-title" content="Booty Food">
 <script>(function(){var t='auto';try{t=localStorage.getItem('pasti_tema')||'auto'}catch(e){}document.documentElement.dataset.theme=(t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))?'dark':'light'})()</script>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="pesca-192.png">
@@ -44,18 +44,14 @@ svg{display:block}.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke
 .ib:active{background:rgba(255,255,255,.14)}
 .day{font-family:var(--serif);font-size:23px;line-height:1.2;padding:8px 12px;min-width:0;text-align:center}
 .nav{display:flex;align-items:center}
-.dial{position:relative;max-width:340px;margin:4px auto 0}
-.dial svg{width:100%}
+.brand{display:flex;align-items:center;gap:10px;margin:0 0 0 8px;font:700 14px/1.3 var(--sans);color:#F0CFCB}.brand svg{height:46px;width:53px;flex:none}.brand b{display:block;font:400 23px/1.1 var(--serif);color:#fff;white-space:nowrap}
+.days{justify-content:center;margin-top:6px}.days .day{font:700 17px/1.3 var(--sans);min-height:44px}
+.dial{display:block;width:100%;max-width:360px;margin:2px auto 0;border-radius:24px}.dial:active{opacity:.75}
+.dial svg{width:100%;overflow:visible}.dial text{text-anchor:middle}.dial .n{font-family:var(--serif);letter-spacing:-1px;font-variant-numeric:lining-nums}
 #needle{transition:transform .7s cubic-bezier(.3,1.25,.5,1);transform-origin:170px 170px}
-.read{position:absolute;left:0;right:0;top:42%;text-align:center;pointer-events:none}
-.read b{display:block;font:400 62px/1 var(--serif);font-variant-numeric:lining-nums}
-.read span{display:block;line-height:1.35;font-size:15px;color:#F0CFCB}
-.glu{max-width:440px;margin:2px auto 20px}.glu svg{width:100%;overflow:visible}.glu p{display:flex;justify-content:space-between;gap:12px;margin:2px 8px 0;font-size:14px;color:#F0CFCB}.glu p b{color:#fff}#gTap{display:block;width:100%}.hero{overflow:hidden}.glu .lk{color:#fff;display:block;margin:6px auto 0}
-.mac{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:440px;margin:4px auto 0;padding:0 8px}
-.mac div{font-size:14px;color:#F0CFCB}.mac b{display:block;font:400 25px/1.15 var(--serif);color:#fff}
-.mac b small{font:500 14px var(--sans);color:#F0CFCB}
-.mac i{display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.16);margin-top:6px;overflow:hidden}
-.mac u{display:block;height:100%;border-radius:3px;transition:width .5s}
+.glu{max-width:440px;margin:12px auto 0}.glu:empty{display:none}.glu svg{width:100%;overflow:visible}.glu p{display:flex;justify-content:space-between;gap:12px;margin:2px 8px 0;font-size:14px;color:#F0CFCB}.glu p b{color:#fff}#gTap{display:block;width:100%}.hero{overflow:hidden}.glu .lk{color:#fff;display:block;margin:6px auto 0}
+.mac{display:flex;justify-content:space-between;gap:12px;max-width:440px;margin:22px auto 0;padding:0 8px}
+.mac div{font-size:14px;line-height:1.35;color:#F0CFCB}.mac b{display:block;font-size:17px;color:#fff;white-space:nowrap}.mac b small{font-size:14px;font-weight:500;color:#F0CFCB}
 /* pasti */
 .meal{margin:20px 16px 0;border:2px solid var(--wine);border-radius:16px;overflow:hidden}
 .meal .row,.meal .none{padding-left:16px;padding-right:16px}.meal .mh+*{border-top:0}
@@ -119,7 +115,7 @@ label.f .inp.kc{font:400 34px/1 var(--serif);height:64px;text-align:center}.ph{w
 .pg{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:14px 0}.pg i{display:block;height:100%;width:0;background:var(--pink);transition:width .3s}
 .chips small{font-weight:500;opacity:.75;margin-left:3px;white-space:nowrap}.por{display:grid;grid-template-columns:repeat(3,1fr)}.por button{text-align:center;padding:7px 4px}.por small{display:block;margin:0}
 .mie{margin:0;padding:12px 16px}#mO button{padding:7px 12px}.row button.t{text-align:left;min-height:44px}.row .t small{display:block}.man{display:block;margin:20px auto 0;min-height:46px;padding:8px 24px;border:1.5px solid #F0CFCB;border-radius:23px;color:#fff;font-weight:700}.man:active{background:rgba(255,255,255,.14)}
-.abb .t b{display:block}[hidden]{display:none!important}.mans{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}.mans .man{margin:0;padding:8px 18px;font-size:15px}.med{display:block;margin:12px auto 0;padding:8px 12px;min-height:44px;color:#F0CFCB;font-size:14px}.med b{color:#fff}.pz{background:var(--act);color:var(--onact);border-radius:50%}.pz.ok{background:#2F8F5B}
+.abb .t b{display:block}[hidden]{display:none!important}.pz{background:var(--act);color:var(--onact);border-radius:50%}.pz.ok{background:#2F8F5B}
 .mk{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 10px}.mk button{border:1.5px solid var(--line);border-radius:14px;padding:10px 4px;font-size:14px;font-weight:600}.mk b{display:block;font:400 21px/1.3 var(--serif)}.mk .on{background:var(--act);color:var(--onact);border-color:var(--act)}
 .cam{display:block;position:relative;margin:4px auto 0;padding:2px 8px;color:#F0CFCB;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px}.cam::after{content:"";position:absolute;inset:-8px -16px -14px}.cam:active{opacity:.6}.msc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.msc button{border:2px solid var(--line);border-radius:16px;padding:10px 2px;font-weight:650;font-size:14px}.msc svg{height:64px;margin:0 auto 6px;overflow:visible}.msc .on{border-color:var(--act);background:var(--cipria)}
 .row .k small{display:block;font-weight:500;font-size:13px;opacity:.75;text-align:right}
@@ -145,14 +141,11 @@ label.f .inp.kc{font:400 34px/1 var(--serif);height:64px;text-align:center}.ph{w
 </head>
 <body>
 <div class="hero"><div class="wrap">
-  <div class="bar"><button class="ib" id="wkB" aria-label="Settimana"><svg class="i" viewBox="0 0 24 24"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg></button>
-    <div class="nav"><button class="ib" id="pv" aria-label="Giorno precedente"><svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button class="day" id="day"></button><button class="ib" id="nx" aria-label="Giorno successivo"><svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
-    <button class="ib" id="setB" aria-label="Obiettivi e impostazioni"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></div>
-  <div class="dial" id="dial"></div>
+  <div class="bar"><h1 class="brand"><svg aria-hidden="true" viewBox="-44 -44 88 76"><path d="M-32.31 25.24A41 41 0 1 1 32.31 25.24" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"></path><g transform="translate(0 4)"><path d="M0 -13C5 -21 25 -21 25 -1C25 14 13 21 6 21C3 21 1 19.500 0 17.500C-1 19.500 -3 21 -6 21C-13 21 -25 14 -25 -1C-25 -21 -5 -21 0 -13Z" fill="#FF9486"></path><path d="M0 -14C-5 -5 -5 5 -1.500 12" fill="none" stroke="#4A0F20" stroke-width="3.200" stroke-linecap="round"></path><path d="M1 -17C3 -27 12 -30 20 -27C18 -19 10 -15 1 -17Z" fill="#9BD8B6"></path></g></svg><span><b>Booty Builder</b>Food App</span></h1><div class="nav"><button class="ib" id="wkB" aria-label="Settimana"><svg class="i" viewBox="0 0 24 24"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg></button><button class="ib" id="setB" aria-label="Obiettivi e impostazioni"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></div></div>
+  <div class="nav days"><button class="ib" id="pv" aria-label="Giorno precedente"><svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button class="day" id="day"></button><button class="ib" id="nx" aria-label="Giorno successivo"><svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
+  <button class="dial" id="dial"></button>
   <div class="glu" id="glu"></div>
   <div class="mac" id="mac"></div>
-  <div class="mans"><button class="man" id="manB" hidden>Cosa mi manca?</button><button class="man" id="proB">I miei prodotti</button></div>
-  <button class="med" id="medB" hidden></button>
 </div></div>
 <main class="wrap" id="meals"></main>
 <div class="dock"><div>
@@ -163,9 +156,9 @@ label.f .inp.kc{font:400 34px/1 var(--serif);height:64px;text-align:center}.ph{w
 <div class="ov" id="ov"><section class="sh" role="dialog" aria-modal="true" aria-labelledby="shT"><header><h2 id="shT"></h2><button class="ib" id="shX" aria-label="Chiudi"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header><div class="bd" id="bd"></div><footer id="ft"></footer></section></div>
 <div id="lis" role="dialog" aria-label="Ascolto"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h2 id="lisH">Dimmi cosa hai mangiato</h2><p id="lisM"></p><div id="lisT" aria-live="polite"></div><button class="go" id="lisGo" hidden>Riprendi</button><button class="go" id="lisOk">Fatto</button><button class="lk" id="lisKb">Usa la tastiera</button><button class="lk" id="lisNo">Annulla</button></div>
 <div id="toast" role="status"></div>
-<script src="foods.js?v=12"></script>
-<script src="parse.js?v=12"></script>
-<script src="extra.js?v=12"></script>
-<script src="app.js?v=12"></script>
+<script src="foods.js?v=13"></script>
+<script src="parse.js?v=13"></script>
+<script src="extra.js?v=13"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>
