@@ -49,6 +49,11 @@ svg{display:block}.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke
 .dial{display:block;width:100%;max-width:360px;margin:2px auto 0;border-radius:24px}.dial:active{opacity:.75}
 .dial svg{width:100%;overflow:visible}.dial text{text-anchor:middle}.dial .n{font-family:var(--serif);letter-spacing:-1px;font-variant-numeric:lining-nums}
 #needle,#nt{transition:transform .7s cubic-bezier(.3,1.25,.5,1);transform-origin:170px 170px}
+#num{transform-box:fill-box;transform-origin:center}#trem{transform-origin:170px 170px}
+.oltre #dg{animation:scossa .5s}.oltre #num{animation:vibra .14s linear infinite}.oltre #trem{animation:trema .16s linear infinite}
+@keyframes scossa{0%,100%{transform:none}20%{transform:translate(-9px,2px)}40%{transform:translate(8px,-2px)}60%{transform:translate(-6px,1px)}80%{transform:translate(4px,0)}}
+@keyframes vibra{0%,100%{transform:translate(-2px,1px) rotate(-1deg)}50%{transform:translate(2px,-1px) rotate(1deg)}}
+@keyframes trema{0%,100%{transform:rotate(-1.8deg)}50%{transform:rotate(1.8deg)}}
 .glu{max-width:290px;margin:14px auto 0}.glu:empty{display:none}.glu svg{width:100%;overflow:visible}.glu p{display:flex;justify-content:center;align-items:baseline;gap:12px;margin:4px 0 0;font-size:14px;color:#F0CFCB}.glu p b{color:#fff}#gTap{display:block;width:100%}.hero{overflow:hidden}
 .mac{display:flex;justify-content:space-between;gap:12px;max-width:440px;margin:22px auto 0;padding:0 8px}
 .mac div{font-size:14px;line-height:1.35;color:#F0CFCB}.mac b{display:block;font-size:17px;color:#fff;white-space:nowrap}.mac b small{font-size:14px;font-weight:500;color:#F0CFCB}
@@ -156,9 +161,9 @@ label.f .inp.kc{font:400 34px/1 var(--serif);height:64px;text-align:center}.ph{w
 <div class="ov" id="ov"><section class="sh" role="dialog" aria-modal="true" aria-labelledby="shT"><header><h2 id="shT"></h2><button class="ib" id="shX" aria-label="Chiudi"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header><div class="bd" id="bd"></div><footer id="ft"></footer></section></div>
 <div id="lis" role="dialog" aria-label="Ascolto"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h2 id="lisH">Dimmi cosa hai mangiato</h2><p id="lisM"></p><div id="lisT" aria-live="polite"></div><button class="go" id="lisGo" hidden>Riprendi</button><button class="go" id="lisOk">Fatto</button><button class="lk" id="lisKb">Usa la tastiera</button><button class="lk" id="lisNo">Annulla</button></div>
 <div id="toast" role="status"></div>
-<script src="foods.js?v=14"></script>
-<script src="parse.js?v=14"></script>
-<script src="extra.js?v=14"></script>
-<script src="app.js?v=14"></script>
+<script src="foods.js?v=15"></script>
+<script src="parse.js?v=15"></script>
+<script src="extra.js?v=15"></script>
+<script src="app.js?v=15"></script>
 </body>
 </html>

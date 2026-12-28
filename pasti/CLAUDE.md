@@ -31,6 +31,7 @@ Online: https://luka2pac-cyber.github.io/trening/pasti/
 
 ## Schermata principale (scelta da Luka)
 - In alto minimale: logo, giorno, contatore con «Restano» grande e «Obiettivo», le kcal mangiate in rosa che viaggiano con la freccia, macro in una riga. Niente altri disegni.
+- Oltre l'obiettivo: numero rosso con «+», zona rossa ferma (non deve lampeggiare); a ogni aggiunta scossone e vibrazione di numero e freccia per 5 secondi.
 - Un tocco sul contatore apre «Cosa mi manca?». «I miei prodotti» sta in Cerca. La media è nella settimana.
 - Sotto il contatore corre il personaggio scelto (pesca, maialino, atleta), piccolo, senza frasi sullo stato e con «cambia» appena visibile. Si nasconde in Obiettivi, Aspetto (`flag('pista')` = '0').
 - Le sezioni dei pasti e la barra in basso piacciono così: non cambiarle.

@@ -33,21 +33,27 @@ let tt;function toast(m,undo){const t=$('toast');t.textContent=m;if(undo){const 
 /* ---------- giornata ---------- */
 function dayName(d){const t=today();if(d===t)return'Oggi';if(d===addD(t,-1))return'Ieri';if(d===addD(t,1))return'Domani';return dt(d).toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'long'})}
 const A0=-120,A1=120;let lastA=A0;
+const ROSSO='#FF6B5E';let ultimo={},tOltre;
 function dial(kcal){
   const goal=S.goal&&S.goal.k;let max=goal?Math.ceil(goal*1.2/250)*250:2500;while(kcal>max)max+=500;
   const c=170,R=150,pt=(a,r)=>[c+r*Math.sin(a*Math.PI/180),c-r*Math.cos(a*Math.PI/180)].map(x=>x.toFixed(1));
   const ang=v=>A0+(A1-A0)*v/max,step=max>4000?100:50;let s='';
-  for(let v=0;v<=max;v+=step){const big=v%500===0,mid=v%250===0,a=ang(v),p=pt(a,R),q=pt(a,R-(big?20:mid?14:9)),on=v<=kcal&&kcal>0;
-    s+=`<path d="M${p}L${q}" stroke="${on?'#FF5C93':'rgba(247,230,225,.42)'}" stroke-width="${big?3:2}" stroke-linecap="round"/>`;}
-  if(goal){const a=ang(goal);s+=`<path d="M${pt(a,R+4)}L${pt(a-3.4,R+16)}L${pt(a+3.4,R+16)}Z" fill="#FFCF9E"/>`}
+  for(let v=0;v<=max;v+=step){const big=v%500===0,mid=v%250===0,a=ang(v),p=pt(a,R),q=pt(a,R-(big?20:mid?14:9)),on=v<=kcal&&kcal>0,hot=on&&goal&&Math.round(kcal)>goal&&v>goal,q2=hot?pt(a,R-(big?27:mid?21:16)):q;
+    s+=`<path d="M${p}L${q2}" stroke="${hot?ROSSO:on?'#FF5C93':'rgba(247,230,225,.42)'}" stroke-width="${hot?5:big?3:2}" stroke-linecap="round"/>`;}
+  /* oltre l'obiettivo: zona rossa ferma dall'obiettivo in poi, al posto del triangolo */
+  if(goal&&Math.round(kcal)>goal){const a=ang(goal);s+=`<path d="M${pt(a,R+9)}A${R+9} ${R+9} 0 ${A1-a>180?1:0} 1 ${pt(A1,R+9)}" fill="none" stroke="${ROSSO}" stroke-width="6" stroke-linecap="round"/>`}
+  else if(goal){const a=ang(goal);s+=`<path d="M${pt(a,R+4)}L${pt(a-3.4,R+16)}L${pt(a+3.4,R+16)}Z" fill="#FFCF9E"/>`}
   const a=ang(Math.min(kcal,max));
   /* al centro: quanto resta (grande) e l'obiettivo. Un tocco apre «Cosa mi manca?», o gli obiettivi se non ci sono */
-  const k=Math.round(kcal),piu=goal&&k>goal,tx=(y,z,c,t,x='')=>`<text x="170" y="${y}" font-size="${z}" fill="${c}" ${x}>${t}</text>`,N='class="n"',B='font-weight="700"',num=n0(goal?Math.abs(goal-k):k);
+  const k=Math.round(kcal),piu=goal&&k>goal,tx=(y,z,c,t,x='')=>`<text x="170" y="${y}" font-size="${z}" fill="${c}" ${x}>${t}</text>`,N='class="n"',B='font-weight="700"',num=(piu?'+':'')+n0(goal?Math.abs(goal-k):k);
   /* le kcal mangiate viaggiano con la freccia, all'interno; ai lati un po' più dentro, per non toccare la punta */
   const cy=57+(n0(k).length>4?12:8)*Math.abs(Math.sin(a*Math.PI/180)),ago=`<path d="M170 ${c-R+3}l5 21h-10z" fill="#fff"/>`+(goal?`<g id="nt" style="transform-origin:170px ${F1(cy)}px;transform:rotate(${-lastA}deg)"><text x="170" y="${F1(cy+5)}" font-size="15.5" font-weight="800" fill="#FF8DB4">${n0(k)}</text></g>`:'');
-  $('dial').setAttribute('aria-label',goal?`${n0(k)} kcal mangiate, ${piu?'in più':'restano'} ${num}, obiettivo ${n0(goal)}. Cosa mi manca?`:`${num} kcal mangiate. Imposta l'obiettivo`);
-  $('dial').innerHTML=`<svg viewBox="0 0 340 262" aria-hidden="true">${s}<g id="needle" style="transform:rotate(${lastA}deg)">${ago}</g>`+tx(93,15,'#F0CFCB',goal?(piu?'In più':'Restano'):'Mangiate',B)+tx(168,num.length>4?80:96,piu?'#FFCF9E':'#fff',num,N)+`<path d="M110 186H230" stroke="#8F6470"/>`+(goal?tx(208,15,'#F0CFCB','Obiettivo',B)+tx(243,38,'#FFCF9E',n0(goal),N):tx(214,17,'#FFCF9E',"Imposta l'obiettivo",B+' text-decoration="underline"'))+'</svg>';
+  $('dial').setAttribute('aria-label',goal?`${n0(k)} kcal mangiate, ${piu?'in più':'restano'} ${num.replace('+','')}, obiettivo ${n0(goal)}. Cosa mi manca?`:`${num} kcal mangiate. Imposta l'obiettivo`);
+  $('dial').innerHTML=`<svg viewBox="0 0 340 262" aria-hidden="true"><g id="dg">${s}<g id="trem"><g id="needle" style="transform:rotate(${lastA}deg)">${ago}</g></g>`+tx(93,15,piu?ROSSO:'#F0CFCB',goal?(piu?'In più':'Restano'):'Mangiate',B)+`<g id="num">${tx(168,piu?(num.length>4?62:74):num.length>4?80:96,piu?ROSSO:'#fff',num,N)}</g>`+`<path d="M110 186H230" stroke="#8F6470"/>`+(goal?tx(208,15,'#F0CFCB','Obiettivo',B)+tx(243,38,'#FFCF9E',n0(goal),N):tx(214,17,'#FFCF9E',"Imposta l'obiettivo",B+' text-decoration="underline"'))+'</g></svg>';
   requestAnimationFrame(()=>requestAnimationFrame(()=>{const n=$('needle');if(n)n.style.transform=`rotate(${a}deg)`;const t=$('nt');if(t)t.style.transform=`rotate(${-a}deg)`}));lastA=a;
+  /* si è appena aggiunto qualcosa e si è oltre: il contatore dà uno scossone, poi numero e freccia vibrano per 5 secondi. Colore e «+» restano */
+  const D=$('dial'),su=piu&&ultimo.d===day&&ultimo.g===goal&&k>ultimo.k;ultimo={d:day,g:goal,k};clearTimeout(tOltre);D.classList.remove('oltre');
+  if(su){if(scrollY>40)scrollTo({top:0,behavior:'smooth'});tOltre=setTimeout(()=>{D.classList.add('oltre');tOltre=setTimeout(()=>D.classList.remove('oltre'),5000)},700)}
 }
 /* la pesca Booty Builder sulla linea: si pompa fino all'obiettivo, se lo supera scoppia */
 let gCur=0,gAnim;const mix=(a,b,t)=>a+(b-a)*t,F1=x=>x.toFixed(1);
