@@ -402,7 +402,8 @@ async function readLabel(file,prog){
   catch(e){W.terminate();rdW=null;throw e}}
 /* apre subito la fotocamera; con gal=true si sceglie una foto già fatta */
 function openPhoto(o,cb,back,gal){
-  try{reader()}catch(e){}
+  /* Android chiude il browser se occupa troppa memoria mentre la fotocamera è aperta («memoria insufficiente»): il lettore si spegne prima e si riaccende a foto fatta */
+  clearTimeout(rdT);if(rdW){rdW.terminate();rdW=null}
   const id=gal?'phG':'phI';let i=$(id);if(!i){i=document.createElement('input');i.type='file';i.accept='image/*';if(!gal)i.setAttribute('capture','environment');i.id=id;i.hidden=true;document.body.append(i)}
   i.value='';i.onchange=async()=>{const f=i.files[0];if(!f)return;
     sheet('Leggo l\'etichetta','<div class="pg"><i id="pgI"></i></div><p id="pgT">Leggo i valori. La prima volta ci vuole un po\' di più.</p><p class="mu">La foto resta sul telefono.</p>','<button class="go alt" id="bk" style="margin:0">Annulla</button>');let off=false;$('bk').onclick=()=>{off=true;back()};const box=$('pgI');
