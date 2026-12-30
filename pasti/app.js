@@ -400,19 +400,35 @@ async function readLabel(file,prog){
     const k=document.createElement('canvas');k.width=r.img.w;k.height=r.img.h;k.getContext('2d').putImageData(new ImageData(r.img.data,r.img.w,r.img.h),0,0);const img=k.toDataURL('image/jpeg',.85);k.width=k.height=0;rest();
     return{...(r.o||{k:null,p:null,c:null,f:null,b:null,ok:false,n:0}),img}}
   catch(e){W.terminate();rdW=null;throw e}}
+/* fotocamera dentro l'app, solo Android: con quella del telefono Chrome va in secondo piano e Android può chiuderlo («primanjkuje pomnilnika»), perdendo la foto */
+const CAM=()=>/Android/i.test(navigator.userAgent)&&!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
+function openCam(got,back,phone,gallery){
+  sheet('Fotografa l\'etichetta','<div class="cmr"><video id="cmV" autoplay playsinline muted></video></div><p class="mu" id="cmT">Riempi il riquadro con la tabella dei valori, senza riflessi.</p><div class="chips"><button id="cmL" hidden>Luce</button><button id="cmG">Scegli dalla galleria</button></div>','<button class="go" id="cmS" disabled>Scatta</button><button class="go alt" id="bk">Annulla</button>');
+  let st=null,end=false,lit=false;const V=$('cmV'),B=$('cmS'),stop=()=>{end=true;if(st)st.getTracks().forEach(t=>t.stop());st=null;V.srcObject=null};onClose=stop;
+  $('bk').onclick=()=>{stop();back()};$('cmG').onclick=gallery;
+  const fail=m=>{if(end)return;V.parentNode.hidden=true;$('cmT').textContent=m;B.textContent='Usa la fotocamera del telefono';B.disabled=false;B.onclick=phone};
+  navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:2560},height:{ideal:1440},resizeMode:{ideal:'none'}}}).then(async s=>{
+    if(end){s.getTracks().forEach(t=>t.stop());return}st=s;V.srcObject=s;const T=s.getVideoTracks()[0],q=T.getCapabilities?T.getCapabilities():{};
+    if(q.focusMode&&q.focusMode.includes('continuous'))T.applyConstraints({advanced:[{focusMode:'continuous'}]}).catch(()=>{});
+    if(q.torch){$('cmL').hidden=false;$('cmL').onclick=()=>{lit=!lit;T.applyConstraints({advanced:[{torch:lit}]}).then(()=>$('cmL').classList.toggle('on',lit)).catch(()=>{lit=!lit})}}
+    await V.play().catch(()=>{});const on=()=>{if(!end&&V.videoWidth)B.disabled=false};V.onloadeddata=on;if(V.readyState>1)on();
+    B.onclick=()=>{if(!V.videoWidth)return;B.disabled=true;const c=document.createElement('canvas');c.width=V.videoWidth;c.height=V.videoHeight;c.getContext('2d').drawImage(V,0,0);
+      c.toBlob(b=>{c.width=c.height=0;if(end)return;stop();if(b)got(b);else back()},'image/jpeg',.95)}
+  }).catch(e=>fail(e&&e.name==='NotAllowedError'?'L\'app non ha il permesso di usare la fotocamera. Consentila nelle impostazioni del sito in Chrome, oppure usa quella del telefono.':'Non riesco ad aprire la fotocamera nell\'app.'))}
 /* apre subito la fotocamera; con gal=true si sceglie una foto già fatta */
-function openPhoto(o,cb,back,gal){
+function openPhoto(o,cb,back,gal,ext){
   /* Android chiude il browser se occupa troppa memoria mentre la fotocamera è aperta («memoria insufficiente»): il lettore si spegne prima e si riaccende a foto fatta */
   clearTimeout(rdT);if(rdW){rdW.terminate();rdW=null}
   const id=gal?'phG':'phI';let i=$(id);if(!i){i=document.createElement('input');i.type='file';i.accept='image/*';if(!gal)i.setAttribute('capture','environment');i.id=id;i.hidden=true;document.body.append(i)}
-  i.value='';i.onchange=async()=>{const f=i.files[0];if(!f)return;
+  const got=async f=>{
     sheet('Leggo l\'etichetta','<div class="pg"><i id="pgI"></i></div><p id="pgT">Leggo i valori. La prima volta ci vuole un po\' di più.</p><p class="mu">La foto resta sul telefono.</p>','<button class="go alt" id="bk" style="margin:0">Annulla</button>');let off=false;$('bk').onclick=()=>{off=true;back()};const box=$('pgI');
     let v;try{v=await readLabel(f,p=>{if(box.isConnected)box.style.width=Math.round(p*100)+'%'})}catch(e){if(!off&&box.isConnected)openNew({...o,note:'Non sono riuscito a leggere la foto. Riprova, oppure scrivi tu i valori.'},cb,back);return}
     if(off||!box.isConnected)return;const mm=[['k','calorie'],['p','proteine'],['c','carboidrati'],['f','grassi']].filter(([k])=>v[k]===null).map(x=>x[1]);
     let t=!v.n?'Non ho trovato la tabella dei valori nutrizionali. Riempi lo schermo con la tabella, senza riflessi, e riprova.':mm.length?`Non ho letto: ${mm.join(', ')}. Completa guardando la foto.`:v.ok?'Valori letti e il conto torna. Dai un\'occhiata alla foto prima di salvare.':'I valori letti non tornano tra loro: correggili guardando la foto.';
     if(v.n&&!v.per100)t+=' Non ho visto la scritta «per 100 g»: controlla che non siano i valori per porzione.';
     openNew({...o,k:v.k,p:v.p,c:v.c,f:v.f,b:v.b,img:v.img,note:t,good:v.ok&&v.per100},cb,back)};
-  i.click()}
+  i.value='';i.onchange=()=>{if(i.files[0])got(i.files[0])};
+  if(!gal&&!ext&&CAM())openCam(got,back,()=>openPhoto(o,cb,back,false,true),()=>openPhoto(o,cb,back,true));else i.click()}
 /* ---------- prodotti confezionati (Open Food Facts) ---------- */
 const FL='code,product_name,product_name_it,brands,nutriments';
 async function jget(u,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||12000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok&&r.status!==404)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}}

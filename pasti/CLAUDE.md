@@ -43,7 +43,7 @@ Online: https://luka2pac-cyber.github.io/trening/pasti/
 - Se l'app non è sicura di un alimento, del peso o di crudo/cotto, deve chiedere, non indovinare.
 - Colori: bordeaux `#6E1B33` e `#4A0F20`, cipria `#F7E6E1`, rosa `#FF5C93`. Caratteri: DM Serif Display e Manrope.
 
-- Foto dell'etichetta: il pulsante deve aprire subito la fotocamera (`capture`), la foto resta sul telefono, e un valore non letto resta vuoto. Non avviare il lettore (`reader()`) prima della fotocamera: su Android la memoria occupata fa chiudere il browser. Se cambi un modello in `ocr/`, aumenta `R` in `sw.js`.
+- Foto dell'etichetta: il pulsante deve aprire subito la fotocamera (`capture`), la foto resta sul telefono, e un valore non letto resta vuoto. Non avviare il lettore (`reader()`) prima della fotocamera: su Android la memoria occupata fa chiudere il browser. Su Android la foto si scatta dentro l'app (`openCam`), su iPhone con `capture`: non tornare a `capture` su Android. Se cambi un modello in `ocr/`, aumenta `R` in `sw.js`.
 
 ## Fonti (da lasciare citate nell'app)
 Banca dati svizzera dei valori nutritivi (USAV); USDA SR Legacy tramite TempoLife, tempolife.app, CC BY 4.0; Open Food Facts (ODbL); porzioni LARN.
