@@ -308,7 +308,7 @@ function drawReview(){
   foot();
   if(!one&&heard!==null){const t=$('hd');t.style.height=Math.min(150,t.scrollHeight)+'px';t.oninput=()=>{$('re').hidden=false};$('re').onclick=()=>openReview(t.value,rMeal)}
   $('ml').onclick=e=>{const b=e.target.closest('button');if(!b)return;rMeal=b.dataset.m;items.forEach(i=>i.meal=null);drawKeep()};
-  if(!one)$('more').onclick=()=>{const keep=items,h=heard;openSearch(rMeal,f=>{items=keep;heard=h;items.push(mkItem({food:f,sure:true}));drawReview()},()=>{items=keep;heard=h;drawReview()})};
+  if(!one)$('more').onclick=()=>{const keep=items,h=heard;const put=(f,g)=>{items=keep;heard=h;const it=mkItem({food:f,sure:true});if(g>0){it.g=g;it.approx=null}items.push(it);drawReview()};put.qty=true;openSearch(rMeal,put,()=>{items=keep;heard=h;drawReview()})};
   if(one)$('del').onclick=()=>{const e=S.entries.find(x=>x.id===editing);S.entries=S.entries.filter(x=>x!==e);save();done();render();toast(`${e.n} eliminato`,()=>{S.entries.push(e);save();render()})};
   $('ok').onclick=confirmItems;$('bd').querySelectorAll('[data-auto]').forEach(online);
 }
@@ -341,7 +341,7 @@ $('bd').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)
   else if(x==='onl')online(box.querySelector('[data-onl]'));
   else if(x==='pon'){const o=(onlC.get(box.querySelector('[data-onl]').dataset.onl)||[])[+b.dataset.j];if(o){set(addOff(o));drawKeep()}}
   else if(x==='pick'){set([it.food,...it.alts][+b.dataset.j]);drawKeep()}
-  else{const keep=items,h=heard,ed=editing,back=()=>{items=keep;heard=h;editing=ed;drawReview()},cb=f=>{items=keep;heard=h;editing=ed;set(f);drawReview()};
+  else{const keep=items,h=heard,ed=editing,back=()=>{items=keep;heard=h;editing=ed;drawReview()},cb=(f,g)=>{items=keep;heard=h;editing=ed;set(f);if(g>0){it.g=g;it.approx=null}drawReview()};cb.qty=!(it.g>0);
     if(x==='chg')openSearch(rMeal,cb,back,it.sure?'':it.phrase);if(x==='off')openOff(it.phrase,cb,back);if(x==='new')openNew({n:it.phrase},cb,back);if(x==='pho')openPhoto({n:it.phrase},cb,back)}});
 function openEdit(id){const e=S.entries.find(x=>x.id===id);if(!e)return;const f=BYID.get(e.f)||{id:e.f,n:e.n,g:'mio',r:e.v};
   const ff=e.k&&f[e.k]?f:e.k?{...f,[e.k]:e.v}:f;const k=e.k||(f.r?'r':'c');
@@ -350,7 +350,8 @@ function openEdit(id){const e=S.entries.find(x=>x.id===id);if(!e)return;const f=
 /* ---------- ricerca ---------- */
 const STAPLE=['petto-di-pollo','riso-bianco','uovo-intero','albume','pasta-di-semola','fiocchi-d-avena','petto-di-tacchino','manzo-macinato','salmone-d-allevamento','merluzzo','tonno-al-naturale-sgocciolato','yogurt-greco-magro-0','proteine-del-siero-in-polvere','patate','patata-dolce','gallette-di-riso','pane-integrale','broccoli','zucchine','banana','burro-di-arachidi','mandorle','avocado','olio-extravergine-d-oliva','bresaola','fiocchi-di-latte'].map(x=>'x'+x);
 const PIATTI=['pasta-al-pomodoro','pasta-al-pesto','pasta-al-ragu','riso-pollo-e-verdure','insalata-di-riso','insalata-di-pollo','cotoletta-di-pollo','frittata-di-zucchine','poke-al-salmone','piadina-con-crudo-e-mozzarella','avocado-toast','pancake-proteici','frico-con-patate','tiramisu'].map(x=>'k'+x);
-const pickNew=f=>{heard=null;editing=null;items=[mkItem({food:f,sure:true})];const l=[...S.entries].reverse().find(e=>e.f===f.id);if(l){items[0].g=l.g;if(!items[0].k&&l.k){items[0].k=l.k;items[0].want=l.k}}drawReview()};
+/* cb.qty: chi riceve l'alimento accetta anche i grammi già scritti in «Crea alimento» */
+const pickNew=(f,g)=>{heard=null;editing=null;items=[mkItem({food:f,sure:true})];if(g>0){items[0].g=g;items[0].approx=null;if(items.every(ready))return confirmItems();return drawReview()}const l=[...S.entries].reverse().find(e=>e.f===f.id);if(l){items[0].g=l.g;if(!items[0].k&&l.k){items[0].k=l.k;items[0].want=l.k}}drawReview()};pickNew.qty=true;
 function openSearch(meal,cb,back,q0){
   rMeal=meal||nowMeal();cb=cb||pickNew;
   if(!back)items=[];
@@ -378,14 +379,18 @@ function openSearch(meal,cb,back,q0){
 /* ---------- alimento personale ---------- */
 const num=id=>{const v=parseFloat($(id).value.replace(',','.'));return isNaN(v)?null:v};
 function openNew(o,cb,back){
+  const dir=cb===pickNew,qty=()=>{const q=cb.qty?num('nq'):null;return q>0?q:null};
   const F=[['k','Calorie (kcal)'],['p','Proteine (g)'],['c','Carboidrati (g)'],['f','Grassi (g)'],['b','Fibre (g), se indicate']];
-  sheet('Crea alimento',`${o.img?`<img class="ph" src="${o.img}" alt="Etichetta fotografata">`:''}${o.note?`<div class="msg" style="margin:0 0 6px">${o.note}</div>`:'<p class="mu">Copia i valori per 100 g dall\'etichetta, o fotografala.</p>'}<div class="chips"><button id="nPh">${o.img?'Rifai la foto':'Fotografa l\'etichetta'}</button><button id="nGa">Scegli dalla galleria</button></div><label class="f">Nome<input class="inp" id="nn" value="${esc(o.n||'')}"></label><div class="g2">${F.map(([k,l])=>`<label class="f">${l}<input class="inp" id="n_${k}" inputmode="decimal" value="${o[k]!=null?String(o[k]).replace('.',','):''}"></label>`).join('')}</div><div id="nm"></div>`,'<button class="go" id="nok">Salva alimento</button><button class="go alt" id="bk">Torna indietro</button>');
-  $('bk').onclick=back;const ph=g=>openPhoto({n:$('nn').value.trim()},cb,()=>openNew(o,cb,back),g);$('nPh').onclick=()=>ph(false);$('nGa').onclick=()=>ph(true);let forced=false;
+  sheet('Crea alimento',`${o.img?`<img class="ph" src="${o.img}" alt="Etichetta fotografata">`:''}${o.note?`<div class="msg" style="margin:0 0 6px">${o.note}</div>`:'<p class="mu">Copia i valori per 100 g dall\'etichetta, o fotografala.</p>'}<div class="chips"><button id="nPh">${o.img?'Rifai la foto':'Fotografa l\'etichetta'}</button><button id="nGa">Scegli dalla galleria</button></div><label class="f">Nome<input class="inp" id="nn" value="${esc(o.n||'')}"></label>${cb.qty?`<label class="f">Quanto ne hai mangiato? (grammi)<input class="inp kc" id="nq" inputmode="decimal" placeholder="0" value="${o.g>0?String(o.g).replace('.',','):''}"></label><div class="val" id="nqv"></div>${dir?`<div class="chips four" id="nml">${MEALS.map(([m,n])=>`<button data-m="${m}" class="${m===rMeal?'on':''}" aria-pressed="${m===rMeal}">${n}</button>`).join('')}</div>`:''}<h3>Valori per 100 g</h3>`:''}<div class="g2">${F.map(([k,l])=>`<label class="f">${l}<input class="inp" id="n_${k}" inputmode="decimal" value="${o[k]!=null?String(o[k]).replace('.',','):''}"></label>`).join('')}</div><div id="nm"></div>`,'<button class="go" id="nok">Salva alimento</button><button class="go alt" id="bk">Torna indietro</button>');
+  $('bk').onclick=back;const ph=g=>openPhoto({n:$('nn').value.trim(),g:qty()},cb,()=>openNew(o,cb,back),g);$('nPh').onclick=()=>ph(false);$('nGa').onclick=()=>ph(true);let forced=false;
+  if(cb.qty){const F4=['n_k','n_p','n_c','n_f'],up=()=>{const g=qty(),v=F4.map(num),ok=g&&g<=5000&&v.every(x=>x!==null&&x>=0);$('nqv').innerHTML=g>5000?'Sono più di 5 kg: controlla il peso.':ok?V(v.map(x=>x*g/100)):'';
+      $('nok').textContent=!g?'Salva e scegli la quantità':dir?`Aggiungi${ok?' '+n0(v[0]*g/100)+' kcal':''} a ${MN[rMeal]}`:'Salva e aggiungi'};
+    ['nq',...F4].forEach(i=>$(i).addEventListener('input',up));if(dir)$('nml').onclick=e=>{const b=e.target.closest('button');if(!b)return;rMeal=b.dataset.m;[...$('nml').children].forEach(c=>{c.classList.toggle('on',c===b);c.setAttribute('aria-pressed',c===b)});up()};up()}
   $('nok').onclick=()=>{const n=$('nn').value.trim(),v=['n_k','n_p','n_c','n_f'].map(num),b=num('n_b')||0,err=m=>{$('nm').innerHTML=`<div class="msg">${m}</div>`};
     if(!n)return err('Scrivi il nome.');if(v.some(x=>x===null||x<0))return err('Compila calorie, proteine, carboidrati e grassi.');
     if(v[1]+v[2]+v[3]>101||v[0]>902)return err('Valori impossibili per 100 g: ricontrolla l\'etichetta.');
     const e=4*v[1]+4*v[2]+9*v[3]+2*b;if(!forced&&Math.abs(e-v[0])>Math.max(25,v[0]*.2)){forced=true;return err(`I macronutrienti danno circa ${n0(e)} kcal, non ${n0(v[0])}. Ricontrolla, oppure salva di nuovo se l'etichetta dice proprio così.`)}
-    cb(addFood(n,[...v,b],o.code))}}
+    const g=qty();if(g>5000)return err('Sono più di 5 kg: controlla il peso.');cb(addFood(n,[...v,b],o.code),g)}}
 function addFood(n,v,code){const id='m'+(code||uid());S.foods=S.foods.filter(f=>f.id!==id);const f={id,n,g:'mio',r:v.map(x=>Math.round(x*10)/10)};S.foods.unshift(f);save();reindex();return f}
 /* ---------- foto dell'etichetta: lettura sul telefono, la foto non viene inviata ---------- */
 let rdW=null,rdT=0;
